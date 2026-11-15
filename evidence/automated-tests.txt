@@ -1,0 +1,41 @@
+✔ renders / (137.2443ms)
+✔ renders /platform (20.4167ms)
+✔ renders /desktop (13.5447ms)
+✔ renders /methodology (11.2156ms)
+✔ renders /performance (10.2774ms)
+✔ renders /mobile (9.2784ms)
+✔ renders /live (10.0195ms)
+✔ renders /roadmap (8.1679ms)
+✔ renders /pricing (9.3713ms)
+✔ renders /about (10.7267ms)
+✔ renders /contact (11.8799ms)
+✔ renders /learn (10.7029ms)
+✔ renders /terms (14.2935ms)
+✔ renders /privacy (10.3382ms)
+✔ renders /risk-disclaimer (11.1876ms)
+✔ renders /login (34.09ms)
+✔ renders /register (17.2694ms)
+✔ renders /forgot-password (13.7942ms)
+✔ renders /reset-password (13.1273ms)
+✔ all public internal links and guide links resolve (195.1602ms)
+✔ unknown section and guide are genuine 404 responses (26.8514ms)
+✔ robots blocks preview indexing (11.1765ms)
+✔ commercial source is preserved against isolated baseline (795.584ms)
+✔ checkout: anonymous with isolated dependencies (93.6946ms)
+✔ checkout: success with isolated dependencies (20.2236ms)
+✔ checkout: denied with isolated dependencies (13.7288ms)
+✔ checkout: malformed with isolated dependencies (14.6635ms)
+✔ checkout: network with isolated dependencies (12.7118ms)
+✔ portal: anonymous with isolated dependencies (9.8428ms)
+✔ portal: success with isolated dependencies (17.7307ms)
+✔ portal: denied with isolated dependencies (12.9087ms)
+✔ portal: malformed with isolated dependencies (12.8353ms)
+✔ portal: network with isolated dependencies (10.2485ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2207.9889

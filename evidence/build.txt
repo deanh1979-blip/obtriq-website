@@ -1,0 +1,57 @@
+
+> obtriq-website@0.1.0 build
+> next build
+
+▲ Next.js 16.2.9 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.7s
+  Running TypeScript ...
+  Finished TypeScript in 5.1s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/36) ...
+  Generating static pages using 7 workers (9/36) 
+  Generating static pages using 7 workers (18/36) 
+  Generating static pages using 7 workers (27/36) 
+✓ Generating static pages using 7 workers (36/36) in 623ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ● /[section]
+│ ├ /platform
+│ ├ /desktop
+│ ├ /methodology
+│ └ [+6 more paths]
+├ ƒ /account
+├ ƒ /api/account-test
+├ ƒ /api/billing/checkout
+├ ƒ /api/billing/portal
+├ ƒ /api/entitlement-test
+├ ƒ /auth/callback
+├ ○ /contact
+├ ƒ /dashboard
+├ ○ /forgot-password
+├ ○ /learn
+├ ○ /login
+├ ○ /privacy
+├ ○ /register
+├ ● /research-library/[slug]
+│ ├ /research-library/what-is-an-8-k-filing
+│ ├ /research-library/why-do-stocks-move-on-news
+│ ├ /research-library/sec-filings-vs-press-releases
+│ └ [+3 more paths]
+├ ○ /reset-password
+├ ○ /risk-disclaimer
+├ ○ /robots.txt
+└ ○ /terms
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

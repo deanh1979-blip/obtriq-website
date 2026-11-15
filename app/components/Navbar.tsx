@@ -1,65 +1,52 @@
 "use client";
-
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
-import Button from "./ui/Button";
-
 const links = [
-  ["Product", "#product"],
-  ["Research", "#research"],
-  ["Ask Obtriq", "#ask"],
-  ["Membership", "#pricing"],
-  ["Learn", "#learn"],
+  ["Platform", "/platform"],
+  ["Methodology", "/methodology"],
+  ["Obtriq LIVE", "/live"],
+  ["Learn", "/learn"],
+  ["Membership", "/pricing"],
 ];
-
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-
   return (
-    <header className="sticky top-0 z-50 border-b border-white/40 bg-white/75 backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <a href="#" className="text-2xl font-semibold tracking-[0.35em] text-[#0b2a5b]">
-          OBTRIQ
+    <header className="site-header">
+      <a className="skip" href="#content">
+        Skip to content
+      </a>
+      <nav className="nav wrap" aria-label="Main navigation">
+        <a className="brand" href="/" aria-label="Obtriq home">
+          <span className="brand-mark">◈</span> OBTRIQ
+          <span className="brand-dot">.</span>
         </a>
-
-        <div className="hidden gap-8 text-sm text-slate-600 md:flex">
-          {links.map(([label, href]) => (
-            <a key={label} href={href} className="hover:text-[#0b2a5b]">
+        <div className="desktop-nav">
+          {links.map(([label, url]) => (
+            <a key={url} href={url}>
               {label}
             </a>
           ))}
         </div>
-
-        <div className="hidden md:block">
-          <Button href="#waitlist">Early Access</Button>
-        </div>
-
+        <a className="nav-account" href="/account">
+          My account <span aria-hidden="true">↗</span>
+        </a>
         <button
-          className="md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
+          className="menu-toggle"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          onClick={() => setOpen(!open)}
         >
-          {open ? <X /> : <Menu />}
+          {open ? "Close" : "Menu"}
         </button>
       </nav>
-
       {open && (
-        <div className="border-t border-slate-200 bg-white px-6 py-5 md:hidden">
-          <div className="flex flex-col gap-4 text-sm font-medium text-slate-700">
-            {links.map(([label, href]) => (
-              <a key={label} href={href} onClick={() => setOpen(false)}>
-                {label}
-              </a>
-            ))}
-
-            <a
-              href="#waitlist"
-              onClick={() => setOpen(false)}
-              className="mt-2 rounded-full bg-[#0b2a5b] px-5 py-3 text-center text-white"
-            >
-              Early Access
+        <div id="mobile-nav" className="mobile-nav">
+          {links.map(([label, url]) => (
+            <a key={url} href={url} onClick={() => setOpen(false)}>
+              {label}
             </a>
-          </div>
+          ))}
+          <a href="/account">My account</a>
         </div>
       )}
     </header>

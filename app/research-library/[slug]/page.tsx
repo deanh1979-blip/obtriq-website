@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -122,7 +123,7 @@ const guides: Record<string, Guide> = {
       },
       {
         "type": "paragraph",
-        "text": "An 8-K provides official confirmation that an important event has occurred."
+        "text": "An 8-K records the issuer’s disclosure; it does not independently verify every underlying assertion."
       },
       {
         "type": "paragraph",
@@ -362,7 +363,7 @@ const guides: Record<string, Guide> = {
       },
       {
         "type": "paragraph",
-        "text": "Rather than relying on rumours or social media commentary, the goal is to put verified information at the centre of the research process."
+        "text": "Rather than relying on rumours or social media commentary, the goal is to put source-backed information at the centre of the research process."
       },
       {
         "type": "heading",
@@ -647,7 +648,7 @@ const guides: Record<string, Guide> = {
       },
       {
         "type": "paragraph",
-        "text": "Instead of relying on rumours, alerts or social media commentary alone, Obtriq focuses on helping investors place verified information at the centre of their research process."
+        "text": "Instead of relying on rumours, alerts or social media commentary alone, Obtriq focuses on helping investors place source-backed information at the centre of their research process."
       },
       {
         "type": "heading",
@@ -894,7 +895,7 @@ const guides: Record<string, Guide> = {
       },
       {
         "type": "paragraph",
-        "text": "By focusing on SEC filings, press releases and verified market information, Obtriq helps users move beyond headlines and evaluate the evidence behind company announcements."
+        "text": "By focusing on SEC filings, press releases and source-linked market information, Obtriq helps users move beyond headlines and evaluate the evidence behind company announcements."
       },
       {
         "type": "heading",
@@ -1659,7 +1660,7 @@ const guides: Record<string, Guide> = {
       },
       {
         "type": "paragraph",
-        "text": "Evidence-based conviction comes from verified information, context and market confirmation."
+        "text": "Evidence-based conviction comes from source-backed information, context and market confirmation."
       },
       {
         "type": "paragraph",
@@ -1712,6 +1713,9 @@ const guides: Record<string, Guide> = {
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
+
+export const dynamicParams = false;
+export function generateStaticParams(){return Object.keys(guides).map(slug=>({slug}));}
 
 export async function generateMetadata({
   params,
@@ -1976,26 +1980,12 @@ export default async function GuidePage({ params }: PageProps) {
   const { slug } = await params;
   const guide = guides[slug];
 
-  if (!guide) {
-    return (
-      <main className="mx-auto max-w-4xl px-6 py-20">
-        <h1 className="text-4xl font-semibold text-[#071a3d]">
-          Guide not found
-        </h1>
-
-        <p className="mt-4 text-slate-600">Slug: {slug}</p>
-
-        <Link href="/" className="mt-6 inline-block text-[#2563eb]">
-          Back to Obtriq
-        </Link>
-      </main>
-    );
-  }
+  if (!guide) notFound();
 
   return (
-    <main className="bg-[#f7f9fc]">
+    <main className="guide-page">
       <article className="mx-auto max-w-4xl px-6 py-20">
-        <Link href="/#learn" className="text-sm font-semibold text-[#2563eb]">
+        <Link href="/learn" className="text-sm font-semibold text-[#2563eb]">
           ← Back to Research Library
         </Link>
 

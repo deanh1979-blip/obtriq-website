@@ -1,33 +1,21 @@
 import type { Metadata } from "next";
 import "./globals.css";
-
 export const metadata: Metadata = {
-  title: "Obtriq | Market Intelligence Built on Evidence",
+  metadataBase: new URL("https://obtriq.com"),
+  title: { default: "Obtriq — Signal over noise.", template: "%s | Obtriq" },
   description:
-    "Obtriq is a market discovery and research platform that captures market-moving events, tracks outcomes, and helps traders discover catalyst patterns.",
-  keywords: [
-    "Obtriq",
-    "market intelligence",
-    "SEC filings",
-    "stock catalyst research",
-    "stock news research",
-    "retail trader research platform",
-  ],
+    "Source-led market research. Explore SEC filings, company news, catalyst context and the Obtriq research platform.",
+  robots: { index: false, follow: false },
   openGraph: {
-    title: "Obtriq | Market Intelligence Built on Evidence",
-    description:
-      "Discover market-moving events, research historical outcomes, and build evidence-based conviction.",
-    url: "https://obtriq.com",
+    title: "Obtriq — Signal over noise.",
+    description: "Source-led market research with clear evidence limits.",
     siteName: "Obtriq",
     type: "website",
   },
 };
-
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body>{children}</body>

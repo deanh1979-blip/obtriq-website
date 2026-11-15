@@ -1,98 +1,50 @@
-import Link from "next/link";
-import Container from "./ui/Container";
-
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-[#071a3d]">
-      <Container className="py-16">
-        <div className="grid gap-12 md:grid-cols-3">
-
-          {/* Brand */}
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-top">
           <div>
-            <div className="text-xl font-semibold tracking-[0.35em] text-white">
-              OBTRIQ
-            </div>
-
-            <p className="mt-4 max-w-sm leading-7 text-slate-400">
-              Market intelligence, built on evidence.
-            </p>
-
-            <p className="mt-6 text-sm text-slate-500">
-              © {new Date().getFullYear()} Obtriq. All rights reserved.
-            </p>
+            <a href="/" className="brand">
+              ◈ OBTRIQ.
+            </a>
+            <p>Signal over noise.</p>
           </div>
-
-          {/* Product */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-white">
-              Platform
-            </h3>
-
-            <ul className="space-y-3 text-slate-400">
-              <li>
-                <a href="#product" className="hover:text-white transition-colors">
-                  Product
-                </a>
-              </li>
-
-              <li>
-                <a href="#research" className="hover:text-white transition-colors">
-                  Research
-                </a>
-              </li>
-
-              <li>
-                <a href="#pricing" className="hover:text-white transition-colors">
-                  Pricing
-                </a>
-              </li>
-
-              <li>
-                <a href="#learn" className="hover:text-white transition-colors">
-                  Learning Centre
-                </a>
-              </li>
-            </ul>
+            <h2>Explore</h2>
+            <a href="/platform">The platform</a>
+            <a href="/desktop">Desktop</a>
+            <a href="/mobile">Mobile</a>
+            <a href="/live">Obtriq LIVE</a>
           </div>
-
-          {/* Company */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-white">
-              Company
-            </h3>
-
-            <ul className="space-y-3 text-slate-400">
-              <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
-                  Contact
-                </Link>
-              </li>
-
-              <li>
-                <Link href="/privacy" className="hover:text-white transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-
-              <li>
-                <Link href="/terms" className="hover:text-white transition-colors">
-                  Terms of Service
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  href="/risk-disclaimer"
-                  className="hover:text-white transition-colors"
-                >
-                  Risk Disclaimer
-                </Link>
-              </li>
-            </ul>
+            <h2>Research</h2>
+            <a href="/methodology">Methodology & IQ</a>
+            <a href="/performance">Outcomes & evidence</a>
+            <a href="/learn">Research library</a>
+            <a href="/roadmap">Product roadmap</a>
           </div>
-
+          <div>
+            <h2>Obtriq</h2>
+            <a href="/pricing">Membership</a>
+            <a href="/about">About</a>
+            <a href="/contact">Support & FAQs</a>
+            <a href="/account">Your account</a>
+          </div>
         </div>
-      </Container>
+        <p className="risk-note">
+          Research and educational information only. No investment advice or
+          buy/sell recommendations. Markets involve risk. Historical outcomes
+          and IQ scores do not guarantee future returns.
+        </p>
+        <div className="footer-bottom">
+          <span>© 2026 Obtriq</span>
+          <div>
+            <a href="/terms">Terms</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/risk-disclaimer">Risk disclaimer</a>
+          </div>
+        </div>
+      </div>
     </footer>
   );
 }
