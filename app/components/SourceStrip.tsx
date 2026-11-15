@@ -1,7 +1,15 @@
 import Container from "./ui/Container";
 import FadeIn from "./ui/FadeIn";
 
-const sources = ["SEC", "StockTitan", "Business Wire", "PR Newswire", "Newsfile", "NASDAQ", "NYSE"];
+const sources = [
+  "SEC",
+  "Market News",
+  "Business Wire",
+  "PR Newswire",
+  "Newsfile",
+  "NASDAQ",
+  "NYSE",
+];
 
 export default function SourceStrip() {
   return (

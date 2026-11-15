@@ -8,11 +8,23 @@ type ContentBlock =
   | { type: "list"; items: string[] }
   | { type: "quote"; text: string };
 
+type VisualKind =
+  | "filing"
+  | "news"
+  | "comparison"
+  | "dilution"
+  | "catalyst"
+  | "conviction"
+  | "market"
+  | "checklist"
+  | "warning";
+
 type Guide = {
   title: string;
   seoTitle: string;
   metaDescription: string;
   slug: string;
+  heroVisual: VisualKind;
   content: ContentBlock[];
 };
 
@@ -21,6 +33,7 @@ const guides: Record<string, Guide> = {
     "title": "What is an SEC 8-K Filing?",
     "seoTitle": "What is an SEC 8-K Filing? A Beginner's Guide to Understanding Material Company Events",
     "slug": "/research-library/what-is-an-8-k-filing",
+    "heroVisual": "filing",
     "metaDescription": "Learn what an SEC Form 8-K is, why companies file it, how investors use it, and why some 8-K filings move stock prices while others don't. A complete beginner's guide from Obtriq.",
     "content": [
       {
@@ -417,6 +430,7 @@ const guides: Record<string, Guide> = {
     "title": "Why Do Stocks Move on News?",
     "seoTitle": "Why Do Stocks Move on News? A Beginner's Guide to Market Reactions",
     "slug": "/research-library/why-do-stocks-move-on-news",
+    "heroVisual": "news",
     "metaDescription": "Learn why stocks move on news, how investors react to new information, and why some headlines create major price moves while others are ignored by the market.",
     "content": [
       {
@@ -705,6 +719,7 @@ const guides: Record<string, Guide> = {
     "title": "SEC Filings vs Press Releases",
     "seoTitle": "SEC Filings vs Press Releases: What Investors Should Know",
     "slug": "/research-library/sec-filings-vs-press-releases",
+    "heroVisual": "comparison",
     "metaDescription": "Understand the difference between SEC filings and press releases, why both matter, and how investors can use them together when researching company news.",
     "content": [
       {
@@ -939,6 +954,7 @@ const guides: Record<string, Guide> = {
     "title": "What is Dilution?",
     "seoTitle": "What is Stock Dilution? A Beginner's Guide for Investors",
     "slug": "/research-library/what-is-dilution",
+    "heroVisual": "dilution",
     "metaDescription": "Learn what stock dilution means, why companies issue more shares, how dilution affects shareholders, and why it matters when analysing smaller companies.",
     "content": [
       {
@@ -1194,6 +1210,7 @@ const guides: Record<string, Guide> = {
     "title": "What Makes a Catalyst Worth Studying?",
     "seoTitle": "What Makes a Stock Market Catalyst Worth Studying?",
     "slug": "/research-library/what-makes-a-catalyst-worth-studying",
+    "heroVisual": "catalyst",
     "metaDescription": "Learn what makes a stock market catalyst worth researching, including source quality, material impact, surprise, volume and market context.",
     "content": [
       {
@@ -1459,6 +1476,7 @@ const guides: Record<string, Guide> = {
     "title": "How to Build Evidence-Based Conviction",
     "seoTitle": "How to Build Evidence-Based Conviction When Researching Stocks",
     "slug": "/research-library/how-to-build-evidence-based-conviction",
+    "heroVisual": "conviction",
     "metaDescription": "Learn how investors build evidence-based conviction by checking original sources, materiality, market reaction, financial context and supporting data.",
     "content": [
       {
@@ -1714,6 +1732,177 @@ export async function generateMetadata({
   };
 }
 
+
+function getSectionVisualKind(text: string): VisualKind | null {
+  const value = text.toLowerCase();
+
+  if (value.includes("dilution") || value.includes("shareholders")) return "dilution";
+  if (value.includes("press release") || value.includes("sec filing")) return "comparison";
+  if (value.includes("catalyst") || value.includes("materiality")) return "catalyst";
+  if (value.includes("news") || value.includes("market")) return "news";
+  if (value.includes("mistake") || value.includes("weak") || value.includes("negative")) return "warning";
+  if (value.includes("takeaway") || value.includes("check") || value.includes("question")) return "checklist";
+  if (value.includes("conviction") || value.includes("evidence")) return "conviction";
+  if (value.includes("8-k") || value.includes("timing") || value.includes("source")) return "filing";
+
+  return null;
+}
+
+function GuideVisual({
+  kind,
+  title,
+  compact = false,
+}: {
+  kind: VisualKind;
+  title: string;
+  compact?: boolean;
+}) {
+  const height = compact ? "h-48" : "h-72";
+
+  return (
+    <div
+      className={`relative my-10 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm ${height}`}
+      aria-label={title}
+      role="img"
+    >
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(37,99,235,0.20),_transparent_36%),linear-gradient(135deg,_#ffffff_0%,_#eef5ff_48%,_#f8fafc_100%)]" />
+      <div className="absolute right-8 top-8 h-28 w-28 rounded-full bg-[#2563eb]/10" />
+      <div className="absolute -bottom-12 -left-12 h-40 w-40 rounded-full bg-[#071a3d]/10" />
+
+      {kind === "filing" && (
+        <div className="absolute inset-0 flex items-center justify-center px-8">
+          <div className="grid w-full max-w-2xl grid-cols-3 items-center gap-5">
+            {["Company event", "SEC 8-K", "Market reaction"].map((label, i) => (
+              <div key={label} className="rounded-2xl border border-slate-200 bg-white/90 p-5 text-center shadow-sm">
+                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#2563eb]/10 text-xl font-bold text-[#2563eb]">
+                  {i + 1}
+                </div>
+                <p className="text-sm font-semibold text-[#071a3d]">{label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {kind === "news" && (
+        <div className="absolute inset-0 flex items-center justify-center px-8">
+          <div className="w-full max-w-2xl rounded-3xl bg-white/90 p-6 shadow-sm">
+            <div className="mb-5 flex items-center justify-between">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#2563eb]">Market News</p>
+                <p className="mt-1 text-2xl font-semibold text-[#071a3d]">Expectations change</p>
+              </div>
+              <div className="rounded-full bg-emerald-100 px-4 py-2 text-sm font-semibold text-emerald-700">Volume ↑</div>
+            </div>
+            <div className="flex h-28 items-end gap-3">
+              {[34, 58, 44, 76, 52, 92, 68, 108].map((h, i) => (
+                <div key={i} className="flex-1 rounded-t-lg bg-[#2563eb]/80" style={{ height: `${h}px` }} />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {kind === "comparison" && (
+        <div className="absolute inset-0 grid grid-cols-2 gap-5 p-8">
+          <div className="rounded-3xl bg-white/90 p-6 shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#2563eb]">SEC Filing</p>
+            <p className="mt-4 text-2xl font-semibold text-[#071a3d]">Formal detail</p>
+            <div className="mt-6 space-y-3">
+              <div className="h-3 rounded bg-slate-200" />
+              <div className="h-3 w-5/6 rounded bg-slate-200" />
+              <div className="h-3 w-2/3 rounded bg-slate-200" />
+            </div>
+          </div>
+          <div className="rounded-3xl bg-[#071a3d] p-6 text-white shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-blue-200">Press Release</p>
+            <p className="mt-4 text-2xl font-semibold">Headline story</p>
+            <div className="mt-6 space-y-3">
+              <div className="h-3 rounded bg-white/25" />
+              <div className="h-3 w-4/5 rounded bg-white/25" />
+              <div className="h-3 w-3/5 rounded bg-white/25" />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {kind === "dilution" && (
+        <div className="absolute inset-0 grid grid-cols-2 items-center gap-6 px-8">
+          <div className="rounded-3xl bg-white/90 p-6 text-center shadow-sm">
+            <div className="mx-auto h-32 w-32 rounded-full bg-[conic-gradient(#2563eb_0_36deg,#dbeafe_36deg_360deg)]" />
+            <p className="mt-4 text-sm font-semibold text-[#071a3d]">Before: larger ownership slice</p>
+          </div>
+          <div className="rounded-3xl bg-white/90 p-6 text-center shadow-sm">
+            <div className="mx-auto h-32 w-32 rounded-full bg-[conic-gradient(#2563eb_0_18deg,#dbeafe_18deg_360deg)]" />
+            <p className="mt-4 text-sm font-semibold text-[#071a3d]">After: smaller ownership slice</p>
+          </div>
+        </div>
+      )}
+
+      {kind === "catalyst" && (
+        <div className="absolute inset-0 flex items-center justify-center p-8">
+          <div className="grid w-full max-w-2xl grid-cols-2 gap-4">
+            {["Official source", "Material impact", "Surprise", "Volume response"].map((label) => (
+              <div key={label} className="rounded-2xl bg-white/90 p-5 shadow-sm">
+                <div className="mb-3 h-2 w-16 rounded-full bg-[#2563eb]" />
+                <p className="text-lg font-semibold text-[#071a3d]">{label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {kind === "conviction" && (
+        <div className="absolute inset-0 flex items-center justify-center p-8">
+          <div className="w-full max-w-2xl rounded-3xl bg-white/90 p-6 shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#2563eb]">Evidence Checklist</p>
+            <div className="mt-6 grid grid-cols-2 gap-4">
+              {["Original source", "Materiality", "Market reaction", "Contradicting evidence"].map((label) => (
+                <div key={label} className="flex items-center gap-3 rounded-xl bg-slate-50 p-4">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#2563eb] text-sm font-bold text-white">✓</span>
+                  <span className="text-sm font-semibold text-[#071a3d]">{label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {kind === "checklist" && (
+        <div className="absolute inset-0 flex items-center justify-center p-8">
+          <div className="w-full max-w-xl rounded-3xl bg-white/90 p-6 shadow-sm">
+            {["Find the source", "Check the detail", "Compare the reaction"].map((label) => (
+              <div key={label} className="mb-4 flex items-center gap-4 last:mb-0">
+                <span className="h-8 w-8 rounded-lg bg-[#2563eb]/15" />
+                <span className="text-lg font-semibold text-[#071a3d]">{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {kind === "warning" && (
+        <div className="absolute inset-0 flex items-center justify-center p-8">
+          <div className="max-w-xl rounded-3xl border border-amber-200 bg-amber-50/90 p-8 text-center shadow-sm">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-200 text-3xl font-bold text-amber-800">!</div>
+            <p className="text-2xl font-semibold text-[#071a3d]">Check the detail before reacting</p>
+          </div>
+        </div>
+      )}
+
+      {kind === "market" && (
+        <div className="absolute inset-0 flex items-center justify-center p-8">
+          <div className="flex h-36 w-full max-w-2xl items-end gap-3 rounded-3xl bg-white/90 p-6 shadow-sm">
+            {[60, 84, 54, 110, 92, 130, 96].map((h, i) => (
+              <div key={i} className="flex-1 rounded-t-xl bg-[#071a3d]/80" style={{ height: `${h}px` }} />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function RenderBlock({
   block,
   index,
@@ -1722,15 +1911,25 @@ function RenderBlock({
   index: number;
 }) {
   switch (block.type) {
-    case "heading":
+    case "heading": {
+      const visualKind = getSectionVisualKind(block.text);
+
       return (
-        <h2
-          key={index}
-          className="mt-12 text-3xl font-semibold tracking-tight text-[#071a3d]"
-        >
-          {block.text}
-        </h2>
+        <section key={index}>
+          <h2 className="mt-12 text-3xl font-semibold tracking-tight text-[#071a3d]">
+            {block.text}
+          </h2>
+
+          {visualKind && (
+            <GuideVisual
+              kind={visualKind}
+              title={`${block.text} illustration`}
+              compact
+            />
+          )}
+        </section>
       );
+    }
 
     case "subheading":
       return (
@@ -1779,7 +1978,7 @@ export default async function GuidePage({ params }: PageProps) {
 
   if (!guide) {
     return (
-      <main className="mx-auto max-w-3xl px-6 py-20">
+      <main className="mx-auto max-w-4xl px-6 py-20">
         <h1 className="text-4xl font-semibold text-[#071a3d]">
           Guide not found
         </h1>
@@ -1795,7 +1994,7 @@ export default async function GuidePage({ params }: PageProps) {
 
   return (
     <main className="bg-[#f7f9fc]">
-      <article className="mx-auto max-w-3xl px-6 py-20">
+      <article className="mx-auto max-w-4xl px-6 py-20">
         <Link href="/#learn" className="text-sm font-semibold text-[#2563eb]">
           ← Back to Research Library
         </Link>
@@ -1807,6 +2006,8 @@ export default async function GuidePage({ params }: PageProps) {
         <p className="mt-6 text-xl leading-8 text-slate-600">
           {guide.metaDescription}
         </p>
+
+        <GuideVisual kind={guide.heroVisual} title={`${guide.title} illustration`} />
 
         <div className="mt-10 space-y-6">
           {guide.content.map((block, index) => (
