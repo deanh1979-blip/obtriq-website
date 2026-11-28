@@ -1,190 +1,212 @@
 export const pages: Record<
   string,
-  { title: string; description: string; sections: [string, string][] }
+  { title: string; description: string; sections: [string, string, string][] }
 > = {
   platform: {
-    title: "The event is only the beginning.",
+    title: "The event. The context. The research.",
     description:
-      "Connected research for US equity filings, news, catalysts and historical context.",
+      "Connect company disclosures and news with structured investigation, historical comparisons and outcome review.",
     sections: [
       [
-        "Find the source. Follow the context.",
-        "Obtriq brings Intelligence, Research, the 8-K Scanner, Titan and Calibration into a shared workspace. Source material, event interpretation and historical comparison answer different questions.",
+        "filings",
+        "SEC filings & company news",
+        "Investigate original company disclosures in the 8-K Scanner and source-linked news through Titan. Separate the issuer’s statement from automated interpretation. A financing, amendment or completion may mean something different from a first announcement.",
       ],
       [
-        "SEC filing intelligence",
-        "Investigate disclosures and material events. A filing can describe an amendment, financing or completion rather than a new catalyst. Classification requires source review.",
+        "classification",
+        "Catalyst identification & classification",
+        "Organise the event by type, timing and economic stage. Classification helps structure research; ambiguous or incomplete source evidence still needs investigation.",
       ],
       [
-        "News and catalyst research",
-        "Titan connects company news with research context. A retrieved or labelled item is not independently verified fact without checking its source.",
+        "history",
+        "Historical learning & patterns",
+        "Explore recorded events and comparisons to understand previous market behaviour. Repeated tickers, different event stages, limited samples and missing data can weaken a match. Historical similarity is not causation.",
       ],
       [
-        "IQ and historical research",
-        "Structured comparisons help direct investigation. Similarity is not causation, and sample depth does not establish predictive reliability.",
+        "opportunities",
+        "IQ & ranked research opportunities",
+        "The research engine scores and ranks opportunities for investigation. Predictions, confidence labels and expected moves are research outputs subject to model and data limitations; they are not independently validated probabilities or personalised recommendations.",
       ],
     ],
   },
   desktop: {
-    title: "Your research, in focus.",
+    title: "The full research workspace.",
     description:
-      "A desktop workspace built around the event, the source and the questions worth asking.",
+      "A focused environment for investigating market events, company context and the historical record.",
     sections: [
       [
+        "workspace",
         "Five connected perspectives",
-        "Intelligence offers an event overview. Research investigates historical context. The 8-K Scanner explores disclosures. Titan follows news. Calibration inspects scoring and outcomes, subject to qualification.",
+        "Intelligence surfaces research opportunities. Research connects recorded catalysts and outcomes. The 8-K Scanner investigates company disclosures. Titan follows news. Calibration inspects scoring and outcome context.",
       ],
       [
-        "A defined universe",
-        "The repository describes an initial Core v1 universe of stocks priced from $0.50 to $25.00. This describes model scope, not a promise of complete coverage or suitability.",
+        "universe",
+        "A defined research universe",
+        "The initial Core v1 model scope is US equities priced from $0.50 to $25.00. Coverage, source availability and account entitlement affect what can be displayed. Model scope is not a guarantee of suitability or complete market coverage.",
       ],
       [
-        "Access and availability",
-        "Images show an existing interface, not a downloadable release guarantee. Confirm desktop release access and entitlement for your account with support.",
+        "access",
+        "Your account. Your access.",
+        "The existing Supabase account and server-side entitlement determine access. A website display or successful payment return page does not itself grant research access. Check your current membership and release access in your account.",
       ],
     ],
   },
   methodology: {
-    title: "Evidence before conviction.",
+    title: "Research that keeps its evidence in view.",
     description:
-      "Separate source material, interpretation, scoring and outcomes.",
+      "Source material, scoring, historical comparisons and outcome verification are different stages of the investigation.",
     sections: [
       [
-        "1. Capture the event",
-        "Start with the disclosure or company news. Keep event time, capture time and source identity distinct. Amendments and administrative filings may differ economically from original announcements.",
+        "source",
+        "Start with the source",
+        "Identify the original disclosure or company announcement. Keep event time, source publication time and capture time distinct. Verify what was actually stated, including conditions and economic stage.",
       ],
       [
-        "2. Establish comparable context",
-        "Inspect catalyst type, economic stage and historical records. Repeated observations and mismatched stages can weaken comparisons. Match counts do not establish independent sample size.",
+        "scoring",
+        "Understand the research score",
+        "IQ combines research inputs to organise investigation and ranking. A high score does not prove a reliable forecast. Sample counts may include related observations; confidence labels are not independently calibrated probabilities.",
       ],
       [
-        "3. Use IQ as a research aid",
-        "IQ organises research inputs into a score. It is not an independently validated probability of success, forecast guarantee or personalised investment advice.",
+        "matching",
+        "Investigate historical comparisons",
+        "Check event comparability, economic stage, timing and repeated observations. Be cautious when cohorts are small, incomplete or selected retrospectively. Recorded averages do not establish an investable strategy.",
       ],
       [
-        "4. Wait for eligible outcomes",
-        "T+1 refers here to next-trading-day outcome review, not guaranteed verification the next calendar day. The measurement window must mature, with valid market-data provenance and resolved status. Missing values must remain missing, rather than becoming zero.",
+        "verification",
+        "Measure after maturity",
+        "T+1 refers to next-trading-day outcome review, subject to trading sessions, complete data and authoritative provenance. A scheduler timestamp is not proof of a qualified market outcome. Missing and unresolved observations must remain visible.",
       ],
       [
-        "5. Report the limits",
-        "Reporting should explain cohorts, dates, exclusions and unresolved records. Historical diagnostics do not prove prospective results. Ongoing qualification is not complete audit sign-off.",
+        "limits",
+        "Keep qualification separate",
+        "Local tests can establish a mechanism without establishing prospective predictive accuracy. Audit, semantic qualification, source reconciliation and financial performance are separate evidence questions.",
       ],
     ],
   },
   performance: {
-    title: "A result needs a record.",
+    title: "An outcome needs more than a label.",
     description:
-      "Outcome reporting should make evidence visible, including where it is incomplete.",
+      "Understand the distinction between a recorded result, reconciled market data and a qualified performance claim.",
     sections: [
       [
-        "No verified statistics published here",
-        "Available evidence does not support an independently validated accuracy rate, return figure or positive trading edge. No such performance claim is made on this website.",
+        "standard",
+        "No verified return statistics published here",
+        "This website does not publish an independently validated win rate, investment return or positive trading-edge figure. Existing interface scores and observations must not be read as certified performance.",
       ],
       [
-        "Recorded is not the same as qualified",
-        "Outcome tracking and reconciliation mechanisms exist. A verified label in an existing interface does not, on its own, establish independent statistical certification.",
+        "reconciliation",
+        "Databento market-data reconciliation",
+        "The research workflow includes Databento-based market-data reconciliation. Coverage, session mapping, record provenance and the eligibility of each observation matter. API integration alone is neither provider endorsement nor a public redistribution licence.",
       ],
       [
-        "The reporting standard",
-        "Identify the event, source and capture time. Define the observation window and maturity. Retain market-data provenance. Make missing and excluded observations visible. Define cohorts before measuring results and explain selection limits.",
+        "tplusone",
+        "T+1 outcome review",
+        "A next-trading-day measurement must use the correct completed session and valid market observations. Pending, missing, invalid and excluded outcomes should not silently become successful, failed or zero-return records.",
       ],
       [
-        "What is upcoming",
-        "Qualified public reporting is planned around eligible records, transparent exclusions and reproducible evidence. No release date is committed.",
+        "cohort",
+        "What a defensible report must explain",
+        "Identify the original cohort and capture time, measurement horizon, data source, exclusions, unresolved cases and calculation method. Distinguish retrospective diagnostics from prospective validation. Public qualified reporting remains under review.",
       ],
     ],
   },
   mobile: {
-    title: "A considered view. A smaller screen.",
+    title: "Your research. A companion view.",
     description:
-      "The Android and iOS companion is in development. No public store release is confirmed.",
+      "Obtriq mobile extends the research workflow to Android and iOS, with release scope stated explicitly.",
     sections: [
       [
-        "Android: tested in private isolation",
-        "The 0.4.0 candidate passed isolated HTTPS integration and testing on a physical Samsung Android device. This qualifies the tested private configuration, not production integration or broad compatibility.",
+        "android",
+        "Android: private genuine integration tested",
+        "The current 0.7.0 private Android candidate has bounded physical Samsung and emulator evidence for genuine cloud integration and ranked opportunities. This is private qualification, not a public store release or a guarantee across all devices.",
       ],
       [
-        "Shared research direction",
-        "Mobile development covers research, filings, news, LIVE and account-aware access through a shared implementation. Synthetic test fixtures are not live market evidence.",
+        "ios",
+        "iOS: simulator evidence, further qualification",
+        "Earlier native iOS simulator testing exists. Current-version native execution and full iPhone/device qualification remain outstanding. Shared exports or automated tests do not substitute for that release evidence.",
       ],
       [
-        "iOS: qualification ahead",
-        "Shared automated checks and exports exist. Native iOS runtime testing, signing and distribution requirements remain outstanding.",
-      ],
-      [
-        "Before public availability",
-        "Authorised production API and genuine account integration, push, store billing, mobile entitlement policy, broader devices, signing and store approval remain release gates.",
+        "release",
+        "What remains before public release",
+        "Store distribution, live purchases, push delivery, watchlist account sync and full LIVE integration are not commercially accepted. Supported features and entitlement must be confirmed for each approved release.",
       ],
     ],
   },
   live: {
-    title: "The research desk, on air.",
+    title: "Obtriq LIVE. The research view, broadcast.",
     description:
-      "Obtriq LIVE explores a broadcast view of events, filings and research context. In development.",
+      "A dedicated broadcast presentation for market events, company news and research context.",
     sections: [
       [
-        "A shared view",
-        "An OBS/YouTube broadcast frontend exists with a research focus, Titan news, recent filings, a rolling research window and activity indicators. No active public stream or schedule is confirmed.",
+        "format",
+        "Designed for a shared view",
+        "The broadcast frontend provides a current research focus, SEC filing context, Titan coverage, a rolling research window and market/activity indicators for OBS-style presentation.",
       ],
       [
-        "Freshness must be visible",
-        "Market status, update age and heartbeat indicators explain presentation state. They do not certify every record. Quote availability and movement calculations depend on upstream data.",
+        "freshness",
+        "A visible record of freshness",
+        "Update age, market status and heartbeat describe presentation state. They cannot independently certify each upstream record. Public quote, news and derived-data display also depend on the applicable licences.",
       ],
       [
-        "Scores need context on screen, too",
-        "Broadcast IQ and outcome labels require the same caution as desktop research. They must not be presented as validated probabilities or performance without supporting qualification.",
+        "availability",
+        "Public availability",
+        "No active public stream or schedule is confirmed here. Public broadcasting and its data permissions remain release gates. This website does not present an embedded stream as if it were live.",
       ],
     ],
   },
   roadmap: {
-    title: "The platform. And the work ahead.",
-    description: "Capability availability reviewed on 15 November 2026.",
+    title: "Capability by capability.",
+    description:
+      "The current platform and the remaining work, reviewed on 28 November 2026.",
     sections: [
       [
-        "Read availability precisely",
-        "Existing capability means present in inspected product sources, not guaranteed public access or full qualification. Under qualification identifies implemented mechanisms still under review. Coming soon and Planned describe direction without committed release dates.",
-      ],
-      [
-        "Access varies by release",
-        "Upcoming capabilities are not a promise of inclusion in a current subscription. Confirm your actual entitlement in your account or with support.",
+        "meaning",
+        "Read status precisely",
+        "Existing software means present in the inspected implementation, not a guarantee that every account or distribution channel has access. Private qualification records apply to their stated versions and environments. In development and planned features have no invented release dates.",
       ],
     ],
   },
   pricing: {
-    title: "Research with a clear starting point.",
+    title: "One account. A clear membership.",
     description:
-      "Membership and billing remain connected to your existing Obtriq account.",
+      "Review the research platform, confirm your access, and manage your subscription through the existing billing service.",
     sections: [
       [
-        "Know your access",
-        "Research access varies by release and entitlement. Android, iOS, public LIVE and qualified public performance reporting are not presented as included production features.",
+        "included",
+        "Know what you are buying",
+        "Membership is access to the eligible research software and services described at checkout and in your account. Roadmap items, mobile store distribution, a public LIVE stream and validated performance reporting are not promised as available subscription benefits.",
       ],
       [
-        "Already a member?",
-        "Sign in to view subscription status and use existing billing controls. This redesign does not create a second subscription or change billing arrangements. Manage or cancel through the existing billing portal.",
+        "billing",
+        "Secure checkout. Existing billing.",
+        "Stripe handles hosted payments and subscription billing. The actual price, currency, taxes, renewal and cancellation terms must be displayed before payment. Existing customer arrangements are not changed by this redesign.",
       ],
       [
-        "Checkout governs the price",
-        "The existing launch presentation advertises £10 per month. Your checkout displays the actual price, currency, tax treatment and terms before payment. Check renewal and cancellation details there.",
+        "manage",
+        "Control your subscription",
+        "Use your account billing portal to review invoices, change payment details and cancel renewal. Cancellation and statutory refund rights are different; read the cancellation information before purchase.",
       ],
     ],
   },
   about: {
-    title: "The question behind the headline.",
+    title: "A disciplined view of market events.",
     description:
-      "Obtriq is a market research platform organised around sources, catalysts and evidence.",
+      "Obtriq connects company disclosures, news catalysts and historical market research.",
     sections: [
       [
+        "purpose",
         "Signal over noise.",
-        "Markets produce more information than an individual can follow. Obtriq connects disclosures and news with structured research and historical context so the next question is easier to investigate.",
+        "The purpose is practical: make an event easier to investigate, preserve its context and review what followed. The platform brings ingestion, classification, historical comparison and outcome mechanisms into a connected research workflow.",
       ],
       [
-        "A research tool with limits",
-        "Obtriq does not provide personalised advice or buy/sell instructions. Evidence quality matters more than a persuasive score. Unresolved qualification must remain visible.",
+        "principles",
+        "Evidence first",
+        "Original source material should remain distinguishable from an automated interpretation. A useful comparison needs context. A result requires mature data and valid provenance. These principles guide both the software and how it is presented.",
       ],
       [
-        "Across formats",
-        "The platform encompasses desktop research, a developing mobile companion and the LIVE broadcast direction. Availability is described by capability.",
+        "independence",
+        "Clear boundaries",
+        "No broker connection or trading execution is offered by this website. Research and forecasts carry limits. Regulatory and data-licensing questions require assessment of actual functionality, not reliance on a disclaimer.",
       ],
     ],
   },

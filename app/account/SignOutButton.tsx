@@ -1,3 +1,32 @@
 "use client";
+import { useState } from "react";
 import { createClient } from "../../lib/supabase";
-export default function SignOutButton(){async function signOut(){await createClient().auth.signOut();window.location.assign("/");}return <button onClick={signOut} className="rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold hover:bg-white/10">Sign out</button>}
+export default function SignOutButton() {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  return (
+    <div>
+      <button
+        className="link-button"
+        disabled={busy}
+        onClick={async () => {
+          setBusy(true);
+          setError("");
+          try {
+            const { error } = await createClient().auth.signOut({
+              scope: "local",
+            });
+            if (error) throw error;
+            location.assign("/login");
+          } catch {
+            setError("Sign-out failed. Please try again.");
+            setBusy(false);
+          }
+        }}
+      >
+        {busy ? "Signing out…" : "Sign out"}
+      </button>
+      {error && <p role="alert">{error}</p>}
+    </div>
+  );
+}

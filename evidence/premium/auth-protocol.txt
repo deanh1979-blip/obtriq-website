@@ -1,0 +1,5 @@
+
+> obtriq-website@0.1.0 test:protocol
+> node tests/premium-auth-service.mjs --self-test
+
+Synthetic protocol and installed-Supabase-SDK self-test: 25 checks PASS. No external request or real provider used.

@@ -1,0 +1,16 @@
+{
+  "sourceComponent": "C:/Obtriq/workspaces/sec-operation-reliability-20261125/apps/desktop/src/IntelligenceEngine.jsx",
+  "sourceSha256": "35743fe2c5d71e5b0e0a4ddfbd654b93bd58c88935bdf95d1605a009fb19b160",
+  "outputSha256": "4b51c476c8c1e87ec910077a785c6ded6f3efb63cb5ebf8198577eb4973f500f",
+  "renderMethod": "Actual desktop component, synthetic initial React state, static server render; effects absent; external import allowlist; fetch prohibited.",
+  "theme": "Native light presentation retained because component hardcodes white surfaces.",
+  "recordSource": "Entirely invented inline in scripts/render-product-demo.mjs; no captured genuine records loaded.",
+  "adaptations": [
+    "Network services replaced with throw-only stubs",
+    "NEWS child omitted; no NEWS view claimed",
+    "Research-request bookkeeping replaced with no-op stubs",
+    "Build environment flags false",
+    "Initial data and sessions set to synthetic constants",
+    "Live-from-database status replaced with Synthetic demonstration"
+  ]
+}

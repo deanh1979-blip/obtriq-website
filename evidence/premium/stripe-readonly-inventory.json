@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-11-28T08:05:46.795Z",
+  "testModeKey": true,
+  "price": {
+    "livemode": false,
+    "active": true,
+    "currency": "gbp",
+    "unitAmount": 2000,
+    "recurring": {
+      "interval": "month",
+      "intervalCount": 1
+    }
+  },
+  "webhooks": [],
+  "portal": [
+    {
+      "active": true,
+      "isDefault": true,
+      "livemode": false,
+      "features": {
+        "subscriptionCancel": true,
+        "paymentMethodUpdate": true,
+        "invoiceHistory": true
+      }
+    }
+  ],
+  "safeToCreateIsolatedFixtures": true,
+  "result": "READ_ONLY_INVENTORY_PASS"
+}

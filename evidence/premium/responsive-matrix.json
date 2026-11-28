@@ -1,0 +1,258 @@
+[
+  {
+    "route": "/",
+    "requested": 390,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/platform",
+    "requested": 390,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/methodology",
+    "requested": 390,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/mobile",
+    "requested": 390,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/pricing",
+    "requested": 390,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/terms",
+    "requested": 390,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/learn",
+    "requested": 390,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/login",
+    "requested": 390,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/",
+    "requested": 768,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/platform",
+    "requested": 768,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/methodology",
+    "requested": 768,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/mobile",
+    "requested": 768,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/pricing",
+    "requested": 768,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/terms",
+    "requested": 768,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/learn",
+    "requested": 768,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/login",
+    "requested": 768,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/",
+    "requested": 1280,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/platform",
+    "requested": 1280,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/methodology",
+    "requested": 1280,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/mobile",
+    "requested": 1280,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/pricing",
+    "requested": 1280,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/terms",
+    "requested": 1280,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/learn",
+    "requested": 1280,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/login",
+    "requested": 1280,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/",
+    "requested": 1920,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/platform",
+    "requested": 1920,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/methodology",
+    "requested": 1920,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/mobile",
+    "requested": 1920,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/pricing",
+    "requested": 1920,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/terms",
+    "requested": 1920,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/learn",
+    "requested": 1920,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/login",
+    "requested": 1920,
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  }
+]

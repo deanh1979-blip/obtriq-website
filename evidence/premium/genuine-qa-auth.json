@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-11-28T08:09:49.102Z",
+  "scope": "Existing dedicated QA subject only; genuine password/refresh/session and own account/entitlement reads. No credentials or user details retained.",
+  "cases": [
+    {
+      "name": "QA entitlement window checked before network use",
+      "result": "PASS",
+      "expiresAt": "2026-11-28T17:33:12.000Z"
+    },
+    {
+      "name": "genuine dedicated QA password grant",
+      "result": "PASS",
+      "httpStatus": 200,
+      "subjectMatches": true
+    },
+    {
+      "name": "genuine own account API subject isolation",
+      "result": "PASS",
+      "httpStatus": 200,
+      "subjectMatches": true
+    },
+    {
+      "name": "genuine own current entitlement recognized",
+      "result": "PASS",
+      "httpStatus": 200,
+      "active": true
+    },
+    {
+      "name": "genuine dedicated QA refresh_token grant",
+      "result": "PASS",
+      "httpStatus": 200,
+      "subjectMatches": true
+    },
+    {
+      "name": "own entitlement persists after genuine session refresh",
+      "result": "PASS",
+      "httpStatus": 200,
+      "active": true
+    },
+    {
+      "name": "new probe session local-scope logout",
+      "result": "PASS",
+      "httpStatus": 204
+    }
+  ],
+  "requests": 6,
+  "result": "PASS",
+  "finishedAt": "2026-11-28T08:09:55.576Z"
+}

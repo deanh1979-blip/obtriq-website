@@ -1,7 +1,9 @@
+import { canonical } from "../../lib/site";
 import type { Metadata } from "next";
 import { Shell } from "../components/ResearchSite";
 export const metadata: Metadata = {
   title: "Research library",
+  alternates: { canonical: canonical("/learn") },
   description:
     "Plain-English guides to SEC filings, catalysts and research discipline.",
 };
@@ -33,7 +35,7 @@ export default function Page() {
         <div className="learn-list">
           {guides.map(([t, s]) => (
             <a key={s} href={`/research-library/${s}`}>
-              {t} ↗
+              {t}
             </a>
           ))}
         </div>

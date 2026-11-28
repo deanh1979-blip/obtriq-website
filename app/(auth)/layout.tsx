@@ -1,10 +1,29 @@
-export default function AuthLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+export default function AuthLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <main className="min-h-screen bg-[#07111f] px-6 py-16 text-white">
-      <div className="mx-auto w-full max-w-md">
-        <a href="/" className="mb-10 inline-block text-sm font-semibold tracking-[0.28em]">OBTRIQ</a>
-        {children}
-      </div>
-    </main>
+    <>
+      <Navbar />
+      <main id="content" className="auth-main">
+        <div className="auth-layout">
+          <aside className="auth-aside">
+            <p className="eyebrow">YOUR OBTRIQ ACCOUNT</p>
+            <h2>One place for your membership and access.</h2>
+            <p>
+              Manage your subscription, check your entitlement and find the
+              right software release.
+            </p>
+            <p>
+              Account credentials remain with the existing authentication
+              service. Payments are handled through Stripe.
+            </p>
+          </aside>
+          <div className="auth-panel">{children}</div>
+        </div>
+      </main>
+      <Footer />
+    </>
   );
 }

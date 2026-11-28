@@ -1,51 +1,51 @@
+import { requestOrigin } from "../security";
+import { boundedFetch } from "../bounded-fetch";
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
-
-  const supabase = createServerClient(
+  const c = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
     {
+      global: { fetch: boundedFetch },
       cookies: {
         getAll() {
           return request.cookies.getAll();
         },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) => {
-            request.cookies.set(name, value);
-          });
-
+        setAll(values) {
+          values.forEach(({ name, value }) => request.cookies.set(name, value));
           response = NextResponse.next({ request });
-
-          cookiesToSet.forEach(({ name, value, options }) => {
-            response.cookies.set(name, value, options);
-          });
+          values.forEach(({ name, value, options }) =>
+            response.cookies.set(name, value, options),
+          );
         },
       },
     },
   );
-
-  const { data: { user } } = await supabase.auth.getUser();
-  const pathname = request.nextUrl.pathname;
-  const protectedRoute =
-    pathname === "/account" || pathname.startsWith("/account/") ||
-    pathname === "/dashboard" || pathname.startsWith("/dashboard/");
-
-  if (!user && protectedRoute) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/login";
-    url.searchParams.set("next", pathname);
-    return NextResponse.redirect(url);
+  let user = null;
+  try {
+    user = (await c.auth.getUser()).data.user;
+  } catch {}
+  const path = request.nextUrl.pathname;
+  const protectedPage =
+    path === "/account" ||
+    path.startsWith("/account/") ||
+    path === "/dashboard";
+  function move(url: URL) {
+    const redirect = NextResponse.redirect(url);
+    response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
+    redirect.headers.set("Cache-Control", "no-store");
+    return redirect;
   }
-
-  if (user && (pathname === "/login" || pathname === "/register")) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/account";
-    url.search = "";
-    return NextResponse.redirect(url);
+  if (!user && protectedPage) {
+    const url = new URL("/login", requestOrigin(request));
+    url.searchParams.set("next", path);
+    return move(url);
   }
-
+  if (user && (path === "/login" || path === "/register")) {
+    const url = new URL("/account", requestOrigin(request));
+    return move(url);
+  }
   return response;
 }

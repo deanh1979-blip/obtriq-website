@@ -1,3 +1,4 @@
 import { redirect } from "next/navigation";
-import { createClient } from "../../lib/supabase/server";
-export default async function DashboardPage(){const supabase=await createClient();const{data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");const{data:entitlement}=await supabase.from("entitlements").select("desktop_access,status").eq("user_id",user.id).maybeSingle();const active=entitlement?.status==="active"&&entitlement.desktop_access;return <main className="min-h-screen bg-[#07111f] px-6 py-14 text-white"><div className="mx-auto max-w-4xl"><a href="/" className="text-sm font-semibold tracking-[0.28em]">OBTRIQ</a><section className="mt-12 rounded-3xl border border-white/10 bg-white/[0.06] p-8"><h1 className="text-3xl font-semibold">Subscriber dashboard</h1><p className="mt-4 text-slate-300">{active?"Your Obtriq entitlement is active.":"Your account is authenticated, but subscriber access has not been enabled."}</p></section></div></main>}
+export default function Page() {
+  redirect("/account");
+}

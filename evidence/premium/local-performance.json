@@ -1,0 +1,80 @@
+{
+  "scope": "Optimized local loopback HTTP HTML delivery; no network throttling, browser rendering, field CWV or Lighthouse claim.",
+  "results": [
+    {
+      "route": "/",
+      "htmlBytes": 40578,
+      "firstMs": 48.6,
+      "warmMedianMs": 5.1,
+      "samplesMs": [
+        48.6,
+        6.3,
+        6,
+        5.1,
+        4.5,
+        4.7,
+        5.1
+      ]
+    },
+    {
+      "route": "/platform",
+      "htmlBytes": 23221,
+      "firstMs": 4,
+      "warmMedianMs": 4.3,
+      "samplesMs": [
+        4,
+        3.7,
+        4.8,
+        4.3,
+        4.4,
+        3.6,
+        3
+      ]
+    },
+    {
+      "route": "/pricing",
+      "htmlBytes": 23455,
+      "firstMs": 3.7,
+      "warmMedianMs": 3.7,
+      "samplesMs": [
+        3.7,
+        3.6,
+        3.1,
+        3.1,
+        3.9,
+        4.2,
+        3.7
+      ]
+    },
+    {
+      "route": "/terms",
+      "htmlBytes": 28376,
+      "firstMs": 3.2,
+      "warmMedianMs": 3.3,
+      "samplesMs": [
+        3.2,
+        3,
+        3.3,
+        3.6,
+        3.5,
+        3,
+        3
+      ]
+    },
+    {
+      "route": "/login",
+      "htmlBytes": 24836,
+      "firstMs": 6.2,
+      "warmMedianMs": 4.8,
+      "samplesMs": [
+        6.2,
+        5.3,
+        5.3,
+        4.5,
+        4.7,
+        4.4,
+        4.8
+      ]
+    }
+  ]
+}

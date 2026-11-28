@@ -1,3 +1,4 @@
+import {canonical} from "../../../lib/site";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -55,7 +56,7 @@ const guides: Record<string, Guide> = {
       },
       {
         "type": "paragraph",
-        "text": "Understanding how these filings work won't tell you whether to buy or sell a stock, but it will help you separate verified corporate information from rumours, speculation and social media hype."
+        "text": "Understanding how these filings work won't tell you whether to buy or sell a stock, but it will help you separate source-disclosed corporate information from rumours, speculation and social media hype."
       },
       {
         "type": "heading",
@@ -71,7 +72,7 @@ const guides: Record<string, Guide> = {
       },
       {
         "type": "paragraph",
-        "text": "Every company listed on major U.S. stock exchanges must comply with SEC reporting requirements."
+        "text": "US-listed issuers have applicable reporting obligations; foreign private issuers may use different forms, including Form 6-K and Form 20-F."
       },
       {
         "type": "paragraph",
@@ -391,7 +392,7 @@ const guides: Record<string, Guide> = {
       },
       {
         "type": "paragraph",
-        "text": "No. Earnings are typically reported on Form 10-Q, which is quarterly, or Form 10-K, which is annual. An 8-K is used to disclose significant events that occur between those scheduled reports."
+        "text": "Not exactly. Annual and quarterly reports contain financial statements, while earnings announcements can also be furnished on Form 8-K, including under Item 2.02. The content and applicable form matter."
       },
       {
         "type": "subheading",
@@ -1732,6 +1733,7 @@ export async function generateMetadata({
 
   return {
     title: guide.seoTitle,
+    alternates: {canonical:canonical(`/research-library/${slug}`)},
     description: guide.metaDescription,
   };
 }
@@ -1916,21 +1918,13 @@ function RenderBlock({
 }) {
   switch (block.type) {
     case "heading": {
-      const visualKind = getSectionVisualKind(block.text);
+
 
       return (
         <section key={index}>
           <h2 className="mt-12 text-3xl font-semibold tracking-tight text-[#071a3d]">
             {block.text}
           </h2>
-
-          {visualKind && (
-            <GuideVisual
-              kind={visualKind}
-              title={`${block.text} illustration`}
-              compact
-            />
-          )}
         </section>
       );
     }
@@ -1986,7 +1980,7 @@ export default async function GuidePage({ params }: PageProps) {
     <main className="guide-page">
       <article className="mx-auto max-w-4xl px-6 py-20">
         <Link href="/learn" className="text-sm font-semibold text-[#2563eb]">
-          ← Back to Research Library
+          Back to Research Library
         </Link>
 
         <h1 className="mt-8 text-5xl font-semibold tracking-tight text-[#071a3d]">
@@ -1997,8 +1991,9 @@ export default async function GuidePage({ params }: PageProps) {
           {guide.metaDescription}
         </p>
 
-        <GuideVisual kind={guide.heroVisual} title={`${guide.title} illustration`} />
 
+
+        <p className="notice">Educational guide. Check original issuer disclosures and the applicable reporting rules. Research outputs do not establish suitability or guaranteed returns.</p>
         <div className="mt-10 space-y-6">
           {guide.content.map((block, index) => (
             <RenderBlock key={index} block={block} index={index} />

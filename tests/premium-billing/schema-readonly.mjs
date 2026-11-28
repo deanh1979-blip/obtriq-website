@@ -1,0 +1,6 @@
+import fs from 'node:fs';
+const env=Object.fromEntries(fs.readFileSync('C:/Obtriq/obtriq-production/apps/api/.env','utf8').split(/\r?\n/).flatMap(line=>{const m=line.match(/^([A-Z][A-Z0-9_]*)=(.*)$/);return m?[[m[1],m[2].trim().replace(/^['"]|['"]$/g,'')]]:[]}));
+const key=env.SUPABASE_SECRET_KEY||env.SUPABASE_SERVICE_ROLE_KEY;
+const report={scope:'Read-only PostgREST OpenAPI metadata; no table rows requested.',checkedAt:new Date().toISOString()};
+try{const r=await fetch(env.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/',{headers:{apikey:key,Authorization:'Bearer '+key,Accept:'application/openapi+json'},signal:AbortSignal.timeout(15000),redirect:'error'});report.httpStatus=r.status;if(!r.ok)throw Error();const doc=await r.json();report.tables=Object.fromEntries(['profiles','subscriptions','entitlements','stripe_events'].map(name=>{const d=doc.definitions?.[name];return [name,d?{columns:Object.keys(d.properties||{}),required:d.required||[]}:null]}));report.result='PASS_METADATA_ONLY';}catch{report.result='BLOCKED';}
+fs.mkdirSync('evidence/premium',{recursive:true});fs.writeFileSync('evidence/premium/schema-readonly.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));

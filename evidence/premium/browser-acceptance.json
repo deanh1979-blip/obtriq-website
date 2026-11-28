@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-28",
+  "scope": "Actual Chromium UI with installed Supabase SDK against loopback synthetic protocol; genuine-provider evidence is separate.",
+  "passed": [
+    "Invalid sign-in safe error and pending reset",
+    "Valid synthetic sign-in to account",
+    "Session restored on reload",
+    "Profile save persisted after origin fix",
+    "Sign-out and protected account/settings redirect",
+    "Synthetic signup requires confirmation",
+    "PKCE confirmation keeps browser-facing origin after fix",
+    "Recovery request presents non-enumerating result",
+    "Recovery callback opens authenticated reset form",
+    "Password mismatch validation",
+    "Synthetic password update then successful fresh sign-in",
+    "Necessary-only preference saved",
+    "Desktop product tabs via click and arrow keyboard",
+    "Image dialog opens/closes with native focus",
+    "Phone navigation open and Escape focus restoration",
+    "Payment-return URL alone grants no access; status button asks sign-in",
+    "Malformed billing response produces safe browser error without redirect",
+    "Authenticated account-record export produces an actual browser download"
+  ],
+  "defects_remediated": [
+    "same-origin helper compared internal localhost URL instead of browser Host",
+    "confirmation callback redirected to internal hostname, losing visible session",
+    "fetch timeout ended at headers instead of completed response body"
+  ],
+  "not_claimed": [
+    "Actual email inbox delivery",
+    "Real hosted Checkout completed in browser",
+    "Real production registration/recovery/password/settings mutation",
+    "Deployed webhook to production Supabase",
+    "WCAG certification or field Core Web Vitals"
+  ]
+}

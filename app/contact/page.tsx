@@ -1,7 +1,9 @@
+import { canonical } from "../../lib/site";
 import type { Metadata } from "next";
 import { Shell, Action } from "../components/ResearchSite";
 export const metadata: Metadata = {
   title: "Support & FAQs",
+  alternates: { canonical: canonical("/contact") },
   description: "Contact Obtriq for account, billing and product questions.",
 };
 const faqs = [
@@ -15,7 +17,7 @@ const faqs = [
   ],
   [
     "Is mobile publicly available?",
-    "No public store release is confirmed. Android has private isolated testing evidence. Production integration and native iOS qualification remain outstanding.",
+    "No public store release is confirmed. Android has private genuine integration evidence. Earlier iOS simulator testing exists; current-version and device qualification remain outstanding.",
   ],
   [
     "Are IQ scores probabilities of success?",

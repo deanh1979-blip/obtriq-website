@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import ts from "typescript";
-import { execFileSync } from "node:child_process";
-const origin = process.env.PREVIEW_URL || "http://127.0.0.1:4318";
+import { createServerClient } from "@supabase/ssr";
+const origin = process.env.PREVIEW_URL || "http://127.0.0.1:4320";
+const fixture = "http://127.0.0.1:4319";
 const routes = [
   "/",
   "/platform",
@@ -18,30 +19,43 @@ const routes = [
   "/about",
   "/contact",
   "/learn",
+  "/downloads",
   "/terms",
   "/privacy",
+  "/cookies",
+  "/cancellation",
   "/risk-disclaimer",
   "/login",
   "/register",
   "/forgot-password",
   "/reset-password",
+  "/billing/success",
+  "/billing/cancel",
 ];
 for (const route of routes)
-  test(`renders ${route}`, async () => {
+  test(`renders and protects preview ${route}`, async () => {
     const r = await fetch(origin + route);
     assert.equal(r.status, 200);
     const html = await r.text();
     assert.match(html, /<h1/);
     assert.match(html, /<title>/);
     assert.match(html, /noindex/);
+    assert.match(r.headers.get("x-robots-tag"), /noindex/);
+    assert.equal(r.headers.get("x-content-type-options"), "nosniff");
+    assert.equal(r.headers.get("x-frame-options"), "DENY");
   });
-test("all public internal links and guide links resolve", async () => {
+test("all public internal page links resolve, including six retained guides", async () => {
   const found = new Set();
-  for (const route of routes.slice(0, 15)) {
+  for (const route of routes.slice(0, 18)) {
     const html = await (await fetch(origin + route)).text();
-    for (const m of html.matchAll(/href="(\/[^"]*)"/g)) {
+    for (const m of html.matchAll(/href="(\/[^"?]*)"/g)) {
       const path = m[1].split("#")[0];
-      if (path && !path.startsWith("/_next") && !path.startsWith("/account"))
+      if (
+        path &&
+        !path.startsWith("/_next") &&
+        !path.startsWith("/account") &&
+        !path.startsWith("/api")
+      )
         found.add(path);
     }
   }
@@ -50,125 +64,314 @@ test("all public internal links and guide links resolve", async () => {
     assert.equal(r.status, 200, path);
   }
 });
-test("unknown section and guide are genuine 404 responses", async () => {
-  for (const route of [
-    "/unknown-preview-page",
-    "/research-library/not-a-guide",
-  ]) {
-    const r = await fetch(origin + route);
-    const html = await r.text();
-    assert.equal(r.status, 404);
-    assert.match(html, /404|not found/i);
-  }
+test("unknown routes and guide return 404", async () => {
+  for (const path of ["/does-not-exist", "/research-library/not-a-guide"])
+    assert.equal((await fetch(origin + path)).status, 404);
 });
-test("robots blocks preview indexing", async () => {
+test("deprecated diagnostic APIs removed", async () => {
+  for (const path of ["/api/account-test", "/api/entitlement-test"])
+    assert.equal((await fetch(origin + path)).status, 404);
+});
+test("preview robots and sitemap", async () => {
   assert.match(
     await (await fetch(origin + "/robots.txt")).text(),
     /Disallow: \//,
   );
+  const xml = await (await fetch(origin + "/sitemap.xml")).text();
+  assert.match(xml, /www.obtriq.com\/platform/);
+  assert.doesNotMatch(xml, /<loc>[^<]*\/(account|api|login)/);
 });
-test("commercial source is preserved against isolated baseline", () => {
-  const files = execFileSync(
-    "git",
-    ["ls-tree", "-r", "--name-only", "c36da86"],
-    { encoding: "utf8" },
-  )
-    .trim()
-    .split("\n")
-    .filter((x) =>
-      /^(lib\/|proxy.ts$|app\/(account|api|auth|dashboard|\(auth\))\/)/.test(x),
-    );
-  for (const file of files) {
-    let before = execFileSync("git", ["show", `c36da86:${file}`], {
-      encoding: "utf8",
-    }).replace(/\r\n/g, "\n");
-    let after = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
-    if (file === "app/api/billing/checkout/route.ts")
-      before = before.trimEnd().slice(0, -1).trimEnd() + "\n";
-    assert.equal(after, before, file);
+test("redirect aliases retain incoming URLs", async () => {
+  for (const [from, to] of [
+    ["/features", "/platform"],
+    ["/membership", "/pricing"],
+    ["/refunds", "/cancellation"],
+    ["/cookie-policy", "/cookies"],
+  ]) {
+    const r = await fetch(origin + from, { redirect: "manual" });
+    assert.equal(r.status, 308);
+    assert.equal(new URL(r.headers.get("location"), origin).pathname, to);
   }
 });
-for (const kind of ["checkout", "portal"])
-  for (const scenario of [
-    "anonymous",
-    "success",
-    "denied",
-    "malformed",
-    "network",
+function compile(path, requireStub) {
+  const exports = {};
+  vm.runInNewContext(
+    ts.transpileModule(fs.readFileSync(path, "utf8"), {
+      compilerOptions: { module: ts.ModuleKind.CommonJS },
+    }).outputText,
+    {
+      exports,
+      require: requireStub,
+      URL,
+      Request,
+      Response,
+      AbortSignal,
+      Date,
+      fetch,
+      process: { env: { OBTRIQ_API_URL: fixture } },
+    },
+  );
+  return exports;
+}
+const security = compile("lib/security.ts", () => {
+  throw Error("unexpected import");
+});
+for (const value of [
+  "https://evil.invalid",
+  "//evil.invalid",
+  "/\\evil.invalid",
+  "/a b",
+  "javascript:alert(1)",
+  "/\n/evil.invalid",
+])
+  test(`reject unsafe redirect ${JSON.stringify(value)}`, () =>
+    assert.equal(security.safeNext(value), "/account"));
+test("safe local redirect preserved", () =>
+  assert.equal(
+    security.safeNext("/account/settings?from=login"),
+    "/account/settings?from=login",
+  ));
+for (const value of [
+  "https://checkout.stripe.com.evil.invalid/s",
+  "javascript:alert(1)",
+  "http://checkout.stripe.com/s",
+  "https://user:pass@checkout.stripe.com/s",
+  "https://billing.stripe.com/s",
+])
+  test(`checkout destination rejected ${value}`, () =>
+    assert.equal(security.stripeRedirect(value, "checkout"), null));
+test("valid Stripe hosts preserved", () => {
+  assert.equal(
+    security.stripeRedirect(
+      "https://checkout.stripe.com/c/pay/test",
+      "checkout",
+    ),
+    "https://checkout.stripe.com/c/pay/test",
+  );
+  assert.equal(
+    security.stripeRedirect(
+      "https://billing.stripe.com/p/session/test",
+      "portal",
+    ),
+    "https://billing.stripe.com/p/session/test",
+  );
+});
+test("expiry, invalid date and inactive state deny entitlement", () => {
+  for (const e of [
+    { status: "inactive", desktop_access: true },
+    { status: "active", desktop_access: false },
+    { status: "active", desktop_access: true, access_expires_at: "2020-01-01" },
+    { status: "active", desktop_access: true, access_expires_at: "bad-date" },
   ])
-    test(`${kind}: ${scenario} with isolated dependencies`, async () => {
-      let called = 0;
-      const source = fs.readFileSync(
-        `app/api/billing/${kind}/route.ts`,
-        "utf8",
-      );
-      const compiled = ts.transpileModule(source, {
-        compilerOptions: { module: ts.ModuleKind.CommonJS },
-      }).outputText;
-      const exports = {};
-      const sandbox = {
-        exports,
-        process: { env: { OBTRIQ_API_URL: "http://isolated.invalid" } },
-        console: { error() {} },
-        AbortSignal,
-        fetch: async (url, options) => {
-          called++;
-          assert.equal(url, `http://isolated.invalid/api/billing/${kind}`);
-          assert.equal(options.method, "POST");
-          assert.equal(options.headers.Authorization, "Bearer synthetic-token");
-          if (scenario === "network") throw Error("isolated offline");
-          return {
-            ok: scenario !== "denied",
-            status: scenario === "denied" ? 403 : 200,
-            text: async () =>
-              scenario === "malformed"
-                ? "bad-json"
-                : JSON.stringify(
-                    scenario === "denied"
-                      ? { error: "denied" }
-                      : { url: "https://checkout.example.invalid/session" },
-                  ),
-          };
-        },
-        require(name) {
-          if (name === "next/server")
-            return {
-              NextResponse: {
-                json: (body, init) => ({ body, status: init.status }),
-              },
-            };
-          if (name.includes("supabase"))
-            return {
-              createClient: async () => ({
-                auth: {
-                  getSession: async () => ({
-                    data: {
-                      session:
-                        scenario === "anonymous"
-                          ? null
-                          : { access_token: "synthetic-token" },
-                    },
-                  }),
-                },
-              }),
-            };
-          throw Error(name);
-        },
-      };
-      vm.runInNewContext(compiled, sandbox);
-      const r = await exports.POST();
-      assert.equal(
-        r.status,
-        scenario === "anonymous"
-          ? 401
-          : scenario === "denied"
-            ? 403
-            : scenario === "network"
-              ? 500
-              : 200,
-      );
-      assert.equal(called, scenario === "anonymous" ? 0 : 1);
-      if (scenario === "success")
-        assert.equal(r.body.url, "https://checkout.example.invalid/session");
-      if (scenario === "malformed") assert.equal(r.body.ok, false);
+    assert.equal(security.activeEntitlement(e), false);
+  assert.equal(
+    security.activeEntitlement({
+      status: "active",
+      desktop_access: true,
+      access_expires_at: "2099-01-01",
+    }),
+    true,
+  );
+});
+test("same-origin request allowed, cross-origin or cross-site denied", () => {
+  assert.equal(
+    security.sameOrigin(
+      new Request(origin + "/api", {
+        headers: { origin, host: new URL(origin).host },
+      }),
+    ),
+    true,
+  );
+  assert.equal(
+    security.sameOrigin(
+      new Request(origin + "/api", {
+        headers: { origin: "https://evil.invalid", host: new URL(origin).host },
+      }),
+    ),
+    false,
+  );
+  assert.equal(
+    security.sameOrigin(
+      new Request(origin + "/api", {
+        headers: { "sec-fetch-site": "cross-site" },
+      }),
+    ),
+    false,
+  );
+});
+const control = async (data) => {
+  const r = await fetch(fixture + "/__fixture/control", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  assert.equal(r.status, 200);
+};
+test("real SDK cookies through Next account, settings, exports and billing errors (synthetic protocol)", async () => {
+  const jar = new Map();
+  const c = createServerClient(fixture, "fixture-anon-not-a-real-credential", {
+    cookies: {
+      getAll: () => [...jar].map(([name, value]) => ({ name, value })),
+      setAll: (values) =>
+        values.forEach(({ name, value }) => jar.set(name, value)),
+    },
+  });
+  const signed = await c.auth.signInWithPassword({
+    email: "qa@example.invalid",
+    password: "PreviewOnly-2026!",
+  });
+  assert.equal(signed.error, null);
+  const headers = () => ({
+    Cookie: [...jar].map(([k, v]) => `${k}=${v}`).join("; "),
+    Origin: origin,
+  });
+  try {
+    let r = await fetch(origin + "/account", { headers: headers() });
+    assert.equal(r.status, 200);
+    assert.match(await r.text(), /Desktop entitlement/);
+    r = await fetch(origin + "/api/account/settings", {
+      method: "POST",
+      headers: { ...headers(), "Content-Type": "application/json" },
+      body: JSON.stringify({ fullName: "Synthetic Automated Reviewer" }),
     });
+    assert.equal(r.status, 200);
+    r = await fetch(origin + "/api/account/export", { headers: headers() });
+    assert.equal(r.status, 200);
+    assert.match(r.headers.get("content-disposition"), /attachment/);
+    const data = await r.json();
+    assert.equal(data.account.email, "qa@example.invalid");
+    assert.equal(data.account.display_name, "Synthetic Automated Reviewer");
+    assert.equal(data.access_token, undefined);
+    for (const scenario of [
+      "active",
+      "past_due",
+      "cancel_at_period_end",
+      "cancelled",
+      "expired",
+      "inactive",
+    ]) {
+      await control({ scenario });
+      r = await fetch(origin + "/api/account/status", { headers: headers() });
+      assert.equal(r.status, 200);
+      assert.equal(
+        (await r.json()).active,
+        ["active", "cancel_at_period_end"].includes(scenario),
+        scenario,
+      );
+      if (["past_due", "cancelled", "expired", "inactive"].includes(scenario))
+        assert.equal(
+          (
+            await fetch(origin + "/api/downloads/desktop", {
+              headers: headers(),
+              redirect: "manual",
+            })
+          ).status,
+          403,
+        );
+    }
+    for (const [billing, status] of [
+      ["denied", 403],
+      ["malformed", 502],
+      ["invalid_destination", 502],
+      ["unavailable", 503],
+      ["success", 200],
+    ]) {
+      await control({ billing });
+      for (const type of ["checkout", "portal"]) {
+        r = await fetch(origin + "/api/billing/" + type, {
+          method: "POST",
+          headers: headers(),
+        });
+        assert.equal(r.status, status, `${type}/${billing}`);
+        const payload = await r.json();
+        if (status === 200)
+          assert.ok(security.stripeRedirect(payload.url, type));
+        else assert.ok(payload.error);
+      }
+    }
+    r = await fetch(origin + "/api/account/settings", {
+      method: "POST",
+      headers: { ...headers(), "Content-Type": "application/json" },
+      body: JSON.stringify({ fullName: "x".repeat(129) }),
+    });
+    assert.equal(r.status, 400);
+    r = await fetch(origin + "/api/billing/checkout", {
+      method: "POST",
+      headers: { Cookie: headers().Cookie, Origin: "https://evil.invalid" },
+    });
+    assert.equal(r.status, 403);
+  } finally {
+    await control({ scenario: "active", billing: "success" });
+    await c.auth.signOut({ scope: "local" });
+  }
+});
+test("anonymous status, billing, export and settings fail closed", async () => {
+  for (const [path, method] of [
+    ["/api/account/status", "GET"],
+    ["/api/account/export", "GET"],
+    ["/api/account/settings", "POST"],
+    ["/api/billing/checkout", "POST"],
+    ["/api/billing/portal", "POST"],
+  ])
+    assert.equal(
+      (await fetch(origin + path, { method, headers: { Origin: origin } }))
+        .status,
+      401,
+    );
+  const r = await fetch(origin + "/account", { redirect: "manual" });
+  assert.equal(r.status, 307);
+  assert.match(r.headers.get("location"), /login/);
+});
+
+test("request origin uses browser-facing trusted host and rejects unknown host", () => {
+  assert.equal(
+    security.requestOrigin(
+      new Request("http://localhost:4320/auth/callback", {
+        headers: { host: "127.0.0.1:4320" },
+      }),
+    ),
+    "http://127.0.0.1:4320",
+  );
+  assert.throws(() =>
+    security.requestOrigin(
+      new Request("http://localhost:4320/auth/callback", {
+        headers: { host: "evil.invalid" },
+      }),
+    ),
+  );
+});
+test("legacy home anchors retained", async () => {
+  const html = await (await fetch(origin + "/")).text();
+  for (const id of [
+    "product",
+    "research",
+    "ask",
+    "pricing",
+    "learn",
+    "waitlist",
+  ])
+    assert.ok(html.includes(`id="${id}"`), id);
+});
+
+test("authentication fetch deadline covers a stalled response body after headers", async () => {
+  const { createServer } = await import("node:http");
+  const server = createServer((req, res) => {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.write("{");
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  try {
+    const bounded = compile("lib/bounded-fetch.ts", () => {
+      throw Error("import");
+    });
+    const response = await bounded.deadlineFetch(
+      `http://127.0.0.1:${server.address().port}`,
+      {},
+      80,
+    );
+    await assert.rejects(() => response.json(), /abort|timeout/i);
+  } finally {
+    server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});

@@ -1,47 +1,47 @@
 export const availability = [
   [
-    "SEC filing intelligence",
-    "Existing capability",
-    "8-K Scanner and source-led research tools exist. Classification quality remains subject to qualification.",
+    "SEC & company-news research",
+    "Existing software",
+    "Source-linked filing and news workflows; coverage and classification quality vary.",
   ],
   [
-    "Titan news & catalyst research",
-    "Existing capability",
-    "News ingestion and historical comparison exist. Source coverage and freshness vary.",
-  ],
-  [
-    "IQ & Calibration",
+    "IQ & ranked opportunities",
     "Under qualification",
-    "Research scoring is implemented. Scores are not validated probabilities or trading performance.",
+    "Research scoring and ranking exist; no validated probability or trading-edge claim.",
   ],
   [
-    "T+1 verification & performance",
+    "Databento & T+1 review",
     "Under qualification",
-    "Outcome reconciliation exists. Maturity, provenance and eligibility require qualification.",
+    "Reconciliation mechanisms exist; mature eligible outcomes and source provenance must be established.",
   ],
   [
     "Android companion",
-    "In development",
-    "Private isolated HTTPS and physical Android testing completed. Production access, push, store billing and release remain gated.",
+    "Private qualification",
+    "0.7.0 genuine cloud integration tested on bounded physical/emulator configurations; not a store release.",
   ],
   [
     "iOS companion",
     "In development",
-    "Shared implementation and exports exist. Native runtime and signing remain unqualified.",
+    "Historical native simulator evidence exists; current-version/device qualification remains outstanding.",
   ],
   [
     "Obtriq LIVE",
     "In development",
-    "Broadcast frontend exists. Public stream availability and validated reporting are unconfirmed.",
+    "Broadcast frontend exists; public stream, rights and schedule are not confirmed.",
   ],
   [
     "Qualified public reporting",
-    "Coming soon",
-    "Planned reporting of eligible outcomes with exclusions and provenance. No release date is committed.",
+    "Planned",
+    "Transparent cohort, exclusions and outcome reporting; no committed date.",
+  ],
+  [
+    "Push, store billing & sync",
+    "In development",
+    "Not accepted for commercial mobile release.",
   ],
   [
     "Ask Obtriq",
     "Planned",
-    "Research-assistance direction. Availability and supported scope are unconfirmed.",
+    "Research-assistance direction; supported scope and release are unconfirmed.",
   ],
 ] as const;

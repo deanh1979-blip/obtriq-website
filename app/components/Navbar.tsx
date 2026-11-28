@@ -1,35 +1,54 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import Brand from "./Brand";
 const links = [
   ["Platform", "/platform"],
   ["Methodology", "/methodology"],
-  ["Obtriq LIVE", "/live"],
+  ["LIVE", "/live"],
   ["Learn", "/learn"],
   ["Membership", "/pricing"],
 ];
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const path = usePathname();
+  useEffect(() => {
+    function key(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setOpen(false);
+        button.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", key);
+    return () => document.removeEventListener("keydown", key);
+  }, []);
   return (
     <header className="site-header">
       <a className="skip" href="#content">
         Skip to content
       </a>
-      <nav className="nav wrap" aria-label="Main navigation">
-        <a className="brand" href="/" aria-label="Obtriq home">
-          <span className="brand-mark">◈</span> OBTRIQ
-          <span className="brand-dot">.</span>
-        </a>
-        <div className="desktop-nav">
-          {links.map(([label, url]) => (
-            <a key={url} href={url}>
+      <div className="wrap nav">
+        <Brand />
+        <nav className="desktop-nav" aria-label="Primary navigation">
+          {links.map(([label, href]) => (
+            <a
+              aria-current={path === href ? "page" : undefined}
+              key={href}
+              href={href}
+            >
               {label}
             </a>
           ))}
+        </nav>
+        <div className="nav-access">
+          <a href="/login">Sign in</a>
+          <a href="/pricing" className="button button-small">
+            Explore membership
+          </a>
         </div>
-        <a className="nav-account" href="/account">
-          My account <span aria-hidden="true">↗</span>
-        </a>
         <button
+          ref={button}
           className="menu-toggle"
           aria-label={open ? "Close navigation" : "Open navigation"}
           aria-expanded={open}
@@ -38,16 +57,21 @@ export default function Navbar() {
         >
           {open ? "Close" : "Menu"}
         </button>
-      </nav>
+      </div>
       {open && (
-        <div id="mobile-nav" className="mobile-nav">
-          {links.map(([label, url]) => (
-            <a key={url} href={url} onClick={() => setOpen(false)}>
-              {label}
-            </a>
-          ))}
-          <a href="/account">My account</a>
-        </div>
+        <nav
+          className="mobile-nav"
+          id="mobile-nav"
+          aria-label="Mobile navigation"
+        >
+          {[...links, ["Downloads", "/downloads"], ["Sign in", "/login"]].map(
+            ([t, h]) => (
+              <a key={h} href={h} onClick={() => setOpen(false)}>
+                {t}
+              </a>
+            ),
+          )}
+        </nav>
       )}
     </header>
   );

@@ -1,16 +1,38 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { site, canonical } from "../lib/site";
 export const metadata: Metadata = {
-  metadataBase: new URL("https://obtriq.com"),
-  title: { default: "Obtriq — Signal over noise.", template: "%s | Obtriq" },
+  metadataBase: new URL(site.origin),
+  title: {
+    default: "Obtriq | Financial Research & Intelligence",
+    template: "%s | Obtriq",
+  },
   description:
-    "Source-led market research. Explore SEC filings, company news, catalyst context and the Obtriq research platform.",
-  robots: { index: false, follow: false },
+    "SEC filings, company news and historical context. Connected research, ranked opportunities and accountable outcome review. Signal over noise.",
+  robots: site.production
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
+  alternates: { canonical: canonical("/") },
   openGraph: {
     title: "Obtriq — Signal over noise.",
-    description: "Source-led market research with clear evidence limits.",
+    description:
+      "Financial research and intelligence built around the event, its context and the evidence.",
     siteName: "Obtriq",
     type: "website",
+    url: canonical("/"),
+    images: [
+      {
+        url: "/social-preview.png",
+        width: 1200,
+        height: 630,
+        alt: "Obtriq — financial research and intelligence",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Obtriq — Signal over noise.",
+    images: ["/social-preview.png"],
   },
 };
 export default function RootLayout({

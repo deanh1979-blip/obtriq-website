@@ -1,0 +1,80 @@
+{
+  "runId": "website-premium-20261128-1795853347864",
+  "startedAt": "2026-11-28T08:09:07.864Z",
+  "scope": "Real Stripe test API + original billing service and original webhook route; Supabase persistence is strictly in-memory. No real charges, live settings, research service or genuine Supabase writes.",
+  "cases": [
+    {
+      "name": "test-mode key and no enabled automatic webhook destinations",
+      "result": "PASS"
+    },
+    {
+      "name": "existing test price retrieved without modification",
+      "result": "PASS",
+      "currency": "gbp",
+      "unitAmount": 2000,
+      "interval": "month"
+    },
+    {
+      "name": "original service creates genuine hosted test Checkout with matching user and return destinations",
+      "result": "PASS"
+    },
+    {
+      "name": "genuine paid test subscription activates both original entitlement fields in isolated store",
+      "result": "PASS"
+    },
+    {
+      "name": "original service refuses duplicate active subscription",
+      "result": "PASS"
+    },
+    {
+      "name": "original service creates genuine hosted customer portal for test customer",
+      "result": "PASS"
+    },
+    {
+      "name": "original checkout-completed handler retrieves genuine Stripe subscription before activation",
+      "result": "PASS"
+    },
+    {
+      "name": "original webhook rejects missing signature over actual local HTTP",
+      "result": "PASS"
+    },
+    {
+      "name": "original signature verification and sequential duplicate suppression over actual local HTTP",
+      "result": "PASS"
+    },
+    {
+      "name": "original webhook rejects invalid signature over actual local HTTP",
+      "result": "PASS"
+    },
+    {
+      "name": "real test clock renewal extends period and preserves isolated access",
+      "result": "PASS"
+    },
+    {
+      "name": "scheduled cancellation retains access through paid test period",
+      "result": "PASS"
+    },
+    {
+      "name": "real test clock expiry disables original access fields in isolated store",
+      "result": "PASS"
+    },
+    {
+      "name": "actual Stripe test decline creates incomplete subscription with no access",
+      "result": "PASS"
+    }
+  ],
+  "cleanup": [
+    {
+      "kind": "created-test-checkout",
+      "result": "expired-or-already-closed"
+    },
+    {
+      "kind": "created-test-clock-and-customers",
+      "result": "deleted"
+    }
+  ],
+  "originalServiceSha256": "26b61234047c49517bb741efbd6afff465239dad0e650cc8ba6675036205936e",
+  "originalWebhookSha256": "6885fffee7db30c77d449ad5b7c80d7f7cdd0c6d4aedcbdcb87c35093a248947",
+  "result": "PASS",
+  "finishedAt": "2026-11-28T08:09:31.665Z"
+}

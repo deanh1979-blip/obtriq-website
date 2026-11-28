@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-11-28T08:10:59.915Z",
+  "scope": "Adversarial original-source tests with synthetic in-memory stores and local HTTP only. No Stripe/Supabase/network outside loopback.",
+  "findings": [
+    {
+      "id": "BILLING-CONCURRENT-DUPLICATE",
+      "result": "REPRODUCED",
+      "details": "Two simultaneous deliveries of one signed event both run side effects. Existing check/process/record pattern is not an atomic claim; a unique event_id insert after processing does not prevent this."
+    },
+    {
+      "id": "BILLING-OUT-OF-ORDER",
+      "result": "REPRODUCED",
+      "details": "After a newer cancelled snapshot disables access, an older active snapshot re-enables access. Original handler ignores event ordering and does not retrieve current Stripe state for subscription update/deletion events."
+    }
+  ],
+  "result": "TWO_ORIGINAL_BACKEND_DEFECTS_REPRODUCED"
+}

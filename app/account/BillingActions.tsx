@@ -1,37 +1,6 @@
 "use client";
-
 import { useState } from "react";
-
-async function begin(endpoint: string) {
-  const response = await fetch(endpoint, {
-    method: "POST",
-  });
-
-  const text = await response.text();
-
-  let payload: any = {};
-
-  if (text) {
-    try {
-      payload = JSON.parse(text);
-    } catch {
-      throw new Error("Billing service returned an invalid response");
-    }
-  }
-
-  if (!response.ok) {
-    throw new Error(
-      payload?.error || `Billing request failed (${response.status})`,
-    );
-  }
-
-  if (!payload?.url) {
-    throw new Error("Billing service did not return a redirect URL");
-  }
-
-  window.location.assign(payload.url);
-}
-
+import { stripeRedirect } from "../../lib/security";
 export default function BillingActions({
   hasStripeCustomer,
   active,
@@ -41,73 +10,77 @@ export default function BillingActions({
 }) {
   const [busy, setBusy] = useState<"checkout" | "portal" | null>(null);
   const [error, setError] = useState("");
-
-  async function run(
-    type: "checkout" | "portal",
-    endpoint: string,
-  ) {
-    if (busy !== null) return;
-
+  async function run(type: "checkout" | "portal") {
+    if (busy) return;
     setBusy(type);
     setError("");
-
     try {
-      await begin(endpoint);
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Billing request failed",
-      );
+      const r = await fetch(`/api/billing/${type}`, {
+        method: "POST",
+        signal: AbortSignal.timeout(20000),
+      });
+      let payload;
+      try {
+        payload = await r.json();
+      } catch {
+        throw Error(
+          "Billing returned an invalid response. Contact support if this continues.",
+        );
+      }
+      if (!r.ok)
+        throw Error(
+          payload.error || "Billing is unavailable. Please try again.",
+        );
+      const url = stripeRedirect(payload.url, type);
+      if (!url) throw Error("Billing returned an invalid destination.");
+      location.assign(url);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Billing could not be opened.");
       setBusy(null);
     }
   }
-
   return (
-    <div className="mt-8 rounded-2xl border border-white/10 bg-slate-950/40 p-5">
-      <p className="text-xs uppercase tracking-[0.18em] text-slate-400">
-        Billing
-      </p>
-
-      <p className="mt-2 text-sm text-slate-300">
+    <section className="account-section">
+      <h2>Subscription & billing</h2>
+      <p>
         {active
-          ? "Your Obtriq subscription is active."
-          : "Subscribe to activate Obtriq desktop and research access."}
+          ? "Manage your payment method, invoices and subscription in the secure Stripe billing portal."
+          : hasStripeCustomer
+            ? "Review your existing subscription before starting another payment. Your billing portal shows the current state."
+            : "Review the membership price and terms in Stripe checkout before making a payment."}
       </p>
-
-      <div className="mt-4 flex flex-wrap gap-3">
-        {!active && (
+      <div className="account-actions">
+        {!hasStripeCustomer && !active && (
           <button
-            type="button"
-            disabled={busy !== null}
-            onClick={() => run("checkout", "/api/billing/checkout")}
-            className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-950 disabled:opacity-60"
+            className="button"
+            disabled={!!busy}
+            onClick={() => run("checkout")}
           >
             {busy === "checkout"
-              ? "Opening checkout..."
-              : "Subscribe"}
+              ? "Opening checkout…"
+              : "Review secure checkout"}
           </button>
         )}
-
         {hasStripeCustomer && (
           <button
-            type="button"
-            disabled={busy !== null}
-            onClick={() => run("portal", "/api/billing/portal")}
-            className="rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+            className="button"
+            disabled={!!busy}
+            onClick={() => run("portal")}
           >
             {busy === "portal"
-              ? "Opening billing..."
-              : "Manage billing"}
+              ? "Opening billing…"
+              : "Manage subscription & invoices"}
           </button>
         )}
+        <a className="button secondary" href="/cancellation">
+          Cancellation & refunds
+        </a>
       </div>
-
       {error && (
-        <p className="mt-3 text-sm text-amber-300">
+        <p role="alert" className="form-message error">
           {error}
         </p>
       )}
-    </div>
+    </section>
   );
 }

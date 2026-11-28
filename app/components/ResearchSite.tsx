@@ -5,7 +5,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Navbar />
-      <main id="content">{children}</main>
+      <main id="content" tabIndex={-1}>{children}</main>
       <Footer />
     </>
   );
@@ -20,9 +20,8 @@ export function Action({
   secondary?: boolean;
 }) {
   return (
-    <a className={secondary ? "action secondary" : "action"} href={href}>
+    <a className={secondary ? "button secondary" : "button"} href={href}>
       {children}
-      <span aria-hidden="true">↗</span>
     </a>
   );
 }
@@ -43,29 +42,23 @@ export function Heading({
     </div>
   );
 }
+export function Status({ children }: { children: React.ReactNode }) {
+  return <span className="status">{children}</span>;
+}
 export function ProductImage({ kind = "discover" }: { kind?: string }) {
   return (
     <figure className="product-frame">
-      <div className="frame-bar">
-        <span className="dots">● ● ●</span>
-        <span>OBTRIQ / RESEARCH WORKSPACE</span>
-        <span>INTERFACE PREVIEW</span>
-      </div>
       <Image
         src={`/screenshots/${kind}.png`}
-        width={kind === "research" ? 1655 : 1551}
-        height={kind === "research" ? 794 : 799}
+        width={kind === "research" ? 1655 : kind === "ticker" ? 1320 : 1551}
+        height={kind === "research" ? 794 : kind === "ticker" ? 823 : 799}
         sizes="(max-width: 800px) 100vw, 1100px"
-        alt={`Existing Obtriq ${kind} interface showing the research workspace. Historical interface capture; values are not current or verified performance.`}
-        priority={kind === "discover"}
+        alt={`Obtriq ${kind} workspace. Historical capture; values are not current or independently validated performance.`}
       />
       <figcaption>
-        Existing product interface · historical capture · displayed scores and
-        outcomes are not independently verified performance.
+        Existing software capture. Historical data; scores and outcomes are not
+        independently validated performance.
       </figcaption>
     </figure>
   );
-}
-export function Status({ children }: { children: React.ReactNode }) {
-  return <span className="status">{children}</span>;
 }

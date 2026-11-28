@@ -1,0 +1,85 @@
+{
+  "scope": "Read-only PostgREST OpenAPI metadata; no table rows requested.",
+  "checkedAt": "2026-11-28T08:11:25.769Z",
+  "httpStatus": 200,
+  "tables": {
+    "profiles": {
+      "columns": [
+        "id",
+        "full_name",
+        "created_at",
+        "updated_at"
+      ],
+      "required": [
+        "id",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "subscriptions": {
+      "columns": [
+        "id",
+        "user_id",
+        "provider",
+        "provider_customer_id",
+        "provider_subscription_id",
+        "plan_code",
+        "status",
+        "current_period_start",
+        "current_period_end",
+        "cancel_at_period_end",
+        "created_at",
+        "updated_at"
+      ],
+      "required": [
+        "id",
+        "user_id",
+        "provider",
+        "plan_code",
+        "status",
+        "cancel_at_period_end",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "entitlements": {
+      "columns": [
+        "id",
+        "user_id",
+        "plan_code",
+        "status",
+        "desktop_access",
+        "research_access",
+        "access_expires_at",
+        "created_at",
+        "updated_at"
+      ],
+      "required": [
+        "id",
+        "user_id",
+        "plan_code",
+        "status",
+        "desktop_access",
+        "research_access",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "stripe_events": {
+      "columns": [
+        "event_id",
+        "event_type",
+        "livemode",
+        "processed_at",
+        "payload"
+      ],
+      "required": [
+        "event_id",
+        "event_type",
+        "livemode",
+        "processed_at"
+      ]
+    }
+  },
+  "result": "PASS_METADATA_ONLY"
+}
