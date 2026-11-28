@@ -7,8 +7,8 @@ const views = [
     title: "Intelligence",
     label: "Ranked opportunities, with context",
     text: "Scores, source context and ranked research in one view.",
-    width: 1377,
-    height: 640,
+    width: 1440,
+    height: 1000,
   },
   {
     id: "research",
@@ -109,7 +109,7 @@ export default function ProductExplorer({
             loading="eager"
             src={
               current.id === "intelligence-demo"
-                ? "/product/intelligence-demo.png"
+                ? "/product/intelligence-native.jpg"
                 : `/screenshots/${current.id}.png`
             }
             width={current.width}
@@ -142,7 +142,7 @@ export default function ProductExplorer({
         <Image
           src={
             current.id === "intelligence-demo"
-              ? "/product/intelligence-demo.png"
+              ? "/product/intelligence-native.jpg"
               : `/screenshots/${current.id}.png`
           }
           width={current.width}

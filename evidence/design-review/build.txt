@@ -1,0 +1,74 @@
+
+> obtriq-website@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 48ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.9s
+  Running TypeScript ...
+  Finished TypeScript in 5.4s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/53) ...
+  Generating static pages using 7 workers (13/53)
+  Generating static pages using 7 workers (26/53)
+  Generating static pages using 7 workers (39/53)
+✓ Generating static pages using 7 workers (53/53) in 866ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├   /[section]
+│ ├ ● /platform
+│ ├ ● /desktop
+│ ├ ● /methodology
+│ └ ● [+6 more paths]
+├ ƒ /account
+├ ƒ /account/settings
+├ ƒ /api/account-test
+├ ƒ /api/account/export
+├ ƒ /api/account/settings
+├ ƒ /api/account/status
+├ ƒ /api/billing/checkout
+├ ƒ /api/billing/portal
+├ ƒ /api/downloads/desktop
+├ ƒ /api/entitlement-test
+├ ƒ /auth/callback
+├ ○ /billing/cancel
+├ ○ /billing/success
+├ ○ /cancellation
+├ ○ /contact
+├ ○ /cookies
+├ ○ /dashboard
+├ ○ /design-lab
+├ ○ /design-lab/cinematic
+├ ○ /design-lab/editorial
+├ ○ /design-lab/signal
+├ ○ /downloads
+├ ○ /forgot-password
+├ ○ /icon.png
+├ ○ /learn
+├ ○ /login
+├ ○ /privacy
+├ ○ /register
+├ ○ /research-library
+├   /research-library/[slug]
+│ ├ ● /research-library/what-is-an-8-k-filing
+│ ├ ● /research-library/why-do-stocks-move-on-news
+│ ├ ● /research-library/sec-filings-vs-press-releases
+│ └ ● [+3 more paths]
+├ ○ /reset-password
+├ ○ /risk-disclaimer
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+└ ○ /terms
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
