@@ -1,3 +1,5 @@
+
+import Link from "next/link";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "../../lib/supabase/server";
@@ -144,6 +146,7 @@ export default async function Page({
         <BillingActions
           hasStripeCustomer={!!s?.provider_customer_id}
           active={active}
+          trialActive={active && e?.plan_code === "obtriq-card-free-trial" && !s?.provider_customer_id}
           allowNewMembership={!active && ["canceled", "cancelled", "incomplete_expired"].includes(s?.status || "")}
         />
       )}
@@ -154,9 +157,9 @@ export default async function Page({
           requirements. Use the release guidance for desktop and mobile
           availability.
         </p>
-        <a className="button secondary" href="/downloads">
+        <Link className="button secondary" href="/downloads">
           View software & access
-        </a>
+        </Link>
       </section>
     </AccountFrame>
   );

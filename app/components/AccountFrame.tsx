@@ -1,3 +1,5 @@
+
+import Link from "next/link";
 import { Shell } from "./ResearchSite";
 export default function AccountFrame({
   children,
@@ -10,20 +12,20 @@ export default function AccountFrame({
     <Shell>
       <div className="wrap account-layout">
         <nav className="account-side" aria-label="Account navigation">
-          <a
+          <Link
             href="/account"
             aria-current={selected === "overview" ? "page" : undefined}
           >
             Account overview
-          </a>
-          <a
+          </Link>
+          <Link
             href="/account/settings"
             aria-current={selected === "settings" ? "page" : undefined}
           >
             Account settings
-          </a>
-          <a href="/downloads">Software & access</a>
-          <a href="/contact">Support</a>
+          </Link>
+          <Link href="/downloads">Software & access</Link>
+          <Link href="/contact">Support</Link>
         </nav>
         <div className="account-content">{children}</div>
       </div>

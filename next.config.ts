@@ -8,15 +8,19 @@ try {
 } catch {}
 if (
   prod &&
-  (!process.env.OBTRIQ_LEGAL_SELLER ||
+  (!(process.env.OBTRIQ_LEGAL_NAME || process.env.OBTRIQ_LEGAL_SELLER) ||
     !process.env.OBTRIQ_LEGAL_ADDRESS ||
+    process.env.OBTRIQ_IDENTITY_PUBLICATION_APPROVED !== "true" ||
+    !/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(process.env.OBTRIQ_OPERATOR_IDENTITY_VERSION || "") ||
+    !["sole_trader", "limited_company"].includes(process.env.OBTRIQ_OPERATOR_ENTITY || "") ||
+    (process.env.OBTRIQ_OPERATOR_ENTITY === "limited_company" && !process.env.OBTRIQ_COMPANY_NUMBER) ||
     process.env.OBTRIQ_LEGAL_APPROVED !== "true" ||
     process.env.OBTRIQ_COMMERCIAL_ACCEPTED !== "true" ||
     !/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(process.env.OBTRIQ_AGREEMENT_VERSION || "") ||
     !/^[a-f0-9]{64}$/.test(process.env.OBTRIQ_AGREEMENT_SHA256 || ""))
 )
   throw Error(
-    "Production release gates are not satisfied: legal identity, approved agreement version/hash, legal approval and commercial acceptance are required.",
+    "Production release gates are not satisfied: approved versioned operator identity, publication approval, approved agreement version/hash, legal approval and commercial acceptance are required.",
   );
 if (prod) {
   const externalHttps = (value: string | undefined) => {
@@ -35,12 +39,26 @@ if (prod) {
     privilegedPublicKey ||= role === "service_role";
     anonymousPublicKey ||= publicKey.split(".").length === 3 && role === "anon";
   } catch {}
+  let downloadApproved = false;
+  try {
+    if (process.env.OBTRIQ_DESKTOP_DOWNLOAD_MODE === "private-storage") {
+      const u = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL || "");
+      const object = process.env.OBTRIQ_DESKTOP_STORAGE_PATH || "";
+      downloadApproved = process.env.OBTRIQ_DESKTOP_STORAGE_RLS_QUALIFIED === "true" &&
+        /^[a-z0-9][a-z0-9-]{0,62}$/.test(process.env.OBTRIQ_DESKTOP_STORAGE_BUCKET || "") && !!object &&
+        object.split("/").every(part => /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(part) && part !== "." && part !== "..") &&
+        u.protocol === "https:" && !u.username && !u.password && !u.port && u.pathname === "/" && !u.search && !u.hash && /^[a-z]{20}\.supabase\.co$/.test(u.hostname);
+    } else if (process.env.OBTRIQ_DESKTOP_DOWNLOAD_MODE === "public-installer") {
+      const u = new URL(process.env.OBTRIQ_DESKTOP_DOWNLOAD_URL || "");
+      downloadApproved = process.env.OBTRIQ_DESKTOP_PUBLIC_INSTALLER_APPROVED === "true" && externalHttps(u.href) && !u.port && !u.search && !u.hash;
+    }
+  } catch {}
   if (process.env.NEXT_PUBLIC_PREVIEW_MODE || privilegedPublicKey ||
       !anonymousPublicKey || /fixture|placeholder/i.test(publicKey) ||
       !externalHttps(process.env.NEXT_PUBLIC_SITE_URL) ||
       !externalHttps(process.env.NEXT_PUBLIC_SUPABASE_URL) ||
       !externalHttps(process.env.OBTRIQ_API_URL) ||
-      !externalHttps(process.env.OBTRIQ_DESKTOP_DOWNLOAD_URL)) {
+      !downloadApproved) {
     throw Error("Production requires genuine HTTPS site, authentication, billing and approved download configuration. Preview fixtures and privileged browser credentials are prohibited.");
   }
 }

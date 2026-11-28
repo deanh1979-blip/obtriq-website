@@ -52,7 +52,7 @@ export function agreementConfiguration() {
     !/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(version) || !/^[a-f0-9]{64}$/.test(sha256)) return null;
   return { version, sha256, synthetic: false };
 }
-export async function readAgreementState(client: { rpc: Function },expectedUserId:string): Promise<AgreementState> {
+export async function readAgreementState(client: { rpc: (name: string, args: Record<string, unknown>) => PromiseLike<{ data: unknown; error: unknown }> },expectedUserId:string): Promise<AgreementState> {
   const config = agreementConfiguration();
   // An absent config still permits the DB to return this user's historical receipts.
   const { data, error } = await client.rpc("obtriq_agreement_state", {

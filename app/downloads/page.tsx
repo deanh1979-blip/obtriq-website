@@ -1,3 +1,5 @@
+
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Shell, Action } from "../components/ResearchSite";
 import { canonical } from "../../lib/site";
@@ -54,7 +56,7 @@ export default function Page() {
               Connected research and ranked opportunities are in private testing
               on selected devices. A public Play Store release is not yet confirmed.
             </p>
-            <a href="/mobile">Read the mobile release scope</a>
+            <Link href="/mobile">Read the mobile release scope</Link>
           </div>
           <span>Private testing</span>
         </section>
@@ -66,7 +68,7 @@ export default function Page() {
               simulator testing exists; no approved public App Store release is
               available here.
             </p>
-            <a href="/roadmap">View current availability</a>
+            <Link href="/roadmap">View current availability</Link>
           </div>
           <span>In development</span>
         </section>

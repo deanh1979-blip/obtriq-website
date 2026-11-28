@@ -19,6 +19,18 @@ export const legalPages: Record<
         "The purchase summary and Stripe checkout must show the plan, total price, currency, taxes, billing period and renewal terms before payment. Use the account billing portal to view current details and cancel renewal. These review-edition terms do not vary any existing customer price or contract.",
       ],
       [
+        "Membership prices and shared access",
+        "One membership covers authorised desktop and mobile use for your account, subject to the supported versions and service availability described before purchase. Standard membership is £24.99 monthly or £249 annually. Annual membership is charged annually, not in monthly instalments. The total payable amount, tax treatment and renewal details must be confirmed before payment.",
+      ],
+      [
+        "Founding membership",
+        "The first 100 paying customers are eligible for founding membership at £19.99 monthly or £199 annually. Founding prices are protected while continuously subscribed. A free trial does not itself reserve or establish founding membership. The membership service confirms eligibility and your applicable price before payment. These private review terms still require the operator to approve precise continuity, payment-recovery and interval-change rules before new sales open.",
+      ],
+      [
+        "Qualified card-free trial",
+        "Where enabled for an eligible, verified account, a trial provides fourteen days of access from the confirmed start time. No payment card is required. The trial ends automatically at the recorded expiry and does not start a paid subscription or charge you. Continued paid access requires a separate affirmative checkout and acceptance of the applicable agreement. Trial qualification and abuse checks must be confirmed before the trial is offered.",
+      ],
+      [
         "Cancellation and statutory rights",
         "Stopping renewal and exercising a statutory cancellation right are distinct. The cancellation and refund page explains both routes. Nothing here removes consumer rights or remedies that cannot lawfully be excluded. Immediate supply of digital content requires the applicable lawful consent and acknowledgement process; no blanket waiver is imposed by this website.",
       ],
@@ -60,6 +72,10 @@ export const legalPages: Record<
       [
         "Subscription and payment records",
         "Stripe provides hosted checkout and billing. The website does not collect card fields itself. Account systems hold subscription/customer references, plan and status information, period dates, entitlement and payment-event records needed to manage access and billing. Where a purchase agreement is recorded, the account-linked record includes the document version and content hash, acceptance timestamp and any separately chosen supply request or acknowledgement. You can download your recorded agreement copy from your account.",
+      ],
+      [
+        "Trial qualification and transactional messages",
+        "When qualified trials are enabled, eligibility records and a protected keyed identifier derived from the verified email help prevent repeated trial claims. Operational messages may include account, agreement, trial, subscription and payment information. The prepared delivery queue stores the recipient, approved message and delivery/retry state; its sender is disabled until provider and delivery checks are accepted. Final retention periods, provider details and lawful bases require approval before commercial operation. These messages are separate from optional marketing.",
       ],
       [
         "Support and security",

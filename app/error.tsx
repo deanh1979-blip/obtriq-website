@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+
 import { Shell } from "./components/ResearchSite";
 export default function ErrorPage({ reset }: { reset: () => void }) {
   return (
@@ -15,9 +17,9 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
             <button className="button" onClick={reset}>
               Try again
             </button>
-            <a className="button secondary" href="/contact">
+            <Link className="button secondary" href="/contact">
               Contact support
-            </a>
+            </Link>
           </div>
         </div>
       </section>

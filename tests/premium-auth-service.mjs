@@ -26,6 +26,7 @@ export function createFixtureServer({ port = 4319 } = {}) {
   const counters = {};
   const emails = [];
   const agreementLedger = new Map();
+  const trialLedger = new Map();
   let agreementMode = "current";
   let scenario = "active";
   let billingMode = "success";
@@ -56,7 +57,7 @@ export function createFixtureServer({ port = 4319 } = {}) {
   }
   function reset() {
     users.clear(); sessions.clear(); refreshTokens.clear(); pendingCodes.clear(); emails.length = 0;
-    scenario = "active"; billingMode = "success"; agreementMode = "current"; agreementLedger.clear();
+    scenario = "active"; billingMode = "success"; agreementMode = "current"; agreementLedger.clear();trialLedger.clear();
     addUser(QA_EMAIL, QA_PASSWORD);
   }
   reset();
@@ -93,11 +94,12 @@ export function createFixtureServer({ port = 4319 } = {}) {
   }
   function rows(user) {
     const end = new Date(Date.now() + (scenario === "expired" ? -86400000 : 30*86400000)).toISOString();
-    const live = scenario === "active" || scenario === "cancel_at_period_end";
+    const trial=trialLedger.get(user.id);
+    const live = scenario === "active" || scenario === "cancel_at_period_end" || (trial&&Date.parse(trial)>Date.now());
     const subscriptionStatus = scenario === "cancel_at_period_end" ? "active" : scenario === "cancelled" ? "canceled" : scenario;
     return {
       profiles: { id:user.id,full_name:user.user_metadata.full_name,created_at:user.created_at,updated_at:user.updated_at },
-      entitlements: {user_id:user.id,plan_code:"obtriq-pro",status:live || scenario === "expired" ? "active" : scenario === "past_due" ? "past_due" : scenario === "inactive" ? "inactive" : "expired",desktop_access:live || scenario === "expired",research_access:live || scenario === "expired",access_expires_at:scenario === "inactive" ? null:end,updated_at:new Date().toISOString()},
+      entitlements: {user_id:user.id,plan_code:trial?"obtriq-card-free-trial":"obtriq-pro",status:live || scenario === "expired" ? "active" : scenario === "past_due" ? "past_due" : scenario === "inactive" ? "inactive" : "expired",desktop_access:live || scenario === "expired",research_access:live || scenario === "expired",access_expires_at:trial|| (scenario === "inactive" ? null:end),updated_at:new Date().toISOString()},
       subscriptions: {user_id:user.id,provider:"stripe",provider_customer_id:scenario === "inactive" ? null:"cus_fixture_synthetic_only",provider_subscription_id:scenario === "inactive"?null:"sub_fixture_synthetic_only",plan_code:"obtriq-pro",status:subscriptionStatus,current_period_start:CREATED,current_period_end:end,cancel_at_period_end:scenario === "cancel_at_period_end",updated_at:new Date().toISOString()},
     };
   }
@@ -223,12 +225,22 @@ export function createFixtureServer({ port = 4319 } = {}) {
         if(!auth)return send(res,401,{ok:false,error:"Synthetic session required"});const r=rows(auth.user);
         return send(res,200,path.endsWith("/entitlement")?{ok:true,entitlement:r.entitlements}:{ok:true,user:auth.user,profile:r.profiles,subscription:r.subscriptions,entitlement:r.entitlements});
       }
-      if(["/api/billing/checkout","/api/billing/portal"].includes(path)&&req.method==="POST"){
+      if(path==="/api/billing/catalog"&&req.method==="GET"){
+        if(!auth)return send(res,401,{error:"Synthetic session required"});
+        return send(res,200,{currency:"gbp",standard:{month:2499,year:24900},founding:{month:1999,year:19900,limit:100,available:true},trial:{days:14,cardRequired:false,available:true,eligible:scenario==="inactive"&&!trialLedger.has(auth.user.id)},qualification:{enabled:true},sharedDesktopMobile:true,synthetic:true});
+      }
+      if(["/api/billing/checkout","/api/billing/portal","/api/billing/trial"].includes(path)&&req.method==="POST"){
         if(!auth)return send(res,401,{ok:false,error:"Synthetic session required"});
-        if(path.endsWith("checkout")&&(agreementMode==="unpublished"||!agreementLedger.has(`${auth.user.id}:${agreementDocument().version}`)))return send(res,409,{ok:false,error:"Synthetic agreement acknowledgement required"});
+        if(!path.endsWith("portal")&&(agreementMode==="unpublished"||!agreementLedger.has(`${auth.user.id}:${agreementDocument().version}`)))return send(res,409,{ok:false,error:"Synthetic agreement acknowledgement required"});
+        if(path.endsWith("checkout")){const input=await body(req);if(input.interval!==undefined&&!["month","year"].includes(input.interval))return send(res,400,{error:"Invalid synthetic interval"});}
         if(billingMode==="denied")return send(res,403,{ok:false,error:"Synthetic billing denial"});
         if(billingMode==="unavailable")return send(res,503,{ok:false,error:"Synthetic billing outage"});
         if(billingMode==="malformed"){res.writeHead(200,{"Content-Type":"application/json","Cache-Control":"no-store"});res.end("not-json");return;}
+        if(path.endsWith("trial")){
+          if(scenario!=="inactive"||trialLedger.has(auth.user.id)||!auth.user.email_confirmed_at)return send(res,409,{error:"Synthetic trial ineligible"});
+          const expiresAt=new Date(Date.now()+14*86400000).toISOString();trialLedger.set(auth.user.id,expiresAt);
+          return send(res,200,{ok:true,expiresAt,days:14,cardRequired:false,automaticBilling:false,synthetic:true});
+        }
         if(billingMode==="invalid_destination")return send(res,200,{ok:true,url:"https://example.invalid/not-stripe"});
         return send(res,200,{ok:true,synthetic:true,url:path.endsWith("checkout")?"https://checkout.stripe.com/c/pay/cs_test_obtriq_fixture_only_DO_NOT_PAY":"https://billing.stripe.com/p/session/test_obtriq_fixture_only_DO_NOT_PAY"});
       }

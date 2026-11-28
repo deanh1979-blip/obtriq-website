@@ -442,6 +442,32 @@ test("published agreement, explicit non-binding acknowledgement and owned durabl
   }finally{await control({agreement:"current",clearAgreements:true,billing:"success",scenario:"active"});await client.auth.signOut({scope:"local"});}
 });
 
+test("approved GBP intervals, guarded card-free trial and account entitlement use the synthetic service contract",async()=>{
+  const jar=new Map();
+  const client=createServerClient(fixture,"fixture-anon-not-a-real-credential",{cookies:{getAll:()=>[...jar].map(([name,value])=>({name,value})),setAll:values=>values.forEach(({name,value})=>jar.set(name,value))}});
+  assert.equal((await client.auth.signInWithPassword({email:"qa@example.invalid",password:"PreviewOnly-2026!"})).error,null);
+  const headers=()=>({Cookie:[...jar].map(([k,v])=>`${k}=${v}`).join("; "),Origin:origin,"Content-Type":"application/json"});
+  const post=(path,body={})=>fetch(origin+path,{method:"POST",headers:headers(),body:JSON.stringify(body)});
+  try{
+    await control({reset:true,scenario:"inactive",agreement:"current",billing:"success"});
+    // Reset invalidates sessions, so authenticate against the fresh fixture.
+    assert.equal((await client.auth.signInWithPassword({email:"qa@example.invalid",password:"PreviewOnly-2026!"})).error,null);
+    let response=await fetch(origin+"/api/billing/catalog",{headers:headers()});assert.equal(response.status,200);assert.equal(response.headers.get("cache-control"),"no-store");
+    const catalog=await response.json();assert.deepEqual(catalog.standard,{month:2499,year:24900});assert.equal(catalog.founding.month,1999);assert.equal(catalog.founding.year,19900);assert.equal(catalog.founding.limit,100);assert.equal(catalog.trial.eligible,true);
+    assert.equal((await post("/api/billing/trial")).status,409);
+    const state=await(await fetch(origin+"/api/account/agreements",{headers:headers()})).json();
+    assert.equal((await post("/api/account/agreements",{version:state.document.version,sha256:state.document.content_sha256,agree:true,syntheticAcknowledgement:true})).status,200);
+    for(const interval of ["month","year"])assert.equal((await post("/api/billing/checkout",{interval,priceId:"client-must-not-control",founding:true})).status,200);
+    for(const interval of ["day",false,{},0])assert.equal((await post("/api/billing/checkout",{interval})).status,400);
+    response=await post("/api/billing/trial");assert.equal(response.status,200);const trial=await response.json();assert.equal(trial.cardRequired,false);assert.equal(trial.automaticBilling,false);assert.ok(Math.abs(Date.parse(trial.expiresAt)-Date.now()-14*86400000)<10000);
+    assert.equal((await post("/api/billing/trial")).status,409);
+    assert.equal((await(await fetch(origin+"/api/account/status",{headers:headers()})).json()).active,true);
+    const trialPage=await(await fetch(origin+"/account",{headers:headers()})).text();assert.match(trialPage,/card-free trial is active/);assert.match(trialPage,/Review secure checkout/);
+    assert.equal((await fetch(origin+"/api/billing/trial",{method:"POST",headers:{...headers(),Origin:"https://evil.invalid"}})).status,403);
+    await control({agreement:"unpublished"});assert.equal((await post("/api/billing/trial")).status,503);
+  }finally{await control({reset:true});await client.auth.signOut({scope:"local"});}
+});
+
 test("anonymous status, billing, export and settings fail closed", async () => {
   for (const [path, method] of [
     ["/api/account/status", "GET"],
@@ -450,6 +476,8 @@ test("anonymous status, billing, export and settings fail closed", async () => {
     ["/api/account/agreements", "POST"],
     ["/api/account/settings", "POST"],
     ["/api/billing/checkout", "POST"],
+    ["/api/billing/catalog", "GET"],
+    ["/api/billing/trial", "POST"],
     ["/api/billing/portal", "POST"],
   ])
     assert.equal(

@@ -1,7 +1,12 @@
 "use client";
-import { FormEvent, useState, useEffect } from "react";
+import Link from "next/link";
+
+import { FormEvent, useState, useEffect, useSyncExternalStore } from "react";
 import { createClient } from "../../lib/supabase";
 import { safeNext } from "../../lib/security";
+const subscribeLocation = (notify: () => void) => { window.addEventListener("popstate", notify); return () => window.removeEventListener("popstate", notify); };
+const locationSearch = () => window.location.search;
+const serverSearch = () => "";
 type Mode = "login" | "register" | "forgot" | "reset";
 const synthetic = process.env.NEXT_PUBLIC_PREVIEW_MODE === "synthetic";
 const copy = {
@@ -28,18 +33,15 @@ const copy = {
 };
 export default function AuthForm({ mode, registrationEnabled = true }: { mode: Mode; registrationEnabled?: boolean }) {
   const [message, setMessage] = useState("");
+  const search = useSyncExternalStore(subscribeLocation, locationSearch, serverSearch);
+  const [submitted, setSubmitted] = useState(false);
+  const confirmationError = !submitted && new URLSearchParams(search).has("error");
+  const shownMessage = message || (confirmationError ? "That confirmation link could not be verified. Request a new email or try signing in." : "");
   const [error, setError] = useState(false);
   const [pending, setPending] = useState(false);
   const [done, setDone] = useState(false);
   const [ready, setReady] = useState(mode !== "reset");
   useEffect(() => {
-    const q = new URLSearchParams(location.search);
-    if (q.has("error")) {
-      setError(true);
-      setMessage(
-        "That confirmation link could not be verified. Request a new email or try signing in.",
-      );
-    }
     if (mode === "reset") {
       createClient()
         .auth.getUser()
@@ -67,6 +69,7 @@ export default function AuthForm({ mode, registrationEnabled = true }: { mode: M
     const data = new FormData(form);
     const email = String(data.get("email") || "").trim();
     const password = String(data.get("password") || "");
+    setSubmitted(true);
     setPending(true);
     setMessage("");
     setError(false);
@@ -156,7 +159,7 @@ export default function AuthForm({ mode, registrationEnabled = true }: { mode: M
       setPending(false);
     }
   }
-  if(mode==="register"&&!registrationEnabled)return <section><h1>Account registration</h1><p>New registration is not open in this review environment. Existing customers can sign in. Contact support for account access.</p><div className="form-links"><a href="/login">Sign in</a><a href="mailto:hello@obtriq.com">Contact support</a></div></section>;
+  if(mode==="register"&&!registrationEnabled)return <section><h1>Account registration</h1><p>New registration is not open in this review environment. Existing customers can sign in. Contact support for account access.</p><div className="form-links"><Link href="/login">Sign in</Link><a href="mailto:hello@obtriq.com">Contact support</a></div></section>;
   return (
     <section>
       <p className="eyebrow">
@@ -229,22 +232,22 @@ export default function AuthForm({ mode, registrationEnabled = true }: { mode: M
               {synthetic ? (
                 <>
                   I understand this is a synthetic test, with{" "}
-                  <a href="/terms">draft terms</a> available for review.
+                  <Link href="/terms">draft terms</Link> available for review.
                 </>
               ) : (
                 <>
-                  I have read the <a href="/privacy">privacy notice</a>. Membership requires separate review and recorded acceptance of the published customer agreement before checkout.
+                  I have read the <Link href="/privacy">privacy notice</Link>. Membership requires separate review and recorded acceptance of the published customer agreement before checkout.
                 </>
               )}
             </span>
           </label>
         )}
-        {message && (
+        {shownMessage && (
           <p
-            className={`form-message ${error ? "error" : ""}`}
-            role={error ? "alert" : "status"}
+            className={`form-message ${error || confirmationError ? "error" : ""}`}
+            role={error || confirmationError ? "alert" : "status"}
           >
-            {message}
+            {shownMessage}
           </p>
         )}
         {!done && (
@@ -254,15 +257,15 @@ export default function AuthForm({ mode, registrationEnabled = true }: { mode: M
         )}
       </form>
       <div className="form-links">
-        {mode !== "login" && <a href="/login">Back to sign in</a>}
+        {mode !== "login" && <Link href="/login">Back to sign in</Link>}
         {mode === "login" && (
           <>
-            <a href="/forgot-password">Forgot password?</a>
-            <a href="/register">Create an account</a>
+            <Link href="/forgot-password">Forgot password?</Link>
+            <Link href="/register">Create an account</Link>
           </>
         )}
         {mode === "reset" && !ready && (
-          <a href="/forgot-password">Request a new recovery email</a>
+          <Link href="/forgot-password">Request a new recovery email</Link>
         )}
       </div>
       <p className="form-note" style={{ marginTop: 24 }}>

@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+
 import { useState } from "react";
 export default function PaymentResult({
   kind,
@@ -55,12 +57,12 @@ export default function PaymentResult({
         </p>
       )}
       <div className="actions">
-        <a className="button secondary" href="/account">
+        <Link className="button secondary" href="/account">
           Open your account
-        </a>
-        <a className="button secondary" href="/contact">
+        </Link>
+        <Link className="button secondary" href="/contact">
           Contact support
-        </a>
+        </Link>
       </div>
     </>
   );

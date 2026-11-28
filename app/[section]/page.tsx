@@ -1,3 +1,5 @@
+
+import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -6,6 +8,7 @@ import { Shell, Action } from "../components/ResearchSite";
 import ProductExplorer from "../components/ProductExplorer";
 import AvailabilityTable from "../components/AvailabilityTable";
 import { canonical } from "../../lib/site";
+import { membership, membershipAmount } from "../../lib/membership";
 export const dynamicParams = false;
 export function generateStaticParams() {
   return Object.keys(pages).map((section) => ({ section }));
@@ -89,14 +92,14 @@ export default async function Page({
         {section === "pricing" && (
           <div className="price-panel">
             <p className="eyebrow">OBTRIQ PRO</p>
-            <h2 className="price">Monthly research membership</h2>
+            <h2 className="price">One membership. Desktop and mobile.</h2>
             <p>
-              {process.env.NEXT_PUBLIC_MEMBERSHIP_PRICE
-                ? `${process.env.NEXT_PUBLIC_MEMBERSHIP_PRICE}. Confirm taxes and renewal terms at checkout.`
-                : "The current price and full payment terms are confirmed in secure checkout before you pay."}
+              Standard membership: {membershipAmount(membership.standard.month)} monthly or {membershipAmount(membership.standard.year)} annually.
             </p>
+            <p>Founding membership: {membershipAmount(membership.founding.month)} monthly or {membershipAmount(membership.founding.year)} annually for the first {membership.founding.limit} paying customers. Founding prices are protected while continuously subscribed; eligibility is confirmed by the membership service at checkout.</p>
             <ul className="membership-points">
-              <li>One Obtriq account for eligible research software.</li>
+              <li>One Obtriq account covers desktop and mobile; supported releases and availability are confirmed before purchase.</li>
+              <li>A fourteen-day, card-free trial is planned, subject to qualification. Your account shows when it is available and whether you qualify.</li>
               <li>Hosted Stripe checkout and subscription management.</li>
               <li>Account access to billing, invoices and renewal controls.</li>
             </ul>
@@ -215,9 +218,9 @@ export default async function Page({
         )}
         {section === "pricing" && (
           <div className="notice">
-            Read the <a href="/terms">subscription terms</a>,{" "}
-            <a href="/cancellation">cancellation and refund information</a> and{" "}
-            <a href="/risk-disclaimer">research disclosures</a> before
+            Read the <Link href="/terms">subscription terms</Link>,{" "}
+            <Link href="/cancellation">cancellation and refund information</Link> and{" "}
+            <Link href="/risk-disclaimer">research disclosures</Link> before
             purchasing. New release features are not automatically included in a
             current subscription.
           </div>

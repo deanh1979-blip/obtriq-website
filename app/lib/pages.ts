@@ -178,8 +178,13 @@ export const pages: Record<
       ],
       [
         "billing",
-        "Secure checkout. Existing billing.",
-        "Stripe handles secure hosted checkout and subscription billing. Review the price, currency, applicable taxes, renewal and cancellation terms before confirming payment. Existing customer arrangements remain attached to the existing billing service.",
+        "Monthly or annual membership",
+        "Standard membership is £24.99 monthly or £249 annually. The first 100 paying customers qualify for founding membership at £19.99 monthly or £199 annually, with founding prices protected while continuously subscribed. Availability is checked by the membership service. Review the full amount, tax treatment, renewal and cancellation terms in secure Stripe checkout before paying.",
+      ],
+      [
+        "trial",
+        "A card-free start, subject to qualification",
+        "The planned fourteen-day trial requires a verified account and eligibility checks. Trial availability is confirmed in your account. No payment card is required, and a trial does not automatically become a paid subscription. At expiry, continued paid access requires a separate checkout and your agreement.",
       ],
       [
         "manage",

@@ -1,3 +1,5 @@
+
+import Link from "next/link";
 import Brand from "./Brand";
 export default function Footer() {
   return (
@@ -14,25 +16,25 @@ export default function Footer() {
           </div>
           <div>
             <h2>Platform</h2>
-            <a href="/platform">Overview</a>
-            <a href="/desktop">Desktop</a>
-            <a href="/mobile">Mobile</a>
-            <a href="/live">Obtriq LIVE</a>
-            <a href="/downloads">Downloads</a>
+            <Link href="/platform">Overview</Link>
+            <Link href="/desktop">Desktop</Link>
+            <Link href="/mobile">Mobile</Link>
+            <Link href="/live">Obtriq LIVE</Link>
+            <Link href="/downloads">Downloads</Link>
           </div>
           <div>
             <h2>Research</h2>
-            <a href="/methodology">Methodology & IQ</a>
-            <a href="/performance">Outcomes & verification</a>
-            <a href="/learn">Research library</a>
-            <a href="/roadmap">Availability</a>
+            <Link href="/methodology">Methodology & IQ</Link>
+            <Link href="/performance">Outcomes & verification</Link>
+            <Link href="/learn">Research library</Link>
+            <Link href="/roadmap">Availability</Link>
           </div>
           <div>
             <h2>Company</h2>
-            <a href="/about">About Obtriq</a>
-            <a href="/pricing">Membership</a>
-            <a href="/contact">Support & FAQs</a>
-            <a href="/account">Your account</a>
+            <Link href="/about">About Obtriq</Link>
+            <Link href="/pricing">Membership</Link>
+            <Link href="/contact">Support & FAQs</Link>
+            <Link href="/account">Your account</Link>
           </div>
         </div>
         <div className="footer-disclosure">
@@ -42,16 +44,16 @@ export default function Footer() {
             opportunities are research outputs, not guarantees of future
             returns. No independently validated trading edge is claimed.
           </p>
-          <a href="/risk-disclaimer">Read the research disclosures</a>
+          <Link href="/risk-disclaimer">Read the research disclosures</Link>
         </div>
         <div className="footer-bottom">
           <span>© 2026 Obtriq</span>
           <nav aria-label="Legal">
-            <a href="/terms">Terms</a>
-            <a href="/privacy">Privacy</a>
-            <a href="/cookies">Cookies</a>
-            <a href="/cookies#preferences">Cookie preferences</a>
-            <a href="/cancellation">Cancellation & refunds</a>
+            <Link href="/terms">Terms</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/cookies">Cookies</Link>
+            <Link href="/cookies#preferences">Cookie preferences</Link>
+            <Link href="/cancellation">Cancellation & refunds</Link>
           </nav>
         </div>
       </div>

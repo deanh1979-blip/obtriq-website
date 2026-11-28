@@ -1,0 +1,51 @@
+# Provider enquiries prepared for owner approval
+
+Private drafts prepared 28 November 2026. **Not sent. No provider contact, expenditure, account change or contract acceptance authorised by this document.** Replace private identity/contact details only after the owner supplies them. Attach no research data, credentials or customer information. Log replies and executed scope in the single authoritative launch register; an informal sales answer may still require an order form/licence amendment.
+
+## Shared description for each enquiry
+
+We are preparing Obtriq, a UK-operated paid financial research software service for desktop and mobile, with an initial limited cohort. It organises public-company events and filings into classified, ranked research, retains source evidence and historical outcomes, and performs analytical matching/calibration. Initial prices are £24.99 monthly/£249 annually, with first-100 founding prices £19.99/£199 and qualified 14-day card-free trials. Intended start approximately January 2027, subject to approvals. The precise launch territories and legal entity are being finalised. We seek scope and a written quote, not activation or acceptance of a paid plan.
+
+Please distinguish: (a) automated business acquisition; (b) original response/body and historical evidence storage/backups; (c) non-display analysis, classification, scoring and calibration; (d) derived outputs that do not permit source reconstruction; (e) customer display of facts, headlines, short excerpts, links or full text; (f) downloadable history; (g) public website imagery, social content and livestream/broadcast; (h) rights after termination. Please identify underlying publisher/exchange restrictions, attribution, regions, device/user reporting, minimum fees, VAT, usage/egress costs and any audit duties. We cannot assume a free/personal key, delayed data or a transformed score grants these rights.
+
+## MarketNewsAPI commercial licensing
+
+Subject: Written commercial licence scope and pre-launch quote for Obtriq
+
+Your terms and acceptable-use policy distinguish personal/Pro access from commercial sold products. Please confirm the appropriate written licence for the shared description. Which of title, publisher, release timestamp, ticker associations, article URL, full body, summary and categories may we retrieve, persist and expose? Does the licence cover internal AI/machine analysis and calibration, non-reconstructable ranked outputs, evidence retention and historical comparisons? Are model weights/derived features and already published outcomes retained after termination?
+
+Please identify which publisher/wire rights you sublicense and any exclusions requiring direct agreements, including press releases and legal notices. Are real-data app screenshots, public research snippets, livestream overlays, video archives and social posts permitted? What are minimum monthly/annual charges, rate/query limits and staged non-commercial development permissions? Please propose a low-volume pre-launch/pilot arrangement without activating a paid plan. Reference: https://marketnewsapi.com/legal/terms and https://marketnewsapi.com/legal/acceptable-use.
+
+## Databento EQUS.MINI scope/account confirmation
+
+Subject: EQUS.MINI historical outcome analysis and commercial redistribution scope
+
+Our implementation requests EQUS.MINI `ohlcv-1m` regular-session bars and historical raw-symbol/instrument mappings. Bars produce reference/open/high/low/close/volume and T+1 historical outcomes used by subscribers and retained for calibration; we may display selected outcome prices and timings. We understand your official EQUS.MINI announcement permits commercial external redistribution/non-display applications without extra exchange licensing restrictions. Please confirm that scope against the actual account agreement and current product, including original minute-bar archives, backups, identity mappings, derived scores, termination retention and public livestream/video/social display. We are not requesting permission for other datasets or representing Mini as consolidated NBBO.
+
+Please provide the current applicable legal text/order form and any attribution, reconstruction, subscriber-reporting or public-broadcast conditions. Separate exchange/licence fees (if any) from historical query costs, subscriptions, usage minimums and live-data charges. Quote the minimum-cost pilot for daily regular-session outcomes for a bounded US-equity universe; do not enable new billing. Reference: https://databento.com/blog/databento-us-equities-mini-now-available.
+
+## Alpaca reference-data entitlement
+
+Subject: Business entitlement for assets, calendars and corporate-action research evidence
+
+Our bounded research helpers use Alpaca assets, market calendars, corporate-action REST and event-stream originals to verify instrument identity, trading sessions, corporate-action history and analytical eligibility. We retain original responses and provenance; this enquiry does not presume Alpaca news or SIP price redistribution rights. Please identify the current agreement/plan permitting internal business processing, durable historical evidence, non-reconstructable scoring, customer-visible factual metadata and public/broadcast metadata (if any). Please clarify advance-notice versus approval requirements for a user application, required commercial/partner arrangement, geography and fees. We seek confirmation/quote without activation. Reference: https://s3.amazonaws.com/files.alpaca.markets/disclosures/library/TermsAndConditions.pdf; please supply the current controlling version.
+
+## Finnhub conditional filings integration
+
+Subject: Commercial filings proxy and redistribution permission
+
+Our source contains a credential-conditional server route for `/api/v1/stock/filings`, with results potentially returned to authenticated desktop users. Please identify the commercial contract needed for business retrieval, cache/history, factual classifications, links and subscriber display; clarify whether this route is covered by any existing account and whether personal-plan internal use is permitted. Please separate filing metadata rights from complete filing/exhibit text and source publisher rights. Quote a bounded initial cohort and public-broadcast option separately; do not activate a plan. Reference: https://api.finnhub.io/pricing-startups-and-enterprise.
+
+## StockTitan legacy research path
+
+Subject: Written permission for automated discovery and research reuse
+
+Our retained isolated research source supports automated retrieval of StockTitan live/archive listing pages and persistence of original pages, headlines, URLs and original classification tags for event research. Your terms restrict unauthorised automation and commercial use. Please confirm whether any existing written permission covers this activity; otherwise specify an approved API/licensing route and whether historical evidence already collected may be retained for provenance/calibration. Separately address customer-visible facts/headlines/tags/analysis, screenshots, derived ranks, livestreams and archived video. Identify third-party rights you can sublicense and fees. No new collection, commercial publication or paid arrangement is requested through this enquiry. Reference: https://www.stocktitan.net/terms-of-use/.
+
+## Underlying wires/publishers (only after origin inventory)
+
+Do not send a generic enquiry to guessed providers. First select an actual private sample, identify publisher/origin and the aggregator contract's pass-through scope. Where direct permission is required, give the precise origin, fields, acquisition route and intended storage/output/broadcast uses. Ask whether distribution by the aggregator includes sublicensing to a paid subscriber research product; explicitly include full bodies, short excerpts, machine analysis/calibration, retained evidence and video archives. Avoid sending source content until sharing permission is established.
+
+## Owner review before sending
+
+Confirm sender legal identity/contact, actual account reference privately, initial territories, volume estimate, whether LIVE is merely future optional scope and a maximum budget (if any). This file provides no authority to incur fees. Replies should identify the legal entity granting permission, controlling agreement/version, publisher chain and itemised charges; escalate ambiguity rather than equating a friendly reply or API success with rights clearance.

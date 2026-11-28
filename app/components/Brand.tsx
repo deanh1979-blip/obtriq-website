@@ -1,7 +1,9 @@
+
+import Link from "next/link";
 import Image from "next/image";
 export default function Brand() {
   return (
-    <a className="brand" href="/" aria-label="Obtriq home">
+    <Link className="brand" href="/" aria-label="Obtriq home">
       <Image
         className="brand-emblem"
         src="/product/obtriq-mark.png"
@@ -12,6 +14,6 @@ export default function Brand() {
       <span className="wordmark">
         OBTRI<span>Q</span>
       </span>
-    </a>
+    </Link>
   );
 }

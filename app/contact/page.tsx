@@ -1,3 +1,5 @@
+
+import Link from "next/link";
 import { canonical } from "../../lib/site";
 import type { Metadata } from "next";
 import { Shell, Action } from "../components/ResearchSite";
@@ -81,9 +83,9 @@ export default function Page() {
         </div>
         </section>
         <nav className="support-routes" aria-label="Support shortcuts">
-          <a href="/forgot-password"><strong>Account access</strong><span>Recover your password and return to your research.</span></a>
-          <a href="/account"><strong>Membership & billing</strong><span>Check access, manage renewal and review billing.</span></a>
-          <a href="/downloads"><strong>Software & installation</strong><span>Find approved releases and current availability.</span></a>
+          <Link href="/forgot-password"><strong>Account access</strong><span>Recover your password and return to your research.</span></Link>
+          <Link href="/account"><strong>Membership & billing</strong><span>Check access, manage renewal and review billing.</span></Link>
+          <Link href="/downloads"><strong>Software & installation</strong><span>Find approved releases and current availability.</span></Link>
         </nav>
         <h2>Frequently asked questions</h2>
         {faqs.map(([q, a]) => (
@@ -93,7 +95,7 @@ export default function Page() {
           </details>
         ))}
         <div className="notice">
-          Looking for a privacy request or your account records? Visit <a href="/account/settings">account settings</a> or read the <a href="/privacy">privacy notice</a>. Read <a href="/cancellation">cancellation and refund information</a> for subscription questions.
+          Looking for a privacy request or your account records? Visit <Link href="/account/settings">account settings</Link> or read the <Link href="/privacy">privacy notice</Link>. Read <Link href="/cancellation">cancellation and refund information</Link> for subscription questions.
         </div>
       </div>
     </Shell>

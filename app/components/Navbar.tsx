@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Brand from "./Brand";
@@ -42,11 +44,11 @@ export default function Navbar() {
           <details className="nav-dropdown" ref={platform}>
             <summary>Platform <ChevronDown aria-hidden="true" /></summary>
             <div className="nav-dropdown-menu">
-              <a href="/platform">Platform overview</a>
-              <a href="/desktop">Obtriq Desktop</a>
-              <a href="/mobile">Obtriq Mobile</a>
-              <a href="/downloads">Software & downloads</a>
-              <a href="/roadmap">Current availability</a>
+              <Link href="/platform">Platform overview</Link>
+              <Link href="/desktop">Obtriq Desktop</Link>
+              <Link href="/mobile">Obtriq Mobile</Link>
+              <Link href="/downloads">Software & downloads</Link>
+              <Link href="/roadmap">Current availability</Link>
             </div>
           </details>
           {links.filter(([,href])=>href!=="/platform").map(([label, href]) => (
@@ -60,10 +62,10 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="nav-access">
-          <a href="/login">Sign in</a>
-          <a href="/register" className="button button-small">
+          <Link href="/login">Sign in</Link>
+          <Link href="/register" className="button button-small">
             Get started
-          </a>
+          </Link>
         </div>
         <button
           ref={button}

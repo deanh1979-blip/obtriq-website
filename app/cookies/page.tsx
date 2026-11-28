@@ -1,3 +1,5 @@
+
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Shell } from "../components/ResearchSite";
 import CookiePreferences from "../components/CookiePreferences";
@@ -58,7 +60,7 @@ export default function Page() {
         <div className="notice">
           Before commercial release, verify the final deployed cookie inventory,
           session durations, hosting configuration and provider notices. Read
-          the <a href="/privacy">privacy notice</a> for the remaining review
+          the <Link href="/privacy">privacy notice</Link> for the remaining review
           facts.
         </div>
       </div>

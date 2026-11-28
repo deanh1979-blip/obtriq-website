@@ -1,3 +1,5 @@
+
+import Link from "next/link";
 import { Shell } from "./ResearchSite";
 import { legalPages } from "../lib/legal";
 import { site } from "../../lib/site";
@@ -14,11 +16,11 @@ export default function LegalPage({ kind }: { kind: string }) {
       </section>
       <div className="article-body wrap legal-copy">
         <nav className="legal-nav" aria-label="Legal documents">
-          <a href="/terms">Terms</a>
-          <a href="/privacy">Privacy</a>
-          <a href="/cookies">Cookies</a>
-          <a href="/cancellation">Cancellation & refunds</a>
-          <a href="/risk-disclaimer">Research disclosures</a>
+          <Link href="/terms">Terms</Link>
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/cookies">Cookies</Link>
+          <Link href="/cancellation">Cancellation & refunds</Link>
+          <Link href="/risk-disclaimer">Research disclosures</Link>
         </nav>
         <p className="legal-version">Review edition · 28 November 2026</p>
         {!site.production && (
@@ -29,9 +31,11 @@ export default function LegalPage({ kind }: { kind: string }) {
             not replace an existing customer agreement.
           </div>
         )}
-        {site.seller && (
+        {site.operator.publicationApproved && site.seller && (
           <p>
-            <strong>Operator:</strong> {site.seller}
+            <strong>Operator:</strong> {site.operator.entityType === "sole_trader"
+              ? `${site.seller}, trading as ${site.operator.tradingName}`
+              : `${site.seller} (${site.operator.tradingName})`}
             <br />
             {site.address}
             {site.registration && (
@@ -40,6 +44,7 @@ export default function LegalPage({ kind }: { kind: string }) {
                 Registration: {site.registration}
               </>
             )}
+            {site.operator.vatNumber && <><br />VAT registration: {site.operator.vatNumber}</>}
           </p>
         )}
         {p.sections.map(([h, t]) => (

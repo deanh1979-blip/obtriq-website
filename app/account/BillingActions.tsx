@@ -1,18 +1,25 @@
 "use client";
+import Link from "next/link";
+
 import { useState, useEffect } from "react";
 import { stripeRedirect } from "../../lib/security";
 import type { AgreementState } from "../../lib/agreements";
+import { membership, membershipAmount, type MembershipInterval } from "../../lib/membership";
 export default function BillingActions({
   hasStripeCustomer,
   active,
   allowNewMembership = false,
+  trialActive = false,
 }: {
   hasStripeCustomer: boolean;
   active: boolean;
   allowNewMembership?: boolean;
+  trialActive?: boolean;
 }) {
-  const newPurchase = !active && (!hasStripeCustomer || allowNewMembership);
-  const [busy, setBusy] = useState<"checkout" | "portal" | null>(null);
+  const newPurchase = (trialActive && !hasStripeCustomer) || (!active && (!hasStripeCustomer || allowNewMembership));
+  const [busy, setBusy] = useState<"checkout" | "portal" | "trial" | null>(null);
+  const [interval,setInterval]=useState<MembershipInterval>("month");
+  const [catalog,setCatalog]=useState<{qualification:{enabled:boolean};founding:{available:boolean};trial:{available:boolean;eligible:boolean}}|null>(null);
   const [error, setError] = useState("");
   const [agreement,setAgreement]=useState<AgreementState|null>(null);
   const [agree,setAgree]=useState(false);
@@ -22,9 +29,10 @@ export default function BillingActions({
   async function loadAgreement(){
     const response=await fetch("/api/account/agreements",{cache:"no-store",signal:AbortSignal.timeout(15000)});
     if(!response.ok)throw Error("Customer agreements are unavailable. Existing billing and access are unchanged.");
-    const value=await response.json();setAgreement(value);return value;
+    return response.json() as Promise<AgreementState>;
   }
-  useEffect(()=>{loadAgreement().catch(e=>{setAgreement({available:false,accepted:false});setError(e.message);});},[]);
+  useEffect(()=>{loadAgreement().then(setAgreement).catch(e=>{setAgreement({available:false,accepted:false});setError(e.message);});},[]);
+  useEffect(()=>{fetch("/api/billing/catalog",{cache:"no-store",signal:AbortSignal.timeout(15000)}).then(async r=>{if(r.ok)setCatalog(await r.json());}).catch(()=>{});},[]);
   async function acceptAgreement(){
     const doc=agreement?.document;if(!doc||savingAgreement)return;
     setSavingAgreement(true);setError("");
@@ -33,11 +41,11 @@ export default function BillingActions({
         body:JSON.stringify({version:doc.version,sha256:doc.content_sha256,agree,
           supplyRequest,supplyAcknowledgement,syntheticAcknowledgement:doc.synthetic&&agree}),signal:AbortSignal.timeout(15000)});
       if(!response.ok)throw Error("Your agreement could not be recorded. Review the required choices and try again.");
-      await loadAgreement();
+      setAgreement(await loadAgreement());
     }catch(e){setError(e instanceof Error?e.message:"Agreement service unavailable.");}
     finally{setSavingAgreement(false);}
   }
-  async function run(type: "checkout" | "portal") {
+  async function run(type: "checkout" | "portal" | "trial") {
     if (busy) return;
     setBusy(type);
     setError("");
@@ -45,6 +53,7 @@ export default function BillingActions({
       const r = await fetch(`/api/billing/${type}`, {
         method: "POST",
         signal: AbortSignal.timeout(20000),
+        ...(type === "checkout" ? {headers:{"Content-Type":"application/json"},body:JSON.stringify({interval})} : {}),
       });
       let payload;
       try {
@@ -58,6 +67,7 @@ export default function BillingActions({
         throw Error(
           payload.error || "Billing is unavailable. Please try again.",
         );
+      if(type === "trial"){location.reload();return;}
       const url = stripeRedirect(payload.url, type);
       if (!url) throw Error("Billing returned an invalid destination.");
       location.assign(url);
@@ -70,7 +80,9 @@ export default function BillingActions({
     <section className="account-section">
       <h2>Subscription & billing</h2>
       <p>
-        {active
+        {trialActive
+          ? "Your card-free trial is active. It ends automatically at the recorded expiry and will never charge you. You can separately choose and pay for membership below."
+          : active
           ? "Manage your payment method, invoices and subscription in the secure Stripe billing portal."
           : allowNewMembership
             ? "Your previous subscription has ended. Review a new membership agreement before checkout, or open your billing history. The billing service checks for an existing subscription before preparing a payment."
@@ -79,6 +91,13 @@ export default function BillingActions({
             : "Review the membership price and terms in Stripe checkout before making a payment."}
       </p>
       {newPurchase&&<div className="purchase-agreement">
+        <h3>Choose your billing interval</h3>
+        <div className="form-stack">
+          <label className="consent-label"><input type="radio" name="membership-interval" value="month" checked={interval==="month"} onChange={()=>setInterval("month")}/><span>Monthly · standard {membershipAmount(membership.standard.month)}; founding {membershipAmount(membership.founding.month)} if eligible</span></label>
+          <label className="consent-label"><input type="radio" name="membership-interval" value="year" checked={interval==="year"} onChange={()=>setInterval("year")}/><span>Annual · standard {membershipAmount(membership.standard.year)}; founding {membershipAmount(membership.founding.year)} if eligible</span></label>
+        </div>
+        <p>Founding membership is limited to the first 100 paying customers and protected while continuously subscribed. The server confirms eligibility and your final price before payment.</p>
+        {!catalog?.qualification.enabled&&<p>New membership checkout is awaiting commercial qualification. Existing billing management remains available.</p>}
         <h3>Customer agreement</h3>
         {agreement===null?<p>Checking the published customer agreement…</p>:!agreement.available?<p>New purchases are not open until the approved customer agreement is published. Existing account access and billing management remain available.</p>:agreement.document&&<>
           <p>{agreement.document.synthetic?"Isolated, non-binding demonstration. No real customer contract or payment is created.":"Review the published agreement before opening checkout. The price and payment summary will be shown by Stripe before you pay."}</p>
@@ -100,7 +119,7 @@ export default function BillingActions({
         {newPurchase && (
           <button
             className="button"
-            disabled={!!busy||!agreement?.available||!agreement?.accepted}
+            disabled={!!busy||!agreement?.available||!agreement?.accepted||!catalog?.qualification.enabled}
             onClick={() => run("checkout")}
           >
             {busy === "checkout"
@@ -108,6 +127,7 @@ export default function BillingActions({
               : hasStripeCustomer ? "Review a new membership" : "Review secure checkout"}
           </button>
         )}
+        {newPurchase&&catalog?.trial.available&&catalog.trial.eligible&&<button className="button secondary" disabled={!!busy||!agreement?.available||!agreement?.accepted} onClick={()=>run("trial")}>{busy==="trial"?"Starting trial…":"Start fourteen-day card-free trial"}</button>}
         {hasStripeCustomer && (
           <button
             className="button"
@@ -119,10 +139,11 @@ export default function BillingActions({
               : "Manage subscription & invoices"}
           </button>
         )}
-        <a className="button secondary" href="/cancellation">
+        <Link className="button secondary" href="/cancellation">
           Cancellation & refunds
-        </a>
+        </Link>
       </div>
+      {newPurchase&&<p className="form-note">A trial is available only to qualified, verified accounts when enabled. It requires no card, ends after fourteen days and never starts automatic billing.</p>}
       {!!agreement?.history?.length&&<details style={{marginTop:24}}><summary>Your recorded agreements</summary><ul>{agreement.history.map(item=><li key={item.id}><a href={`/api/account/agreements?receipt=${encodeURIComponent(item.id)}`}>{item.document_version} · download recorded agreement copy</a></li>)}</ul></details>}
       {error && (
         <p role="alert" className="form-message error">

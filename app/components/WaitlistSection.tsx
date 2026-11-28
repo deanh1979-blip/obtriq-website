@@ -63,11 +63,11 @@ export default function WaitlistSection() {
             </div>
 
             <h3 className="mt-6 text-3xl font-semibold text-[#071a3d]">
-              You're in.
+              You&apos;re in.
             </h3>
 
             <p className="mt-4 leading-7 text-slate-600">
-              Thanks for joining Obtriq Early Access. You'll receive updates as
+              Thanks for joining Obtriq Early Access. You&apos;ll receive updates as
               the platform develops and beta invitations become available.
             </p>
           </div>

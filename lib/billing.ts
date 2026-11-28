@@ -2,9 +2,10 @@ import { NextResponse } from "next/server";
 import { createClient } from "./supabase/server";
 import { sameOrigin, stripeRedirect } from "./security";
 import { readAgreementState } from "./agreements";
+import { membership, validMembershipInterval } from "./membership";
 export async function billingRequest(
   request: Request,
-  type: "checkout" | "portal",
+  type: "checkout" | "portal" | "catalog" | "trial",
 ) {
   const json = (body: object, status: number) =>
     NextResponse.json(body, {
@@ -29,7 +30,15 @@ export async function billingRequest(
         { ok: false, error: "Your session has expired. Sign in again." },
         401,
       );
+    let interval: "month" | "year" = "month";
     if (type === "checkout") {
+      let body: {interval?: unknown} = {};
+      try { const raw = await request.text(); if (raw.length > 1024) return json({error:"Invalid membership selection."},400); body = raw ? JSON.parse(raw) : {}; }
+      catch { return json({error:"Invalid membership selection."},400); }
+      if (body?.interval !== undefined && !validMembershipInterval(body.interval)) return json({error:"Choose monthly or annual membership."},400);
+      interval = body?.interval === "year" ? "year" : "month";
+    }
+    if (type === "checkout" || type === "trial") {
       let agreement;
       try { agreement = await readAgreementState(client,user.id); }
       catch { return json({ok:false,error:"The customer agreement is temporarily unavailable. Please try again later."},503); }
@@ -48,7 +57,7 @@ export async function billingRequest(
     const upstream = await fetch(
       `${base.replace(/\/$/, "")}/api/billing/${type}`,
       {
-        method: "POST",
+        method: type === "catalog" ? "GET" : "POST",
         headers: {
           Authorization: `Bearer ${session.access_token}`,
           "Content-Type": "application/json",
@@ -56,6 +65,7 @@ export async function billingRequest(
         cache: "no-store",
         redirect: "error",
         signal: AbortSignal.timeout(15000),
+        ...(type === "checkout" ? {body:JSON.stringify({interval})} : {}),
       },
     );
     let payload: unknown;
@@ -82,6 +92,16 @@ export async function billingRequest(
         },
         upstream.status >= 400 && upstream.status < 600 ? upstream.status : 502,
       );
+    if (type === "catalog") {
+      const p = payload as {currency?:unknown;standard?:{month?:unknown;year?:unknown};founding?:{month?:unknown;year?:unknown;limit?:unknown;available?:unknown};trial?:{days?:unknown;cardRequired?:unknown;available?:unknown;eligible?:unknown};qualification?:{enabled?:unknown};sharedDesktopMobile?:unknown};
+      if (p?.currency !== membership.currency || p.standard?.month !== membership.standard.month || p.standard?.year !== membership.standard.year || p.founding?.month !== membership.founding.month || p.founding?.year !== membership.founding.year || p.founding?.limit !== membership.founding.limit || p.trial?.days !== membership.trial.days || p.trial?.cardRequired !== false || typeof p.qualification?.enabled !== "boolean" || typeof p.founding?.available !== "boolean" || typeof p.trial?.available !== "boolean" || typeof p.trial?.eligible !== "boolean" || p.sharedDesktopMobile !== true) return json({error:"Membership configuration is unavailable."},502);
+      return json({currency:p.currency,standard:{month:p.standard.month,year:p.standard.year},founding:{month:p.founding.month,year:p.founding.year,limit:p.founding.limit,available:p.founding.available},trial:{days:p.trial.days,cardRequired:false,available:p.trial.available,eligible:p.trial.eligible},qualification:{enabled:p.qualification.enabled},sharedDesktopMobile:true},200);
+    }
+    if (type === "trial") {
+      const p = payload as {ok?:unknown;expiresAt?:unknown;days?:unknown;cardRequired?:unknown;automaticBilling?:unknown};
+      if (p?.ok !== true || typeof p.expiresAt !== "string" || !Number.isFinite(Date.parse(p.expiresAt)) || p.days !== 14 || p.cardRequired !== false || p.automaticBilling !== false) return json({error:"Trial state could not be confirmed. Refresh your account before retrying."},502);
+      return json({ok:true,expiresAt:p.expiresAt,days:14,cardRequired:false,automaticBilling:false},200);
+    }
     const url = stripeRedirect((payload as { url?: unknown })?.url, type);
     if (!url)
       return json(

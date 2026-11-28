@@ -52,7 +52,7 @@ export default function ResearchFlow() {
           </h2>
 
           <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-600">
-            Obtriq doesn't stop when a headline appears. Every event is captured,
+            Obtriq doesn&apos;t stop when a headline appears. Every event is captured,
             stored, tracked and transformed into long-term research.
           </p>
         </FadeIn>

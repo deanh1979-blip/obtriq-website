@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+
 import { FormEvent, useState } from "react";
 export default function AccountSettings({
   name,
@@ -71,9 +73,9 @@ export default function AccountSettings({
           Use email recovery to choose a new password. Obtriq support will never
           ask for your current password.
         </p>
-        <a className="button secondary" href="/forgot-password">
+        <Link className="button secondary" href="/forgot-password">
           Request password recovery
-        </a>
+        </Link>
       </section>
       <section className="account-section">
         <h2>Your information</h2>
@@ -82,7 +84,7 @@ export default function AccountSettings({
           this account. This is a self-service copy of these records; contact
           support for a complete data access request.
         </p>
-        <a className="button secondary" href="/api/account/export">
+        <a className="button secondary" href="/api/account/export" download>
           Download account records
         </a>
       </section>

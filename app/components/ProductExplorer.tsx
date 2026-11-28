@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+
 import Image from "next/image";
 import { useState, useRef } from "react";
 const views = [
@@ -53,7 +55,7 @@ export default function ProductExplorer({
               Historical private interface. Synthetic records, not live market
               data.
             </p>
-            <a href="/mobile">Explore mobile availability</a>
+            <Link href="/mobile">Explore mobile availability</Link>
           </div>
         </div>
       )}
