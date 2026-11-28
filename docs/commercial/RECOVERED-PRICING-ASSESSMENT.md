@@ -324,4 +324,3 @@ Do not incur expenditure, publish personal information, enter external contracts
 
 
 The objective is a fully qualified commercial product, not another partial implementation or planning exercise.
-

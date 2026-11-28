@@ -24,9 +24,13 @@
 
 Backend completion, source-bound genuine Stripe TEST and independent notification checks are recorded in the backend's `docs/commercial/` evidence and the authoritative register. Provider API tests, embedded PostgreSQL-compatible SQL tests, synthetic HTTP and actual hosted staging are distinct scopes.
 
+Final backend candidate: `a0a7155f7876a335b9e8d06eacf47d3eb564f034`, with92/92local checks and refreshed10/10genuine Stripe TEST checks on SDK22.6.2,15owned fixtures cleaned up. All six registered source/SQL/helper/lockfile hashes match committed bytes. Full website and backend dependency audits each report0known vulnerabilities. Desktop renderer build, expiry/security/package preflight checks pass; actual signed-application/device qualification remains open. Website functional implementation is `83d087fb4f82cf522a378c1e5df82c38aa878f28`; this later documentation reconciliation does not change its frozen design or running build.
+
 ## Remaining external acceptance
 
 No distinct authorised Supabase staging project/public TEST webhook target is available. Genuine hosted Auth/delivery/RLS/multiworker billing/trial/download/portal lifecycle must pass there. Prepared opt-in tools explicitly refuse the known production project. No hosted migration or production deployment occurred.
+
+Fresh authenticated account review confirmed only the production project in the inspected Free organisation. A separate Free staging form is prepared but unsubmitted; the owner must complete its database-password/creation step. Render's August–October paid invoices are eachUSD7.25 and Supabase's four observed July–October invoices are$0, superseding the earlier hosting-list-price-only limit. Remaining non-hosting costs and contractual rights are still unverified. See backend `docs/commercial/ACCOUNT-COST-VERIFICATION.md`.
 
 Actual contracting/controller identity and disclosure, approved legal/cancellation/continuity/trial policy, specialist FCA/perimeter/promotions review, exact commercial data licences, actual invoice/usage reconciliation, approved sender transport/domain and real inbox delivery, qualifying signing identity and signed clean-device release remain open. The authoritative register consolidates these owner/provider inputs. Drafts, test flags and disclaimers cannot establish them.
 
