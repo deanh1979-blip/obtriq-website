@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "./supabase/server";
 import { sameOrigin, stripeRedirect } from "./security";
+import { readAgreementState } from "./agreements";
 export async function billingRequest(
   request: Request,
   type: "checkout" | "portal",
@@ -28,6 +29,13 @@ export async function billingRequest(
         { ok: false, error: "Your session has expired. Sign in again." },
         401,
       );
+    if (type === "checkout") {
+      let agreement;
+      try { agreement = await readAgreementState(client,user.id); }
+      catch { return json({ok:false,error:"The customer agreement is temporarily unavailable. Please try again later."},503); }
+      if (!agreement.available) return json({ok:false,error:"New purchases are not open until the approved customer agreement is published."},503);
+      if (!agreement.accepted) return json({ok:false,code:"AGREEMENT_REQUIRED",error:"Review and accept the current customer agreement in your account before checkout."},409);
+    }
     const base = process.env.OBTRIQ_API_URL;
     if (!base)
       return json(

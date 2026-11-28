@@ -38,6 +38,21 @@ export default async function Page({
   const { section } = await params;
   const p = pages[section];
   if (!p) notFound();
+  const heroAction = section === "pricing"
+    ? ["/account", "Review your membership"]
+    : section === "desktop" || section === "mobile"
+      ? ["/downloads", "Software & access"]
+      : section === "live"
+        ? ["/contact", "Ask about Obtriq LIVE"]
+        : section === "performance"
+          ? ["#tplusone", "Understand T+1 review"]
+          : section === "roadmap"
+            ? ["/contact", "Ask about access"]
+            : section === "about"
+              ? ["/platform", "Explore the platform"]
+              : section === "methodology"
+                ? ["#source", "Follow the methodology"]
+                : ["/desktop", "Explore desktop research"];
   return (
     <Shell>
       <section className={`page-hero page-${section}`}>
@@ -48,6 +63,12 @@ export default async function Page({
           </p>
           <h1>{p.title}</h1>
           <p className="intro">{p.description}</p>
+          <div className="actions page-hero-actions">
+            <Action href={heroAction[0]}>{heroAction[1]}</Action>
+            {section !== "pricing" && section !== "roadmap" && (
+              <Action secondary href="/pricing">View membership</Action>
+            )}
+          </div>
         </div>
       </section>
       {section === "desktop" ? (
@@ -74,6 +95,11 @@ export default async function Page({
                 ? `${process.env.NEXT_PUBLIC_MEMBERSHIP_PRICE}. Confirm taxes and renewal terms at checkout.`
                 : "The current price and full payment terms are confirmed in secure checkout before you pay."}
             </p>
+            <ul className="membership-points">
+              <li>One Obtriq account for eligible research software.</li>
+              <li>Hosted Stripe checkout and subscription management.</li>
+              <li>Account access to billing, invoices and renewal controls.</li>
+            </ul>
             <div className="actions">
               <Action href="/account">Review membership in your account</Action>
               <Action secondary href="/register">
@@ -90,9 +116,9 @@ export default async function Page({
           <div className="mobile-product">
             <figure>
               <Image
-                src="/product/mobile-android.png"
-                width={432}
-                height={960}
+                src="/product/mobile-research-synthetic.png"
+                width={720}
+                height={1600}
                 sizes="(max-width:600px) 70vw, 300px"
                 alt="Actual Obtriq Android private build with prominently labelled synthetic research records"
               />
@@ -116,12 +142,18 @@ export default async function Page({
           </div>
         ) : null}
         {section === "performance" && (
-          <div className="outcome-flow" aria-label="Outcome evidence stages">
-            <span>Captured event</span>
-            <span>Mature window</span>
-            <span>Reconciled data</span>
-            <span>Eligible outcome</span>
-          </div>
+          <>
+            <div className="outcome-flow" aria-label="Outcome evidence stages">
+              <span>Captured event</span>
+              <span>Mature window</span>
+              <span>Reconciled data</span>
+              <span>Verified historical record</span>
+            </div>
+            <div className="page-context">
+              <h2>Historical verification. Clear limitations.</h2>
+              <p>Server-verified outcome records exist within the research workflow. A verified historical observation does not establish a prospectively validated model, a tradable strategy or a guaranteed return.</p>
+            </div>
+          </>
         )}
         {section === "live" && (
           <div className="live-format">
@@ -145,6 +177,7 @@ export default async function Page({
             </div>
           </div>
         )}
+        <div className={`detail-grid detail-grid-${section}`}>
         {p.sections.map(([id, title, text]) => (
           <section
             id={id}
@@ -157,6 +190,20 @@ export default async function Page({
             <p>{text}</p>
           </section>
         ))}
+        </div>
+        {section === "desktop" && (
+          <div className="page-context">
+            <p className="eyebrow">ONE CONNECTED WORKSPACE</p>
+            <h2>Move with the investigation.</h2>
+            <ul className="capability-list">
+              <li><strong>Intelligence</strong><span>Ranked research, historical matches and contextual explanation.</span></li>
+              <li><strong>Research</strong><span>Captured events, patterns and recorded outcomes.</span></li>
+              <li><strong>8-K Scanner</strong><span>Original company disclosures and filing context.</span></li>
+              <li><strong>Titan</strong><span>Source-linked company news and catalyst context.</span></li>
+              <li><strong>Calibration</strong><span>Scoring, data quality and outcome diagnostics.</span></li>
+            </ul>
+          </div>
+        )}
         {section === "roadmap" && <AvailabilityTable />}
         {section === "platform" && (
           <div className="actions">
@@ -175,7 +222,7 @@ export default async function Page({
             current subscription.
           </div>
         )}
-        {section !== "platform" && (
+        {section !== "platform" && section !== "pricing" && (
           <div className="actions">
             <Action
               secondary

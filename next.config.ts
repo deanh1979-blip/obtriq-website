@@ -11,11 +11,39 @@ if (
   (!process.env.OBTRIQ_LEGAL_SELLER ||
     !process.env.OBTRIQ_LEGAL_ADDRESS ||
     process.env.OBTRIQ_LEGAL_APPROVED !== "true" ||
-    process.env.OBTRIQ_COMMERCIAL_ACCEPTED !== "true")
+    process.env.OBTRIQ_COMMERCIAL_ACCEPTED !== "true" ||
+    !/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(process.env.OBTRIQ_AGREEMENT_VERSION || "") ||
+    !/^[a-f0-9]{64}$/.test(process.env.OBTRIQ_AGREEMENT_SHA256 || ""))
 )
   throw Error(
-    "Production release gates are not satisfied: legal identity, legal approval and commercial acceptance are required.",
+    "Production release gates are not satisfied: legal identity, approved agreement version/hash, legal approval and commercial acceptance are required.",
   );
+if (prod) {
+  const externalHttps = (value: string | undefined) => {
+    try {
+      const u = new URL(value || "");
+      return u.protocol === "https:" && !u.username && !u.password &&
+        !["localhost", "127.0.0.1", "[::1]"].includes(u.hostname) &&
+        !u.hostname.endsWith(".invalid");
+    } catch { return false; }
+  };
+  const publicKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "";
+  let privilegedPublicKey = publicKey.startsWith("sb_secret_");
+  let anonymousPublicKey = /^sb_publishable_[A-Za-z0-9_-]+$/.test(publicKey);
+  try {
+    const role = JSON.parse(Buffer.from(publicKey.split(".")[1] || "", "base64url").toString()).role;
+    privilegedPublicKey ||= role === "service_role";
+    anonymousPublicKey ||= publicKey.split(".").length === 3 && role === "anon";
+  } catch {}
+  if (process.env.NEXT_PUBLIC_PREVIEW_MODE || privilegedPublicKey ||
+      !anonymousPublicKey || /fixture|placeholder/i.test(publicKey) ||
+      !externalHttps(process.env.NEXT_PUBLIC_SITE_URL) ||
+      !externalHttps(process.env.NEXT_PUBLIC_SUPABASE_URL) ||
+      !externalHttps(process.env.OBTRIQ_API_URL) ||
+      !externalHttps(process.env.OBTRIQ_DESKTOP_DOWNLOAD_URL)) {
+    throw Error("Production requires genuine HTTPS site, authentication, billing and approved download configuration. Preview fixtures and privileged browser credentials are prohibited.");
+  }
+}
 const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'" + (!prod ? " 'unsafe-eval'" : ""),

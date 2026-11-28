@@ -144,6 +144,7 @@ export default async function Page({
         <BillingActions
           hasStripeCustomer={!!s?.provider_customer_id}
           active={active}
+          allowNewMembership={!active && ["canceled", "cancelled", "incomplete_expired"].includes(s?.status || "")}
         />
       )}
       <section className="account-section">

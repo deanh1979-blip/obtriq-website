@@ -41,9 +41,9 @@ export default function ProductExplorer({
         <div className="native-mobile-view">
           <p className="eyebrow">ACTUAL ANDROID PRIVATE INTERFACE</p>
           <Image
-            src="/product/mobile-android.png"
-            width={432}
-            height={960}
+            src="/product/mobile-research-synthetic.png"
+            width={720}
+            height={1600}
             sizes="210px"
             alt="Actual Android private build with visibly labelled synthetic research records"
           />

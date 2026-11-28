@@ -233,8 +233,7 @@ export default function AuthForm({ mode, registrationEnabled = true }: { mode: M
                 </>
               ) : (
                 <>
-                  I agree to the <a href="/terms">terms</a> and have read the{" "}
-                  <a href="/privacy">privacy notice</a>.
+                  I have read the <a href="/privacy">privacy notice</a>. Membership requires separate review and recorded acceptance of the published customer agreement before checkout.
                 </>
               )}
             </span>

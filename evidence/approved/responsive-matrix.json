@@ -1,0 +1,834 @@
+[
+  {
+    "route": "/",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/platform",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/desktop",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/methodology",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/performance",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/mobile",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/live",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/roadmap",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/about",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/pricing",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/learn",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/contact",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/downloads",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/terms",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/privacy",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/cookies",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/cancellation",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/risk-disclaimer",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/login",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/register",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/forgot-password",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/reset-password",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/billing/success",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/billing/cancel",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/research-library/what-is-an-8-k-filing",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/review-missing-page",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 375,
+    "width": 390
+  },
+  {
+    "route": "/",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/platform",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/desktop",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/methodology",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/performance",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/mobile",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/live",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/roadmap",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/about",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/pricing",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/learn",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/contact",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/downloads",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/terms",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/privacy",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/cookies",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/cancellation",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/risk-disclaimer",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/login",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/register",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/forgot-password",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/reset-password",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/billing/success",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/billing/cancel",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/research-library/what-is-an-8-k-filing",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 753,
+    "width": 768
+  },
+  {
+    "route": "/review-missing-page",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 768,
+    "width": 768
+  },
+  {
+    "route": "/",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/platform",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/desktop",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/methodology",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/performance",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/mobile",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/live",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/roadmap",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/about",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/pricing",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/learn",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/contact",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/downloads",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/terms",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/privacy",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/cookies",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/cancellation",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/risk-disclaimer",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/login",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/register",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/forgot-password",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/reset-password",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/billing/success",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/billing/cancel",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/research-library/what-is-an-8-k-filing",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1265,
+    "width": 1280
+  },
+  {
+    "route": "/review-missing-page",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1280,
+    "width": 1280
+  },
+  {
+    "route": "/",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/platform",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/desktop",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/methodology",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/performance",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/mobile",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/live",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/roadmap",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/about",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/pricing",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/learn",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/contact",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/downloads",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/terms",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/privacy",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/cookies",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/cancellation",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/risk-disclaimer",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/login",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/register",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/forgot-password",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/reset-password",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/billing/success",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1920,
+    "width": 1920
+  },
+  {
+    "route": "/billing/cancel",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1920,
+    "width": 1920
+  },
+  {
+    "route": "/research-library/what-is-an-8-k-filing",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1905,
+    "width": 1920
+  },
+  {
+    "route": "/review-missing-page",
+    "broken": [],
+    "h1": 1,
+    "missingAlt": 0,
+    "scroll": 1920,
+    "width": 1920
+  }
+]

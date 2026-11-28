@@ -1,0 +1,65 @@
+
+> obtriq-website@0.1.0 test
+> node --test tests/website.test.mjs
+
+✔ renders and protects preview / (161.7277ms)
+✔ renders and protects preview /platform (45.0061ms)
+✔ renders and protects preview /desktop (26.9205ms)
+✔ renders and protects preview /methodology (26.0976ms)
+✔ renders and protects preview /performance (24.7382ms)
+✔ renders and protects preview /mobile (19.9639ms)
+✔ renders and protects preview /live (20.4996ms)
+✔ renders and protects preview /roadmap (22.6756ms)
+✔ renders and protects preview /pricing (21.504ms)
+✔ renders and protects preview /about (23.919ms)
+✔ renders and protects preview /contact (37.865ms)
+✔ renders and protects preview /learn (21.6538ms)
+✔ renders and protects preview /downloads (21.3566ms)
+✔ renders and protects preview /terms (20.9752ms)
+✔ renders and protects preview /privacy (23.4666ms)
+✔ renders and protects preview /cookies (24.9395ms)
+✔ renders and protects preview /cancellation (20.8578ms)
+✔ renders and protects preview /risk-disclaimer (19.9615ms)
+✔ renders and protects preview /login (39.7313ms)
+✔ renders and protects preview /register (25.7587ms)
+✔ renders and protects preview /forgot-password (22.8176ms)
+✔ renders and protects preview /reset-password (25.6441ms)
+✔ renders and protects preview /billing/success (21.5613ms)
+✔ renders and protects preview /billing/cancel (22.2208ms)
+✔ all public internal page links resolve, including six retained guides (329.2621ms)
+✔ unknown routes and guide return 404 (37.0573ms)
+✔ deprecated diagnostic APIs removed (58.5359ms)
+✔ preview robots and sitemap (55.6502ms)
+✔ redirect aliases retain incoming URLs (14.7638ms)
+✔ reject unsafe redirect "https://evil.invalid" (0.7312ms)
+✔ reject unsafe redirect "//evil.invalid" (0.4175ms)
+✔ reject unsafe redirect "/\\evil.invalid" (0.4428ms)
+✔ reject unsafe redirect "/a b" (0.2996ms)
+✔ reject unsafe redirect "javascript:alert(1)" (0.0831ms)
+✔ reject unsafe redirect "/\n/evil.invalid" (0.0816ms)
+✔ safe local redirect preserved (0.6548ms)
+✔ checkout destination rejected https://checkout.stripe.com.evil.invalid/s (0.7703ms)
+✔ checkout destination rejected javascript:alert(1) (0.2597ms)
+✔ checkout destination rejected http://checkout.stripe.com/s (0.1293ms)
+✔ checkout destination rejected https://user:pass@checkout.stripe.com/s (0.1784ms)
+✔ checkout destination rejected https://billing.stripe.com/s (0.1013ms)
+✔ valid Stripe hosts preserved (0.1447ms)
+✔ expiry, invalid date and inactive state deny entitlement (0.2174ms)
+✔ active desktop rows without an explicit expiry do not grant indefinite access (0.2123ms)
+✔ actual download handler rejects active rows with missing expiry before release lookup (48.9376ms)
+✔ agreement verification rejects malformed booleans, altered document and foreign acceptance subject (83.8254ms)
+✔ same-origin request allowed, cross-origin or cross-site denied (0.6191ms)
+✔ real SDK cookies through Next account, settings, exports and billing errors (synthetic protocol) (903.4202ms)
+✔ published agreement, explicit non-binding acknowledgement and owned durable receipt gate only new checkout (220.1969ms)
+✔ anonymous status, billing, export and settings fail closed (34.46ms)
+✔ request origin uses browser-facing trusted host and rejects unknown host (0.4827ms)
+✔ legacy home anchors retained (8.5322ms)
+✔ authentication fetch deadline covers a stalled response body after headers (114.8738ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3501.7688

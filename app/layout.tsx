@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./approved.css";
 import { site, canonical } from "../lib/site";
+import PreviewMetrics from "./components/PreviewMetrics";
 export const metadata: Metadata = {
   metadataBase: new URL(site.origin),
   title: {
@@ -40,7 +42,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>{children}{!site.production && <PreviewMetrics />}</body>
     </html>
   );
 }

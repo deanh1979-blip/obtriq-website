@@ -6,6 +6,7 @@
 import http from "node:http";
 import { createHmac, randomBytes, randomUUID, scryptSync, timingSafeEqual, createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
+import demoAgreement from "../lib/agreement-demo.json" with { type: "json" };
 
 const QA_EMAIL = "qa@example.invalid";
 const QA_PASSWORD = "PreviewOnly-2026!";
@@ -24,6 +25,8 @@ export function createFixtureServer({ port = 4319 } = {}) {
   const pendingCodes = new Map();
   const counters = {};
   const emails = [];
+  const agreementLedger = new Map();
+  let agreementMode = "current";
   let scenario = "active";
   let billingMode = "success";
   let requestNumber = 0;
@@ -53,11 +56,18 @@ export function createFixtureServer({ port = 4319 } = {}) {
   }
   function reset() {
     users.clear(); sessions.clear(); refreshTokens.clear(); pendingCodes.clear(); emails.length = 0;
-    scenario = "active"; billingMode = "success";
+    scenario = "active"; billingMode = "success"; agreementMode = "current"; agreementLedger.clear();
     addUser(QA_EMAIL, QA_PASSWORD);
   }
   reset();
   const nowSeconds = () => Math.floor(Date.now() / 1000);
+  function agreementDocument() { return {
+    ...demoAgreement,version:agreementMode==="new_version"?"synthetic-review-v2":demoAgreement.version,
+    content_sha256:createHash("sha256").update(demoAgreement.content_text).digest("hex"),
+    published_at:CREATED,synthetic:true,requires_immediate_supply:agreementMode==="requires_supply",
+    supply_request_text:"Test request for immediate supply — non-binding synthetic scenario.",
+    supply_acknowledgement_text:"Test acknowledgement of supply terms — non-binding synthetic scenario.",
+  }; }
   function sign(payload) { const body = `${json64({alg:"HS256",typ:"JWT"})}.${json64(payload)}`; return `${body}.${createHmac("sha256", signingKey).update(body).digest("base64url")}`; }
   function issue(user, priorSessionId = null) {
     const sessionId = priorSessionId || randomUUID();
@@ -126,6 +136,8 @@ export function createFixtureServer({ port = 4319 } = {}) {
         if(input.reset===true)reset();
         if(input.scenario!==undefined){if(!SCENARIOS.has(input.scenario))return send(res,400,{error:"Unsupported scenario"});scenario=input.scenario;}
         if(input.billing!==undefined){if(!BILLING_MODES.has(input.billing))return send(res,400,{error:"Unsupported billing mode"});billingMode=input.billing;}
+        if(input.agreement!==undefined){if(!["current","unpublished","new_version","requires_supply"].includes(input.agreement))return send(res,400,{error:"Unsupported agreement mode"});agreementMode=input.agreement;}
+        if(input.clearAgreements===true)agreementLedger.clear();
         if(input.revokeSessions===true){sessions.clear();refreshTokens.clear();}
         return send(res,200,{ok:true,synthetic:true,scenario,billing:billingMode});
       }
@@ -165,6 +177,26 @@ export function createFixtureServer({ port = 4319 } = {}) {
         return authError(res,400,"unsupported_grant_type","Unsupported grant");
       }
       const auth=bearer(req);
+      if(path.startsWith("/rest/v1/rpc/obtriq_")){
+        if(!auth)return send(res,401,{message:"Synthetic session required"});
+        if(req.method!=="POST")return send(res,405,{message:"RPC requires POST"});
+        const input=await body(req),doc=agreementDocument();
+        const current=agreementMode!=="unpublished"&&input.p_version===doc.version&&input.p_sha256===doc.content_sha256;
+        const key=`${auth.user.id}:${doc.version}`;
+        const history=[...agreementLedger.values()].filter(a=>a.user_id===auth.user.id);
+        if(path.endsWith("/obtriq_agreement_state"))return send(res,200,{available:current&&input.p_allow_synthetic===true,accepted:current&&agreementLedger.has(key),document:current?doc:undefined,acceptance:agreementLedger.get(key)||null,history});
+        if(path.endsWith("/obtriq_accept_purchase_agreement")){
+          if(!current||input.p_agree!==true||input.p_synthetic_acknowledgement!==true||
+            (doc.requires_immediate_supply&&(input.p_supply_request!==true||input.p_supply_acknowledgement!==true)))return send(res,400,{message:"Current explicit synthetic acknowledgement required"});
+          if(!agreementLedger.has(key))agreementLedger.set(key,{id:randomUUID(),user_id:auth.user.id,document_version:doc.version,content_sha256:doc.content_sha256,accepted_at:new Date().toISOString(),supply_requested:input.p_supply_request===true,supply_acknowledged:input.p_supply_acknowledgement===true,synthetic_acknowledged:true,document:{...doc}});
+          const {document,...acceptance}=agreementLedger.get(key);return send(res,200,acceptance);
+        }
+        if(path.endsWith("/obtriq_agreement_receipt")){
+          const a=history.find(x=>x.id===input.p_acceptance_id);if(!a)return send(res,403,{message:"Owned receipt required"});
+          const {document,...acceptance}=a;return send(res,200,{document,acceptance});
+        }
+        return send(res,403,{message:"No service-only RPC is exposed to fixture browser roles"});
+      }
       if(path==="/auth/v1/user"){
         if(!auth)return authError(res,401,"bad_jwt","Invalid JWT");
         if(req.method==="GET")return send(res,200,auth.user);
@@ -193,6 +225,7 @@ export function createFixtureServer({ port = 4319 } = {}) {
       }
       if(["/api/billing/checkout","/api/billing/portal"].includes(path)&&req.method==="POST"){
         if(!auth)return send(res,401,{ok:false,error:"Synthetic session required"});
+        if(path.endsWith("checkout")&&(agreementMode==="unpublished"||!agreementLedger.has(`${auth.user.id}:${agreementDocument().version}`)))return send(res,409,{ok:false,error:"Synthetic agreement acknowledgement required"});
         if(billingMode==="denied")return send(res,403,{ok:false,error:"Synthetic billing denial"});
         if(billingMode==="unavailable")return send(res,503,{ok:false,error:"Synthetic billing outage"});
         if(billingMode==="malformed"){res.writeHead(200,{"Content-Type":"application/json","Cache-Control":"no-store"});res.end("not-json");return;}
@@ -223,6 +256,9 @@ async function selfTest() {
     const row=await(await request(`/rest/v1/entitlements?user_id=eq.${session.user.id}&select=status,desktop_access`,{headers})).json();assert.equal(row[0].status,"active");count++;
     assert.equal((await request("/rest/v1/entitlements?user_id=eq.someone-else",{headers})).status,403);count++;
     await post("/__fixture/control",{scenario:"past_due"});const overdue=await(await request("/rest/v1/entitlements",{headers})).json();assert.equal(overdue[0].desktop_access,false);count++;
+    assert.equal((await post("/api/billing/checkout",{},headers)).status,409);count++;
+    const agreementHash=createHash("sha256").update(demoAgreement.content_text).digest("hex");
+    assert.equal((await post("/rest/v1/rpc/obtriq_accept_purchase_agreement",{p_version:demoAgreement.version,p_sha256:agreementHash,p_agree:true,p_synthetic_acknowledgement:true},headers)).status,200);count++;
     assert.equal((await post("/api/billing/checkout",{},headers)).status,200);count++;
     await post("/__fixture/control",{billing:"denied"});assert.equal((await post("/api/billing/portal",{},headers)).status,403);count++;
     const recovery=await post("/auth/v1/recover?redirect_to=http%3A%2F%2F127.0.0.1%3A4320%2Fauth%2Fcallback",{email:QA_EMAIL});assert.equal(recovery.status,200);count++;
@@ -238,6 +274,10 @@ async function selfTest() {
     const sdk=createClient(url,"fixture-anon-not-a-real-credential",{auth:{flowType:"pkce",autoRefreshToken:false,persistSession:true,storage:{getItem:key=>memory.get(key)||null,setItem:(key,value)=>memory.set(key,value),removeItem:key=>memory.delete(key)}}});
     const signedIn=await sdk.auth.signInWithPassword({email:QA_EMAIL,password:QA_PASSWORD});assert.equal(signedIn.error,null);assert.equal(signedIn.data.user.email,QA_EMAIL);count++;
     assert.equal((await sdk.auth.getUser()).data.user.email,QA_EMAIL);count++;
+    const rpcArgs={p_version:demoAgreement.version,p_sha256:agreementHash,p_allow_synthetic:true};
+    assert.equal((await sdk.rpc("obtriq_agreement_state",rpcArgs)).data.accepted,false);count++;
+    assert.equal((await sdk.rpc("obtriq_accept_purchase_agreement",{...rpcArgs,p_agree:true,p_synthetic_acknowledgement:true})).error,null);count++;
+    assert.equal((await sdk.rpc("obtriq_agreement_state",rpcArgs)).data.accepted,true);count++;
     const single=await sdk.from("entitlements").select("status,desktop_access").eq("user_id",signedIn.data.user.id).maybeSingle();assert.equal(single.error,null);assert.equal(single.data.desktop_access,true);count++;
     assert.equal((await sdk.auth.refreshSession()).error,null);count++;
     assert.equal((await sdk.auth.signOut()).error,null);assert.equal((await sdk.auth.getSession()).data.session,null);count++;

@@ -3,29 +3,29 @@ export const pages: Record<
   { title: string; description: string; sections: [string, string, string][] }
 > = {
   platform: {
-    title: "The event. The context. The research.",
+    title: "From events to opportunity.",
     description:
-      "Connect company disclosures and news with structured investigation, historical comparisons and outcome review.",
+      "Connect SEC filings, company news and market context in a focused research workflow — from the original announcement to what happened next.",
     sections: [
       [
         "filings",
         "SEC filings & company news",
-        "Investigate original company disclosures in the 8-K Scanner and source-linked news through Titan. Separate the issuer’s statement from automated interpretation. A financing, amendment or completion may mean something different from a first announcement.",
+        "Investigate original company disclosures in the 8-K Scanner and source-linked news through Titan. Keep the issuer’s statement in view while exploring the event. Distinguish a first announcement from a financing, amendment or completion.",
       ],
       [
         "classification",
         "Catalyst identification & classification",
-        "Organise the event by type, timing and economic stage. Classification helps structure research; ambiguous or incomplete source evidence still needs investigation.",
+        "Organise company events by type, timing and economic stage. Classification turns a stream of announcements into a research structure, while preserving the questions that ambiguous or incomplete evidence leaves open.",
       ],
       [
         "history",
         "Historical learning & patterns",
-        "Explore recorded events and comparisons to understand previous market behaviour. Repeated tickers, different event stages, limited samples and missing data can weaken a match. Historical similarity is not causation.",
+        "Explore recorded events and relevant comparisons to investigate previous market behaviour. Look beyond a similar headline: event stage, sample depth, repeated tickers and missing data all affect the usefulness of a match. Historical similarity is not causation.",
       ],
       [
         "opportunities",
         "IQ & ranked research opportunities",
-        "The research engine scores and ranks opportunities for investigation. Predictions, confidence labels and expected moves are research outputs subject to model and data limitations; they are not independently validated probabilities or personalised recommendations.",
+        "Bring IQ scores, historical matches and ranked opportunities into the investigation. The engine helps prioritise research; predictions, confidence labels and expected moves remain subject to model and data limitations. They are not independently validated probabilities or personalised recommendations.",
       ],
     ],
   },
@@ -41,20 +41,20 @@ export const pages: Record<
       ],
       [
         "universe",
-        "A defined research universe",
-        "The initial Core v1 model scope is US equities priced from $0.50 to $25.00. Coverage, source availability and account entitlement affect what can be displayed. Model scope is not a guarantee of suitability or complete market coverage.",
+        "A focused research universe",
+        "Explore US equity events within the universe and filters supported by the selected research version. Coverage, source availability, session timing and account access affect the records displayed. No claim of complete market coverage is made.",
       ],
       [
         "access",
         "Your account. Your access.",
-        "The existing Supabase account and server-side entitlement determine access. A website display or successful payment return page does not itself grant research access. Check your current membership and release access in your account.",
+        "Sign in with your Obtriq account to check your membership and approved release access. Access is confirmed by the account service, so the software and website work from the same membership record.",
       ],
     ],
   },
   methodology: {
-    title: "Research that keeps its evidence in view.",
+    title: "Intelligence, with its evidence in view.",
     description:
-      "Source material, scoring, historical comparisons and outcome verification are different stages of the investigation.",
+      "A structured path from original source to research score, historical comparison and outcome review. Understand what each stage can tell you — and what it cannot.",
     sections: [
       [
         "source",
@@ -64,7 +64,7 @@ export const pages: Record<
       [
         "scoring",
         "Understand the research score",
-        "IQ combines research inputs to organise investigation and ranking. A high score does not prove a reliable forecast. Sample counts may include related observations; confidence labels are not independently calibrated probabilities.",
+        "IQ brings research inputs together to organise investigation and ranking. Read the score alongside its historical matches, sample depth and evidence quality. A high score is not proof of a reliable forecast, and confidence labels are not independently calibrated probabilities.",
       ],
       [
         "matching",
@@ -74,61 +74,61 @@ export const pages: Record<
       [
         "verification",
         "Measure after maturity",
-        "T+1 refers to next-trading-day outcome review, subject to trading sessions, complete data and authoritative provenance. A scheduler timestamp is not proof of a qualified market outcome. Missing and unresolved observations must remain visible.",
+        "T+1 refers to next-trading-day outcome review. The correct completed trading session, sufficient market observations and valid source provenance are required. Pending, missing and unresolved observations remain distinct from measured outcomes.",
       ],
       [
         "limits",
-        "Keep qualification separate",
-        "Local tests can establish a mechanism without establishing prospective predictive accuracy. Audit, semantic qualification, source reconciliation and financial performance are separate evidence questions.",
+        "Know the limits of the model",
+        "A working research mechanism is different from a prospectively validated forecasting model. Consider selection effects, repeated observations, uncertain classifications and changing market conditions. A research score does not replace independent judgement.",
       ],
     ],
   },
   performance: {
-    title: "An outcome needs more than a label.",
+    title: "Outcomes. Reviewed against the evidence.",
     description:
-      "Understand the distinction between a recorded result, reconciled market data and a qualified performance claim.",
+      "Follow research beyond the announcement, with historical outcome verification, T+1 review and market-data reconciliation. Keep verified observations distinct from a validated forecasting claim.",
     sections: [
       [
         "standard",
-        "No verified return statistics published here",
-        "This website does not publish an independently validated win rate, investment return or positive trading-edge figure. Existing interface scores and observations must not be read as certified performance.",
+        "A transparent standard for performance",
+        "A credible result needs an identifiable research cohort, a measurement window and traceable market data. Obtriq supports server-verified historical outcome records. Verification of a record is different from independently validating an investment return or predictive edge; no such win-rate or trading-edge figure is published here.",
       ],
       [
         "reconciliation",
         "Databento market-data reconciliation",
-        "The research workflow includes Databento-based market-data reconciliation. Coverage, session mapping, record provenance and the eligibility of each observation matter. API integration alone is neither provider endorsement nor a public redistribution licence.",
+        "The research workflow includes Databento-based market-data reconciliation. Review the source record, trading session and eligibility of each observation before relying on the result. Integration with a data provider does not imply its endorsement of a research conclusion.",
       ],
       [
         "tplusone",
         "T+1 outcome review",
-        "A next-trading-day measurement must use the correct completed session and valid market observations. Pending, missing, invalid and excluded outcomes should not silently become successful, failed or zero-return records.",
+        "Next-trading-day review uses the relevant completed trading session and valid market observations. A pending, missing, invalid or excluded observation is not a verified success, failure or zero-return result. The maturity and provenance of each record matter.",
       ],
       [
         "cohort",
-        "What a defensible report must explain",
-        "Identify the original cohort and capture time, measurement horizon, data source, exclusions, unresolved cases and calculation method. Distinguish retrospective diagnostics from prospective validation. Public qualified reporting remains under review.",
+        "Read the whole record",
+        "Look for the original cohort and capture time, measurement horizon, data source, exclusions, unresolved cases and calculation method. Retrospective diagnostics and prospective validation answer different questions. Qualified public performance reporting remains under review.",
       ],
     ],
   },
   mobile: {
-    title: "Your research. A companion view.",
+    title: "The research. Beyond the desk.",
     description:
-      "Obtriq mobile extends the research workflow to Android and iOS, with release scope stated explicitly.",
+      "A native companion perspective on company events, research context and ranked opportunities. Android is in private testing; iOS qualification continues.",
     sections: [
       [
         "android",
-        "Android: private genuine integration tested",
-        "The current 0.7.0 private Android candidate has bounded physical Samsung and emulator evidence for genuine cloud integration and ranked opportunities. This is private qualification, not a public store release or a guarantee across all devices.",
+        "Android: connected research in private testing",
+        "The private Android candidate has been tested with genuine cloud research integration and ranked opportunities on selected physical Samsung and emulator configurations. Public Play Store distribution and broader device acceptance are not yet confirmed.",
       ],
       [
         "ios",
-        "iOS: simulator evidence, further qualification",
-        "Earlier native iOS simulator testing exists. Current-version native execution and full iPhone/device qualification remain outstanding. Shared exports or automated tests do not substitute for that release evidence.",
+        "iOS: development and device qualification",
+        "Earlier native iOS simulator testing exists. Current-version native execution and iPhone device qualification remain outstanding before an approved public release. There is no public App Store download linked here.",
       ],
       [
         "release",
-        "What remains before public release",
-        "Store distribution, live purchases, push delivery, watchlist account sync and full LIVE integration are not commercially accepted. Supported features and entitlement must be confirmed for each approved release.",
+        "Availability by release",
+        "Store distribution, in-app purchases, push delivery, watchlist account sync and full LIVE integration are not offered as accepted public-release features. Review the current availability and supported scope before requesting access.",
       ],
     ],
   },
@@ -140,7 +140,7 @@ export const pages: Record<
       [
         "format",
         "Designed for a shared view",
-        "The broadcast frontend provides a current research focus, SEC filing context, Titan coverage, a rolling research window and market/activity indicators for OBS-style presentation.",
+        "The broadcast frontend brings a current research focus, SEC filing context, Titan coverage, a rolling research window and market/activity indicators into an OBS-style presentation. It is a broadcast format in development, not an active public viewing service.",
       ],
       [
         "freshness",
@@ -150,14 +150,14 @@ export const pages: Record<
       [
         "availability",
         "Public availability",
-        "No active public stream or schedule is confirmed here. Public broadcasting and its data permissions remain release gates. This website does not present an embedded stream as if it were live.",
+        "A public stream and broadcast schedule are not yet confirmed. Public broadcasting also requires appropriate data-display permissions. Ask about the format or check the availability page for the current scope.",
       ],
     ],
   },
   roadmap: {
-    title: "Capability by capability.",
+    title: "Current availability. Clearly stated.",
     description:
-      "The current platform and the remaining work, reviewed on 28 November 2026.",
+      "Explore existing software, private testing and development work without confusing a planned capability with an available release. Reviewed on 28 November 2026.",
     sections: [
       [
         "meaning",
@@ -167,24 +167,24 @@ export const pages: Record<
     ],
   },
   pricing: {
-    title: "One account. A clear membership.",
+    title: "Focused research. A clear membership.",
     description:
-      "Review the research platform, confirm your access, and manage your subscription through the existing billing service.",
+      "Explore the research platform, confirm the software access included in your membership, and manage your subscription from your Obtriq account.",
     sections: [
       [
         "included",
         "Know what you are buying",
-        "Membership is access to the eligible research software and services described at checkout and in your account. Roadmap items, mobile store distribution, a public LIVE stream and validated performance reporting are not promised as available subscription benefits.",
+        "Membership provides access to the eligible research software and services described at checkout and in your account. Review the supported release and access scope before subscribing. Roadmap items, mobile store distribution, a public LIVE stream and validated performance reporting are not included as available benefits unless explicitly confirmed.",
       ],
       [
         "billing",
         "Secure checkout. Existing billing.",
-        "Stripe handles hosted payments and subscription billing. The actual price, currency, taxes, renewal and cancellation terms must be displayed before payment. Existing customer arrangements are not changed by this redesign.",
+        "Stripe handles secure hosted checkout and subscription billing. Review the price, currency, applicable taxes, renewal and cancellation terms before confirming payment. Existing customer arrangements remain attached to the existing billing service.",
       ],
       [
         "manage",
         "Control your subscription",
-        "Use your account billing portal to review invoices, change payment details and cancel renewal. Cancellation and statutory refund rights are different; read the cancellation information before purchase.",
+        "Use your account billing portal to review invoices, update payment details and cancel renewal. Your account shows the subscription and access state returned by the membership service. Cancellation and refund rights are different; read the cancellation information before purchase.",
       ],
     ],
   },
@@ -206,7 +206,7 @@ export const pages: Record<
       [
         "independence",
         "Clear boundaries",
-        "No broker connection or trading execution is offered by this website. Research and forecasts carry limits. Regulatory and data-licensing questions require assessment of actual functionality, not reliance on a disclaimer.",
+        "Obtriq is presented here as a research and educational platform. This website does not offer broker connectivity or trade execution. Scores and forecasts carry limitations, and the underlying sources, comparisons and recorded outcomes deserve independent scrutiny.",
       ],
     ],
   },

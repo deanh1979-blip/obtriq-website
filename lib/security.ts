@@ -64,7 +64,11 @@ export function activeEntitlement(
   now = Date.now(),
 ) {
   if (e?.status !== "active" || e.desktop_access !== true) return false;
-  if (!e.access_expires_at) return true;
+  if (
+    typeof e.access_expires_at !== "string" ||
+    !e.access_expires_at.trim()
+  )
+    return false;
   const expires = Date.parse(e.access_expires_at);
   return Number.isFinite(expires) && expires > now;
 }

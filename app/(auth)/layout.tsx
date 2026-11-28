@@ -16,8 +16,8 @@ export default function AuthLayout({
               right software release.
             </p>
             <p>
-              Account credentials remain with the existing authentication
-              service. Payments are handled through Stripe.
+              Your account brings your membership and software access together.
+              Payments are handled securely through Stripe.
             </p>
           </aside>
           <div className="auth-panel">{children}</div>

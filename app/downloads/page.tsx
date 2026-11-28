@@ -15,8 +15,8 @@ export default function Page() {
           <p className="eyebrow">SOFTWARE & ACCESS</p>
           <h1>The right release for your account.</h1>
           <p className="intro">
-            Approved releases and active entitlement are separate requirements.
-            Download only through an authorised Obtriq channel.
+            Find the approved Obtriq release for your account. Check membership
+            access, current availability and installation support in one place.
           </p>
         </div>
       </section>
@@ -51,24 +51,32 @@ export default function Page() {
           <div>
             <h2>Android companion</h2>
             <p>
-              Private Android testing includes genuine cloud research
-              integration on bounded devices. There is no confirmed public Play
-              Store release.
+              Connected research and ranked opportunities are in private testing
+              on selected devices. A public Play Store release is not yet confirmed.
             </p>
             <a href="/mobile">Read the mobile release scope</a>
           </div>
-          <span>Private qualification</span>
+          <span>Private testing</span>
         </section>
         <section className="download-row">
           <div>
             <h2>iOS companion</h2>
             <p>
-              Earlier simulator qualification exists. Current-version/device
-              testing and public distribution remain outstanding.
+              Native development and device qualification continue. Earlier
+              simulator testing exists; no approved public App Store release is
+              available here.
             </p>
             <a href="/roadmap">View current availability</a>
           </div>
           <span>In development</span>
+        </section>
+        <section className="page-context">
+          <h2>From account to workspace.</h2>
+          <ol className="access-steps">
+            <li><strong>Check your account.</strong> Confirm the membership and software access shown for your signed-in account.</li>
+            <li><strong>Use the approved release.</strong> Download through an authorised Obtriq channel, or request release access above.</li>
+            <li><strong>Sign in to the software.</strong> Use your existing Obtriq account. Software access is confirmed by the account service.</li>
+          </ol>
         </section>
         <h2>Installation support</h2>
         <p>

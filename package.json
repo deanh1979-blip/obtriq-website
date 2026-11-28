@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "node --test tests/website.test.mjs",
     "test:protocol": "node tests/premium-auth-service.mjs --self-test",
+    "test:release": "node --test tests/release-config.test.mjs",
     "typecheck": "tsc --noEmit",
     "preview": "next start --hostname 127.0.0.1 --port 4320"
   },

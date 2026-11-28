@@ -1,0 +1,23 @@
+{
+  "environment": "Loopback optimized preview; disposable synthetic identity and non-binding agreement fixture only",
+  "passed": [
+    "Sign-in with actual Supabase SDK and session cookies",
+    "New checkout disabled until current synthetic acknowledgement recorded",
+    "Exact synthetic text and version displayed",
+    "Owned agreement text copy downloaded through real browser download event",
+    "Recorded acknowledgement persists across reload",
+    "Malformed billing response stays on account and displays safe retry error without redirect",
+    "Ended subscription offers new-membership review while retaining billing portal",
+    "New-membership route still requires agreement and server/provider guard",
+    "Sign-out returns to sign-in",
+    "Desktop platform menu and Escape close",
+    "Mobile navigation and Escape focus restoration"
+  ],
+  "notCertified": [
+    "Real inbox delivery",
+    "Genuine hosted payment and Stripe-delivered webhook for new candidate",
+    "Deployed Supabase/PostgREST/RLS and independent-worker database behaviour",
+    "Approved signed software download",
+    "Final legal contract and transactional delivery"
+  ]
+}

@@ -59,7 +59,7 @@ export const legalPages: Record<
       ],
       [
         "Subscription and payment records",
-        "Stripe provides hosted checkout and billing. The website does not collect card fields itself. Account systems hold subscription/customer references, plan and status information, period dates, entitlement and payment-event records needed to manage access and billing.",
+        "Stripe provides hosted checkout and billing. The website does not collect card fields itself. Account systems hold subscription/customer references, plan and status information, period dates, entitlement and payment-event records needed to manage access and billing. Where a purchase agreement is recorded, the account-linked record includes the document version and content hash, acceptance timestamp and any separately chosen supply request or acknowledgement. You can download your recorded agreement copy from your account.",
       ],
       [
         "Support and security",
