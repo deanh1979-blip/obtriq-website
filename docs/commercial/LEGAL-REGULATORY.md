@@ -61,3 +61,7 @@ Assess whether delivery is an electronically supplied service, where each custom
 3. Approve/commission a financial-regulatory specialist review using actual screenshots, output examples, methodology, promotions and distribution plan. No claim of legal clearance until that review resolves the scope.
 4. Supply existing provider order forms, licence amendments and account entitlements; approve provider enquiries separately if desired. The inquiries file is unsent.
 5. Verify subscription-law final commencement, privacy inventory/processor geography, ICO assessment and digital-tax treatment before final launch approval.
+
+## 29 November continuation
+
+The [Parliament instrument record](https://statutoryinstruments.parliament.uk/instrument/OvlNv3Jx) advertises1January2027, while the inspected [section254record](https://www.legislation.gov.uk/ukpga/2024/13/section/254) still marks the provision prospective. This does not establish the made SI/commencement order or transitional application. Preserve the final source-bound commencement/classification gate. No regulator/provider contact, identity publication or legal approval occurred. Current contracts, entity/territories and policy decisions remain the missing inputs; generic legal research need not be repeated.
