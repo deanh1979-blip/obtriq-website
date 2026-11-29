@@ -12,7 +12,7 @@ Approved commercial rules include paid-expiry cancellation, price preservation d
 
 ### Seller and service
 
-Your contract is with [PRIVATE LEGAL NAME] trading as Obtriq, at [APPROVED SERVICE ADDRESS]. Contact us at [APPROVED MONITORED SUPPORT EMAIL]. [If a company is selected, replace this identity with the verified company name, number and registered details.] Our VAT position is [VERIFIED VAT STATUS AND NUMBER IF APPLICABLE]. These terms are version [APPROVED VERSION], effective [DATE].
+Your contract is with [PRIVATE LEGAL NAME] trading as Obtriq, at [APPROVED SERVICE ADDRESS]. Contact us at support@obtriq.com. [If a company is selected, replace this identity with the verified company name, number and registered details.] Our VAT position is [VERIFIED VAT STATUS AND NUMBER IF APPLICABLE]. These terms are version [APPROVED VERSION], effective [DATE].
 
 Obtriq supplies financial research software. Its supported releases organise company filings, company news, classifications, ranked research and historical outcomes. The purchase summary identifies the versions, features and coverage currently included. A roadmap, illustration or planned feature does not establish current availability. One membership permits your authorised desktop and supported mobile use under one account. Keep your account credentials private; do not share a membership or circumvent access controls.
 
@@ -38,7 +38,7 @@ Proposed qualification uses a verified account and a first-trial check, with aut
 
 ### Cancellation and refunds
 
-You can stop future renewal through your account's billing management, or contact [APPROVED SUPPORT EMAIL] if that route is unavailable. We will confirm the effective date. Cancellation at the end of a paid period normally leaves access until its recorded expiry. Cancelling renewal is distinct from asking to cancel the current contract or requesting a statutory remedy.
+You can stop future renewal through your account's billing management, or contact support@obtriq.com if that route is unavailable. We will confirm the effective date. Cancellation at the end of a paid period normally leaves access until its recorded expiry. Cancelling renewal is distinct from asking to cancel the current contract or requesting a statutory remedy.
 
 [No additional voluntary refund concession is approved or implemented. Insert the final statutory notice after legal classification and applicable commencement review, without replacing statutory rights with an invented guarantee.]
 
@@ -50,7 +50,7 @@ Use Obtriq for your own authorised research. Do not resell, scrape, reproduce or
 
 We will provide the agreed service with the care required by applicable law. Maintenance or an upstream outage can affect availability. Material service or contract changes will be communicated appropriately and cannot override non-excludable rights or the protected founding price promise. If misuse or a security incident requires restriction, we will act proportionately and provide a contact route where lawful. Nothing excludes liability that cannot lawfully be excluded, including fraud, or limits mandatory consumer remedies.
 
-Send complaints to [APPROVED SUPPORT EMAIL], identifying your account and issue without passwords or full card details. [Confirm actual response target and any required dispute-resolution information.] [Reviewer to finalise governing law and courts without depriving consumers of mandatory protections in their home jurisdiction.]
+Send complaints to support@obtriq.com, identifying your account and issue without passwords or full card details. [Confirm actual response target and any required dispute-resolution information.] [Reviewer to finalise governing law and courts without depriving consumers of mandatory protections in their home jurisdiction.]
 
 ## Proposed privacy notice
 
@@ -62,7 +62,7 @@ Support requests and necessary security records help us respond, prevent misuse 
 
 The proposed bases are contract for requested account/membership delivery, legal obligation for records actually required by law, and documented legitimate interests for proportionate security, abuse prevention and claim defence. Each purpose must appear in the final processing inventory; consent must not be used as a blanket substitute. Required account information is needed to supply an account; optional information should be marked as optional.
 
-Relevant providers include the actually selected hosting service, Supabase account/Auth/storage services, Stripe and [APPROVED EMAIL PROVIDER]. [Complete controller/processor roles, executed processing terms, regions, international-transfer safeguards and any applicable representative.] We do not assert that all processing remains in the UK because the staging database is in London. Explain how to obtain applicable safeguard information through support.
+Relevant providers include the actually selected hosting service, Supabase account/Auth/storage services, Stripe and Resend (transactional sending), Cloudflare Email Routing (incoming forwarding) and the dedicated Google Gmail business correspondence inbox. [Complete controller/processor roles, executed processing terms, regions, international-transfer safeguards and any applicable representative.] We do not assert that all processing remains in the UK because the staging database is in London. Explain how to obtain applicable safeguard information through support.
 
 We retain information only for justified periods in the approved schedule, including necessary billing/contract evidence after closure. Account closure, subscription cancellation and deletion are separate actions. A valid erasure request will be assessed against legal retention and other applicable exceptions, with backup handling explained. Research learning must be assessed separately from identifiable account data; account deletion is not permission to indiscriminately erase operational history.
 

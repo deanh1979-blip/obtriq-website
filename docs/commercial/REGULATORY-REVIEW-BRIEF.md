@@ -24,6 +24,22 @@ Please identify a compliant product/broadcast route and exact conditions. For in
 
 Return a written fee including VAT/disbursements, deliverables, assumptions, turnaround, sample/evidence needs and exclusions. State whether a preliminary quote/conflict check is free before requesting chargeable investigation. Separate any consumer/subscription/privacy/tax review from the initial regulatory opinion, and identify any actual financial-promotion approval route/cost only if required. We will supply an authorised private sample after agreeing scope; no customer information, credentials or licensed raw feed is attached. No engagement exists until separate owner approval.
 
+## Proposed LIVE review specimen — private, not publication approval
+
+Use this single proposed format for provider and legal review; no new feed, broadcast or customer publication is authorised. It describes a candidate format, not proof of current implementation or permission.
+
+| Segment/output | Proposed contents | Decision required |
+|---|---|---|
+| Opening | Operator identity, research purpose, methodology/source timestamps, material holdings/conflicts where applicable; no profit promise | Reviewer to specify required disclosures and placement |
+| Event discussion | Ticker, dated event facts, source link, brief attributed headline/excerpt only within licensed scope | MarketNewsAPI/publisher: exact permitted fields, length, public/recorded use and retention |
+| Research overlay | IQ/rank, catalyst classification and explanation; distinguish synthetic illustrations from actual research | Adviser: advice/promotion/recommendation classification, methodology and conflict requirements; provider: derived-output rights |
+| Historical outcome | Dated T+1 outcome with measurement window, source, exclusions and adverse results; no implied prospective probability | Databento: account-specific prices/charts, delay, attribution, broadcast/archive rights; adviser: fair presentation |
+| Audience questions | General product/methodology discussion; personalised holding/portfolio questions escalated rather than answered pending scope clearance | Adviser to define permissible Q&A and moderation boundaries |
+| Membership call-to-action | Approved actual prices, supported releases, card-free trial conditions and source-linked service description | Adviser to assess financial promotion and consumer information requirements |
+| Replay/clips | Same permitted fields and disclosures retained in recordings/social clips | Providers and adviser to address archives, excerpt context, territories and takedown/termination |
+
+For the first review supply this specimen plus existing approved interface examples and methodology references. Use synthetic content unless an actual sample is already authorised to share. A reviewer may require inspection of actual private outputs before giving an opinion; this specimen is not a substitute for that assessment. Request a minimum-change compliant format and separately priced international extensions. No UK-only restriction or LIVE exclusion is assumed.
+
 ## International feasibility and LIVE findings
 
 International operation is a feasibility question with market-specific conditions, not inherently prohibited by a UK sole-trader structure or automatically cleared by a research disclaimer. The correct assessment separates the UK operator's obligations, each destination's activity/marketing rules, provider rights, consumer/privacy duties and tax. No country restriction has been enabled by this programme.

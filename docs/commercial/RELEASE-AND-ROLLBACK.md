@@ -2,6 +2,10 @@
 
 Prepared 28 November 2026. No production deployment or hosted migration is authorised. The sole authoritative programme register is `C:/Users/Dean/Documents/ChatGPT/Obtriq — Audit & Remediation/COMMERCIAL-LAUNCH-READINESS-REGISTER.md`.
 
+## Current execution policy — supersedes broad test sequence below
+
+29 November owner decision: accepted email delivery is sufficient to proceed. Retain all prior acceptance; do not rerun the historical setup/test sequence below wholesale. Group residual Supabase-message headers, full recovery/password change on a disposable account, business transactional notices/outbox handoff, suppression, actual final signed artifact/device, HTTPS callbacks and host rollback into one final pre-launch qualification. Run only outstanding checks or checks invalidated by relevant implementation changes. Staging stays available; no production deployment or spending authorised. The deployment manifest must continue to report unaccepted legal/data/signing gates honestly. Final release source integration remains necessary before artifact qualification; do not overwrite newer operational engine code with this isolated billing candidate.
+
 ## Reproducible candidate
 
 Use the existing isolated `commercial/launch-20261128` branches, lockfiles and Node24.11.1. Preserve the approved design baseline `approved-review-20261128`; CSS and product imagery have not been redesigned. Website local preview uses only ignored synthetic loopback configuration. Never copy that environment into a host.
