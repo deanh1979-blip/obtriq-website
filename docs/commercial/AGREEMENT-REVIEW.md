@@ -1,5 +1,7 @@
 # Independent customer-agreement review
 
+Current review checkpoint, 29 November 2026: `app/lib/legal.ts` now contains the approved commercial price/shared-membership/trial clauses. The initial findings below are historical. Genuine hosted agreement/ownership and billing deltas have since passed; do not repeat them wholesale. Final complete proposed customer documents are in `CUSTOMER-DOCUMENTS-FOR-REVIEW.md`; private identity, policy choices, statutory classification and actual delivery still require review.
+
 Private draft review, 28 November 2026. Read `app/lib/legal.ts`, account agreement presentation, checkout/trial bridge and backend membership implementation. No source code or accepted agreement was changed. This is not legal approval; retain release gates in the authoritative commercial register.
 
 ## Existing draft assessment

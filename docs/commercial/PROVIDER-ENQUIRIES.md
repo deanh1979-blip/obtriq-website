@@ -1,5 +1,20 @@
 # Provider enquiries prepared for owner approval
 
+## Review order and exact owner action
+
+Updated29 November 2026. The complete provider-specific enquiry text below is ready for review and remains unsent. First supply the saved location of the actual account agreement/order form, confirm the account holder and approve the initial customer territory/supported releases. Existing permissions may resolve a question without another enquiry. Use an approved business sender and the provider's verified sales/support channel; do not guess recipients or send account secrets. Authorisation to prepare these drafts is not authorisation to send them or accept a licence.
+
+| Priority | Enquiry to review | Recommended initial request | Cost and timing |
+|---|---|---|---|
+| 1 | MarketNewsAPI | Written licence for paid research, original-body evidence, machine analysis/calibration, derived ranks and actual launch display fields. First100 paying users is a proposed initial scale, not a limit on all trial traffic; obtain usage limits. | Enquiry/quote costs nothing; licence price unknown. Start now; executed scope required before affected commercial use. |
+| 1 | Databento EQUS.MINI | Confirm the actual account's current terms/order and historical minute-bar/mapping/outcome/retention scope. Preserve the positive published commercial-redistribution basis; do not ask for unrelated exchange feeds. | Confirmation may add no licence fee if existing scope suffices; acquisition/usage prices still apply and are unverified. Start now. |
+| 1 | Alpaca reference data | Current assets/calendar/corporate-action business entitlement and retained provenance/derived display. A successful personal-key test is insufficient. | Quote/confirmation free; contract cost unknown. Start now if this source is enabled. |
+| Conditional | StockTitan | Establish whether the retained path is active for launch or only historical evidence; ask about existing written permission and lawful archive/calibration retention. | Unknown permission cost. Resolve active/retained use now; do not interrupt research or destroy history. |
+| Conditional | Finnhub | Confirm actual deployment/contract before seeking filings-business/display rights. | Unknown price; no new subscription needed for a disabled feature. Resolve only if enabled or retained output is used. |
+| Conditional | Underlying wires | Identify real origins and aggregator pass-through rights before contacting a named publisher. | Unknown; no generic purchase or guessed enquiry. Start when an actual rights gap is identified. |
+
+Keep public LIVE/social/video/broadcast and full article republication as separately priced optional scope unless the owner explicitly includes them in launch. An excluded future feature does not excuse unauthorised business ingestion, analytical use or archive retention already taking place. Request retention/survival rights for existing evidence explicitly; a licence starting later must not be assumed to cure earlier use. Ask for a no-cost written pilot only where the provider actually offers it; never record permission without the grant. Send only after the owner approves the actual sender/recipient/channel and exact scope. No quote is an instruction to activate billing.
+
 Private drafts prepared 28 November 2026. **Not sent. No provider contact, expenditure, account change or contract acceptance authorised by this document.** Replace private identity/contact details only after the owner supplies them. Attach no research data, credentials or customer information. Log replies and executed scope in the single authoritative launch register; an informal sales answer may still require an order form/licence amendment.
 
 ## Shared description for each enquiry
