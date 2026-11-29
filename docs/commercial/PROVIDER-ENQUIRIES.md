@@ -1,5 +1,43 @@
 # Provider enquiries prepared for owner approval
 
+## Current account review and final contact requests
+
+Owner direction29November2026: MarketNewsAPI and Databento first, Alpaca where operationally relevant. International customer availability and Obtriq LIVE are intended commercial scope to resolve, not automatically excluded. No contact is authorised yet.
+
+Saved evidence review found technical Databento entitlement receipts rather than an executed commercial order. They establish historical EQUS.MINI access; the separate Corporate Actions Reference subscription was absent for the inspected key on20November. That is not a reason to buy a new feed or a conclusion about the existing historical licence. The retained Alpaca4pagegeneric terms (SHA256 `2dc774d4aeeafbe4c7f0565e7842d932bc8bc10488af805fce43b8734e7b9859`) describe personal/noncommercial use, advance commercial/user-application notice and provider restriction rights; they do not evidence the account's commercial permission. No executed MarketNewsAPI agreement was located in the bounded saved-file search. Redacted review receipt: backend `evidence/commercial/saved-provider-agreement-review-20261129.json`.
+
+Before sending, inspect the existing accounts' actual terms/order/licence documents or the owner's saved copies; no new signup or paid trial is needed. Do not claim those private agreements have been reviewed when only public terms/API receipts are available. The owner can identify their saved location when email setup reaches the relevant step.
+
+| Provider | Exact public contact channel verified | Routing/purpose |
+|---|---|---|
+| MarketNewsAPI | [Contact form](https://marketnewsapi.com/contact), topic **Enterprise / redistribution** | Commercial permission and binding price quote. Use this visible channel rather than guess an obfuscated sales email. |
+| Databento | `info@databento.com`, published under Partnerships on [Contact](https://databento.com/contact) | Ask routing to commercial licensing for EQUS.MINI and an account-specific quote. Existing-account technical questions can use `support@databento.com` via [Support](https://databento.com/support); do not duplicate enquiries unnecessarily. |
+| Alpaca | [Contact](https://alpaca.markets/contact), **Contact sales** or appropriate data/technology partnership route | Business rights for the actual reference-data use; no brokerage/trading or unrelated news entitlement assumed. |
+
+### Final MarketNewsAPI enquiry for approval
+
+Subject: Obtriq commercial research and LIVE licence — written scope and itemised quotation
+
+We operate Obtriq, a UK-based financial research software product researching US equities. We intend paid desktop/mobile membership, qualified14daycard-free trials and international customer acquisition, including Obtriq LIVE public broadcasts. Standard membership is£24.99/month or£249/year; founding prices are£19.99/month or£199/year for the first100paying customers. We seek a quotation and written rights confirmation only, not plan activation.
+
+Please first identify which current agreement/order governs our existing account [PRIVATE ACCOUNT REFERENCE supplied securely]. Does it already permit any of the following, or what written commercial licence is required: automated business ingestion; storage of original bodies and historical evidence/backups; classification, machine analysis and calibration; derived IQ/ranks/outcomes; and subscriber display of factual fields, headlines, snippets, article links and any permitted full text?
+
+Please expressly quote Obtriq LIVE: public livestream display of tickers, event facts, permitted headlines/excerpts, derived ranks/scores and any licensed price fields, plus archived video/clips and social distribution. Distinguish rights by field, underlying publisher/wire, real-time/delay, platform, audience and geography. If a full proposed format is not permitted, identify a lawful lower-cost format and the exact excluded fields, rather than assume LIVE must be abandoned. Explain required attribution, source-linking, subscriber/audience reporting and any direct third-party licences.
+
+Please provide an itemised written price: setup fee, monthly/annual minimum, included requests/messages/storage/audience, overage units/rates, historical/backfill charges, redistribution/broadcast fees, taxes, renewal/termination and post-termination evidence/derived-output retention. Price an initial limited paid cohort and its separate trial traffic, then growth tiers. Confirm any no-cost development/pilot scope in writing. Do not activate a paid plan, amend billing or treat this request as acceptance. Exact measured usage and identity can follow securely after scope review.
+
+### Final Databento enquiry for approval
+
+Subject: Existing EQUS.MINI account — commercial outcomes, international display and LIVE scope/cost
+
+Obtriq is a UK-operated US-equity research product with planned international desktop/mobile customers and public Obtriq LIVE acquisition broadcasts. Our existing historical integration uses EQUS.MINI `ohlcv-1m` bars and symbol/instrument mappings to calculate retained reference/open/high/low/close, price extrema/timings and historical/T+1 outcomes used in research and calibration. Please review our actual existing agreement/order [PRIVATE ACCOUNT REFERENCE supplied securely] before proposing a new subscription.
+
+Your published EQUS.MINI announcement supports commercial external redistribution/non-display use without separate exchange licensing restrictions. Please confirm the current account/product scope for original minute-bar archives/backups, analytical calibration, derived scores, subscriber outcome prices/charts and international display. Explicitly address public livestreams, archived video/clips, social outputs, source attribution, geographical/audience/reporting constraints and post-termination evidence/derived-output retention. Distinguish historical or delayed output rights from any additional real-time service.
+
+Please itemise actual incremental cost: one-off setup, monthly minimum, historical query/usage rates, storage/egress if applicable, live subscription only if needed, and any redistribution/broadcast fee. State what existing paid scope can be reused and the cheapest compliant staged arrangement. We are not requesting other exchange datasets or Corporate Actions Reference, new allocations, a paid test query or billing activation. If any proposed display is outside existing terms, identify the precise permissible alternative and quote its additional cost separately. A written quotation/confirmation is requested; no expenditure or contract change is authorised.
+
+The prior Alpaca draft below remains usable after actual operational/account scope is confirmed; extend it expressly to international customer metadata display and LIVE if fields appear there. Do not send any enquiry, account attachment or personal identity until the owner approves the exact sender/channel/body and any necessary disclosure.
+
 ## Review order and exact owner action
 
 Updated29 November 2026. The complete provider-specific enquiry text below is ready for review and remains unsent. First supply the saved location of the actual account agreement/order form, confirm the account holder and approve the initial customer territory/supported releases. Existing permissions may resolve a question without another enquiry. Use an approved business sender and the provider's verified sales/support channel; do not guess recipients or send account secrets. Authorisation to prepare these drafts is not authorisation to send them or accept a licence.
@@ -13,7 +51,7 @@ Updated29 November 2026. The complete provider-specific enquiry text below is re
 | Conditional | Finnhub | Confirm actual deployment/contract before seeking filings-business/display rights. | Unknown price; no new subscription needed for a disabled feature. Resolve only if enabled or retained output is used. |
 | Conditional | Underlying wires | Identify real origins and aggregator pass-through rights before contacting a named publisher. | Unknown; no generic purchase or guessed enquiry. Start when an actual rights gap is identified. |
 
-Keep public LIVE/social/video/broadcast and full article republication as separately priced optional scope unless the owner explicitly includes them in launch. An excluded future feature does not excuse unauthorised business ingestion, analytical use or archive retention already taking place. Request retention/survival rights for existing evidence explicitly; a licence starting later must not be assumed to cure earlier use. Ask for a no-cost written pilot only where the provider actually offers it; never record permission without the grant. Send only after the owner approves the actual sender/recipient/channel and exact scope. No quote is an instruction to activate billing.
+The owner now prioritises Obtriq LIVE: request an explicit lawful broadcast/recorded/social format and separately itemised price alongside subscriber scope. Full article republication remains a distinct rights question; do not assume it is required for LIVE. An excluded future feature does not excuse unauthorised business ingestion, analytical use or archive retention already taking place. Request retention/survival rights for existing evidence explicitly; a licence starting later must not be assumed to cure earlier use. Ask for a no-cost written pilot only where the provider actually offers it; never record permission without the grant. Send only after the owner approves the actual sender/recipient/channel and exact scope. No quote is an instruction to activate billing.
 
 Private drafts prepared 28 November 2026. **Not sent. No provider contact, expenditure, account change or contract acceptance authorised by this document.** Replace private identity/contact details only after the owner supplies them. Attach no research data, credentials or customer information. Log replies and executed scope in the single authoritative launch register; an informal sales answer may still require an order form/licence amendment.
 
@@ -63,4 +101,4 @@ Do not send a generic enquiry to guessed providers. First select an actual priva
 
 ## Owner review before sending
 
-Confirm sender legal identity/contact, actual account reference privately, initial territories, volume estimate, whether LIVE is merely future optional scope and a maximum budget (if any). This file provides no authority to incur fees. Replies should identify the legal entity granting permission, controlling agreement/version, publisher chain and itemised charges; escalate ambiguity rather than equating a friendly reply or API success with rights clearance.
+Confirm sender legal identity/contact, actual account reference privately, initial territories, volume estimate, the intended LIVE format and international customer scope and a maximum budget (if any). This file provides no authority to incur fees. Replies should identify the legal entity granting permission, controlling agreement/version, publisher chain and itemised charges; escalate ambiguity rather than equating a friendly reply or API success with rights clearance.
