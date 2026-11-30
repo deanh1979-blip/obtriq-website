@@ -2,7 +2,7 @@
 
 ## MarketNewsAPI follow-up — SENT 30 November 2026 at 06:39 London
 
-Gmail read-only verification found the existing sent reply to sales@marketnewsapi.com, subject “Re: Clarification of commercial usage and licensing”, message1a22b2e0032d73ff, thread1a22706167fecb18. The sent body covers the prepared questions and explicitly says not to activate a subscription or trial. No duplicate draft/send or fresh approval is required. Provider response pending. The prepared wording below is retained for comparison; Gmail is the evidence for the actual sent wording.
+Gmail read-only verification found the existing sent reply to sales@marketnewsapi.com, subject “Re: Clarification of commercial usage and licensing”, message1a22b2e0032d73ff, thread1a22706167fecb18. The sent body covers the prepared questions and explicitly says not to activate a subscription or trial. No duplicate draft/send or fresh approval is required. Provider responded30November16:00:25London (message1a22d2fd327daf03); scope/attribution/termination permissions confirmed. See DATA-LICENSING.md. No further duplicate follow-up is pending. Formal account agreement review and activation remain held. The prepared wording below is retained for comparison; Gmail is the evidence for the actual sent wording.
 
 Subject: Obtriq — $50 commercial package scope and attribution clarification
 
