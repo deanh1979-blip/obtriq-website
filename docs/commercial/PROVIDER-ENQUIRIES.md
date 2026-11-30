@@ -1,5 +1,26 @@
 # Provider enquiries prepared for owner approval
 
+## MarketNewsAPI follow-up — ready to reply to Adrian's existing email thread; UNSENT
+
+Subject: Obtriq — $50 commercial package scope and attribution clarification
+
+Hi Adrian,
+
+Thank you for the clear response. The $50/month package with attribution is our preferred option. Please do not activate a subscription or trial yet.
+
+Before we proceed, could you confirm:
+
+1. Does the same licence cover Obtriq's subscriber desktop and mobile apps, public website, public YouTube LIVE stream, archived broadcasts/short clips and social-media posts? Please distinguish our own derived analysis/scores from displaying publisher headlines, summaries, timestamps or story excerpts, including any underlying publisher/wire or territorial exclusions.
+2. May we retain original API JSON/news records, headlines, summaries, source links and any supplied full text in a private historical research/audit store and backups, including after cancellation? Your permission to retain our derived analytical data is clear; we need the separate original-record scope, permitted fields, retention limits and deletion obligations.
+3. For LIVE/video/social items, is a visible publisher name plus “News data from MarketNewsAPI” on-screen, with each original-story link and your site link in the description/caption or linked item notes, acceptable? Please specify any required placement/wording where clickable per-item links are unavailable in the image/video itself.
+
+Please send the $50 signup/order terms for review, including any taxes or additional fees. We understand your quoted commercial limits are20requests/second and3WebSocket connections with no daily cap; we will keep our existing development limits until separately authorised activation.
+
+Best regards,
+Dean
+Obtriq
+
+
 ## Current account review and final contact requests
 
 Owner direction29November2026: MarketNewsAPI and Databento first, Alpaca where operationally relevant. International customer availability and Obtriq LIVE are intended commercial scope to resolve, not automatically excluded. No contact is authorised yet.

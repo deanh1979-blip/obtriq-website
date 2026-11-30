@@ -1,0 +1,29 @@
+Owner-supplied email; received in this chat 30 November 2026. No subscription or trial activated.
+MarketNews API — Nov 29, 2026, 3:36 PM
+From: Adrian Hale, Founder & CEO (sender address not supplied)
+
+Hi Dean,
+
+Thank you for reaching out and for choosing our API for your project.
+
+To clarify, the $15 Pro plan is intended for personal research. For a commercial application like the one you are building, we offer a commercial license starting at $50 per month with a 7-day free trial which you can cancel at anytime. This tier allows you to use the API within your application, display headlines and links, and process the data for your own analytical research and derived scores.
+
+Regarding your specific points:
+
+1. Using the API in a subscription-based app AND displaying headlines/links is covered under the commercial tier.
+2. Processing announcements to generate your own research and classifications is allowed, as long as you are not reselling our raw feed or providing third-party API access.
+3. You may retain your own derived analytical data for historical research within your application.
+4. You can publish your own derived research, provided the original publisher is credited on any items shown to your users.
+
+For a public-facing website, we offer two commercial packages based on attribution, the user-count does not affect our pricing:
+
+1. For $50 USD per month, you may display news headlines, summaries, dates, tickers, and links. On every item a user can see, you must include the publisher's name, a link to the original story, and a credit such as "News data from MarketNewsAPI" linking to our site.
+2. For $150 USD per month, the requirements remain the same regarding publishers and original links, but you are not required to include the "News data from MarketNewsAPI" credit on your site.
+
+Both plans include access to US stock news, press releases, legal notices, macro news, crypto news, and forex news with no daily request cap. The current technical limits are 20 requests per second and 3 WebSocket connections. If you outgrow those, we can set the next price together.
+
+If you are interested, please let me know which of the two options you would like to proceed with, and I can send over the relevant signup link.
+
+Best regards,
+
+Adrian Hale, Founder & CEO
