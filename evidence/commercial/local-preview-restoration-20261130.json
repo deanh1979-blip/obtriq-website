@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-30",
+  "cause": "No website process/listener on port4320; marketing4331 was already healthy",
+  "website": {
+    "status": 200,
+    "mode": "Latest isolated source via loopback Next development server",
+    "logs": "Bounded preview-state logs; no research/runtime data modified",
+    "trigger": "Current user logon",
+    "restart": "Owned preview listener stopped once; supervisor restored a new listener and HTTP200",
+    "task": "Obtriq Local Website Preview",
+    "shortcut": "Obtriq Website Preview.url",
+    "url": "http://127.0.0.1:4320/",
+    "account": "http://127.0.0.1:4320/account"
+  },
+  "marketing": {
+    "task": "Obtriq Private Marketing Preparation already running",
+    "restarted": false,
+    "shortcut": "Existing Obtriq Marketing Control Centre.url verified",
+    "status": 200,
+    "social": "http://127.0.0.1:4331/social",
+    "url": "http://127.0.0.1:4331/"
+  },
+  "licensingEmail": {
+    "status": "Existing SENT message verified using read-only Gmail tools",
+    "activation": "Explicitly prohibited in sent body",
+    "threadId": "1a22706167fecb18",
+    "scopeQuestions": [
+      "Apps/website/LIVE/archives/clips/social",
+      "Original and derived retention after cancellation",
+      "Attribution placement and final order/tax terms"
+    ],
+    "newMessagesSentByThisSession": 0,
+    "to": "sales@marketnewsapi.com",
+    "response": "Pending",
+    "sentAtLondon": "2026-11-30 06:39:24",
+    "messageId": "1a22b2e0032d73ff",
+    "subject": "Re: Clarification of commercial usage and licensing"
+  },
+  "preserved": [
+    "Production",
+    "LIVE",
+    "Operational research and learning",
+    "Existing accepted tests and credentials"
+  ]
+}
