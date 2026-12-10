@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-10T22:02:59.136278+00:00",
+  "site": "https://www.obtriq.com",
+  "commit": "a71922003308b7a1b4cb17833771d34af598ba60",
+  "vercel_deployment": "2x6PwTbDcjWbARfpJRRyHFVaDxPt",
+  "status": "live; Ready in existing production project",
+  "public_pages": 27,
+  "guides": 12,
+  "links_anchors_headings_canonicals": "pass in preceding hosted route sweep",
+  "robots_sitemap_indexability": "pass; search indexing itself not claimed",
+  "mobile_navigation_and_guide_layout": "pass at 333px; no horizontal overflow",
+  "billing_registration_downloads": "disabled, redirect to roadmap",
+  "checkout_trial_tracking_and_subscription_submission": "503 unavailable",
+  "existing_privacy": "preserved and accessible",
+  "operational_services": "no changes or restarts"
+}
