@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-10",
+  "scope": "Private website candidate only; no production or public publication",
+  "guides": {
+    "retained": 6,
+    "new": 6,
+    "total": 12
+  },
+  "checks": {
+    "typecheck": "PASS",
+    "focusedEslint": "PASS",
+    "registryAndScriptSafety": "2/2 PASS",
+    "http": [
+      {
+        "route": "/learn",
+        "status": 200,
+        "mainLandmarks": 1,
+        "navigationGroups": 1,
+        "canonical": "https://www.obtriq.com/learn",
+        "structuredData": true,
+        "previewNoindex": true
+      },
+      {
+        "route": "/research-library/how-to-read-a-10-k",
+        "status": 200,
+        "mainLandmarks": 1,
+        "navigationGroups": 1,
+        "canonical": "https://www.obtriq.com/research-library/how-to-read-a-10-k",
+        "structuredData": true,
+        "previewNoindex": true
+      },
+      {
+        "route": "/research-library/what-is-an-8-k-filing",
+        "status": 200,
+        "mainLandmarks": 1,
+        "navigationGroups": 1,
+        "canonical": "https://www.obtriq.com/research-library/what-is-an-8-k-filing",
+        "structuredData": true,
+        "previewNoindex": true
+      }
+    ],
+    "sitemapGuideCount": 12,
+    "desktopAnd390pxMobile": "Browser-observed readable; viewport restored"
+  },
+  "optimizedBuild": {
+    "result": "HELD",
+    "freeGiB": 4.78,
+    "minimumGiB": 5,
+    "detail": "A batched shell continued after nonzero preflight; the verified candidate build and children were stopped. A subsequent exact dev-cache cleanup was rejected before execution by automatic approval review with reason blocked by policy. Existing preview retained."
+  },
+  "sources": [
+    "https://www.sec.gov/files/reada10k.pdf",
+    "https://www.sec.gov/files/form10-q.pdf",
+    "https://www.sec.gov/investor/pubs/begfinstmtguide.htm",
+    "https://www.sec.gov/search-filings",
+    "https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures",
+    "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-47"
+  ],
+  "pending": [
+    "Owner content/public deployment approval",
+    "Search Console property ownership/index submission for approved public release",
+    "Final optimized build when storage admission passes"
+  ],
+  "preserved": [
+    "Approved design direction",
+    "Preview noindex/security headers",
+    "Existing commercial/account/billing functionality",
+    "Research engines and LIVE broadcast"
+  ]
+}

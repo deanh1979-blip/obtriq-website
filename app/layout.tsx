@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./approved.css";
 import { site, canonical } from "../lib/site";
+import {jsonLd,publisher} from "../lib/seo";
+import AudienceMeasurement from "./components/AudienceMeasurement";
 import PreviewMetrics from "./components/PreviewMetrics";
 export const metadata: Metadata = {
   metadataBase: new URL(site.origin),
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
     ? { index: true, follow: true }
     : { index: false, follow: false },
   alternates: { canonical: canonical("/") },
+  ...(process.env.OBTRIQ_GOOGLE_SITE_VERIFICATION && /^[A-Za-z0-9_-]{20,200}$/.test(process.env.OBTRIQ_GOOGLE_SITE_VERIFICATION) ? {verification:{google:process.env.OBTRIQ_GOOGLE_SITE_VERIFICATION}} : {}),
   openGraph: {
     title: "Obtriq — Signal over noise.",
     description:
@@ -42,7 +45,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}{!site.production && <PreviewMetrics />}</body>
+      <body><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({"@context":"https://schema.org","@graph":[{...publisher,"@id":canonical("/#organization")},{"@type":"WebSite","@id":canonical("/#website"),url:canonical("/"),name:site.name,publisher:{"@id":canonical("/#organization")},inLanguage:"en-GB"}]})}}/>{children}{process.env.NEXT_PUBLIC_OBTRIQ_AUDIENCE_MEASUREMENT === "true" && process.env.OBTRIQ_AUDIENCE_MEASUREMENT_ENABLED === "true" && <AudienceMeasurement />}{!site.production && <PreviewMetrics />}</body>
     </html>
   );
 }
