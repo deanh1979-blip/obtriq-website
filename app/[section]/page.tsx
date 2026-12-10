@@ -6,7 +6,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { pages } from "../lib/pages";
 import { Shell, Action } from "../components/ResearchSite";
-import ProductExplorer from "../components/ProductExplorer";
+import AnnotatedWorkspace from "../components/AnnotatedWorkspace";
+import {LiveVisual} from "../components/ResearchVisuals";
 import AvailabilityTable from "../components/AvailabilityTable";
 import {socialMetadata} from "../../lib/seo";
 import {guides} from "../lib/research-guides";
@@ -57,7 +58,7 @@ export default async function Page({
           </p>
           <h1>{p.title}</h1>
           <p className="intro">{section === "roadmap" && educationOnly ? "Explore our educational research and product information. Public software registration, subscriptions and downloads are not available, and there is no confirmed commercial launch date." : p.description}</p>
-          {educationOnly && ["platform","desktop","mobile","performance","live"].includes(section) && <p className="form-note">Product information describes Obtriq’s research approach and private software. Public software access is not available.</p>}
+          {educationOnly && ["platform","desktop","mobile","performance","live"].includes(section) && <p className="form-note">Software is in development. Explore the product and research approach; public access is not yet available.</p>}
           <div className="actions page-hero-actions">
             <Action href={heroAction[0]}>{heroAction[1]}</Action>
             {!educationOnly && section !== "pricing" && section !== "roadmap" && (
@@ -67,10 +68,9 @@ export default async function Page({
         </div>
       </section>
       {section === "desktop" ? (
-        <div className="section wrap">
-          <ProductExplorer compact />
-        </div>
+        <AnnotatedWorkspace/>
       ) : null}
+      {section === "live" && <LiveVisual/>}
       <div className={`article-body wrap detail-${section}`}>
         {section === "platform" && (
           <nav className="topic-nav" aria-label="Platform capabilities">
@@ -118,8 +118,7 @@ export default async function Page({
                 alt="Actual Obtriq Android private build with prominently labelled synthetic research records"
               />
               <figcaption>
-                Actual Android private build · historical 0.5 interface ·
-                synthetic records
+                Genuine Android interface · synthetic example
               </figcaption>
             </figure>
             <div>
@@ -127,8 +126,8 @@ export default async function Page({
               <h2>The research workflow, adapted for touch.</h2>
               <p>
                 Company events, research context and opportunity rankings in a
-                companion application. Public distribution is stated separately
-                from private testing evidence.
+                companion application designed for a smaller screen. Android is
+                in private testing; public downloads are not yet available.
               </p>
               <Action secondary href="/downloads">
                 Mobile availability
@@ -150,28 +149,6 @@ export default async function Page({
             </div>
           </>
         )}
-        {section === "live" && (
-          <div className="live-format">
-            <div className="live-masthead">
-              <strong>
-                OBTRIQ <span>LIVE</span>
-              </strong>
-              <span>Broadcast format · in development</span>
-            </div>
-            <div className="live-format-body">
-              <h2>
-                A research broadcast,
-                <br />
-                with evidence in view.
-              </h2>
-              <p>Source context · market events · outcome review</p>
-              <p className="form-note">
-                Presentation of the broadcast format. No market data or live
-                stream is connected here.
-              </p>
-            </div>
-          </div>
-        )}
         <div className={`detail-grid detail-grid-${section}`}>
         {p.sections.map(([id, title, text]) => (
           <section
@@ -182,7 +159,7 @@ export default async function Page({
             key={id}
           >
             <h2>{title}</h2>
-            <p>{educationOnly && section === "desktop" && id === "access" ? "The desktop software remains private. Public account registration, memberships and downloads are not available. Follow Obtriq’s public educational research while development continues." : text}</p>
+            <p>{educationOnly && section === "desktop" && id === "access" ? "The desktop workspace is in development. Explore our educational research and product updates while public access is being prepared." : text}</p>
           </section>
         ))}
         </div>

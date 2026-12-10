@@ -113,7 +113,7 @@ export const pages: Record<
   mobile: {
     title: "The research. Beyond the desk.",
     description:
-      "A native companion perspective on company events, research context and ranked opportunities. Android is in private testing; iOS qualification continues.",
+      "A native companion perspective on company events, research context and ranked opportunities. Android is in private testing; iOS is in development.",
     sections: [
       [
         "android",
@@ -122,8 +122,8 @@ export const pages: Record<
       ],
       [
         "ios",
-        "iOS: development and device qualification",
-        "Earlier native iOS simulator testing exists. Current-version native execution and iPhone device qualification remain outstanding before an approved public release. There is no public App Store download linked here.",
+        "iOS: in development",
+        "An iPhone experience is in development. There is no public App Store download yet.",
       ],
       [
         "release",
@@ -162,7 +162,7 @@ export const pages: Record<
       [
         "meaning",
         "Read status precisely",
-        "Existing software means present in the inspected implementation, not a guarantee that every account or distribution channel has access. Private qualification records apply to their stated versions and environments. In development and planned features have no invented release dates.",
+        "Explore the research approach and educational library today. Software remains in development, with no announced public release date.",
       ],
     ],
   },

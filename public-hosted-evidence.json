@@ -12,5 +12,20 @@
   "billing_registration_downloads": "disabled, redirect to roadmap",
   "checkout_trial_tracking_and_subscription_submission": "503 unavailable",
   "existing_privacy": "preserved and accessible",
-  "operational_services": "no changes or restarts"
+  "operational_services": "no changes or restarts",
+  "search_console": {
+    "account": "obtriq.admin@gmail.com",
+    "ownership": [
+      "https://obtriq.com/",
+      "https://www.obtriq.com/"
+    ],
+    "existing_marketing_property": "preserved",
+    "proof_commit": "dca9652",
+    "canonical_sitemap": "https://www.obtriq.com/sitemap.xml",
+    "google_status": "Success",
+    "discovered_pages": 27,
+    "indexing": "not yet claimed",
+    "tracking_added": false,
+    "note": "Root redirect sitemap initially could not fetch; canonical www sitemap subsequently read successfully."
+  }
 }

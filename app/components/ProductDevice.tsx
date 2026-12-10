@@ -7,6 +7,6 @@ export default function ProductDevice({caption=true}:{caption?:boolean}){
         <div className="device-native"><Image src="/product/intelligence-native.jpg" width={1425} height={990} sizes="(max-width:700px) 95vw, (max-width:1100px) 55vw, 720px" priority alt="Actual Obtriq Intelligence interface with clearly labelled fictional SYNTH-A research, illustrative IQ score and research context."/></div>
       </div></div><div className="laptop-base"><span/></div><div className="laptop-shadow"/>
     </div>
-    {caption&&<figcaption>Actual Obtriq interface · fictional companies and synthetic figures. Not live research or validated performance.</figcaption>}
+    {caption&&<figcaption>Genuine Obtriq interface · labelled synthetic example.</figcaption>}
   </figure>
 }
