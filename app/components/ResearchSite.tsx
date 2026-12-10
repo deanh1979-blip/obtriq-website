@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { educationOnly, unavailableInEducation } from "../../lib/public-release";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 export function Shell({ children }: { children: React.ReactNode }) {
@@ -19,6 +20,7 @@ export function Action({
   children: React.ReactNode;
   secondary?: boolean;
 }) {
+  if (educationOnly && unavailableInEducation(href)) { href = "/roadmap"; children = "Current availability"; }
   return (
     <a className={secondary ? "button secondary" : "button"} href={href}>
       {children}

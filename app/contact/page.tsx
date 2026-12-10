@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import { educationOnly } from "../../lib/public-release";
 import { canonical } from "../../lib/site";
 import type { Metadata } from "next";
 import { Shell, Action } from "../components/ResearchSite";
@@ -55,6 +56,7 @@ const faqs = [
   ],
 ];
 export default function Page() {
+  if (educationOnly) return <Shell><section className="page-hero"><div className="wrap"><p className="eyebrow">CONTACT OBTRIQ</p><h1>Questions. Ideas. Research discussions.</h1><p className="intro">Contact Obtriq about the research approach, educational material or project updates.</p><div className="actions"><Action href="mailto:hello@obtriq.com">Email Obtriq</Action><Action secondary href="/learn">Explore research guides</Action></div></div></section><div className="article-body wrap"><h2>Current availability</h2><p>The software remains private. This website does not currently offer software registration, subscriptions or downloads. There is no confirmed commercial launch date.</p><h2>Privacy enquiries</h2><p>Email <a href="mailto:privacy@obtriq.com">privacy@obtriq.com</a> for privacy requests. Please do not send passwords or payment information.</p><Link href="/marketing/privacy.html">Read the privacy notice</Link></div></Shell>;
   return (
     <Shell>
       <section className="page-hero">

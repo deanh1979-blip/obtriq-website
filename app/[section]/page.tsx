@@ -1,4 +1,5 @@
 
+import { educationOnly } from "../../lib/public-release";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -55,10 +56,11 @@ export default async function Page({
             {section === "pricing" ? "MEMBERSHIP" : section.toUpperCase()}
           </p>
           <h1>{p.title}</h1>
-          <p className="intro">{p.description}</p>
+          <p className="intro">{section === "roadmap" && educationOnly ? "Explore our educational research and product information. Public software registration, subscriptions and downloads are not available, and there is no confirmed commercial launch date." : p.description}</p>
+          {educationOnly && ["platform","desktop","mobile","performance","live"].includes(section) && <p className="form-note">Product information describes Obtriq’s research approach and private software. Public software access is not available.</p>}
           <div className="actions page-hero-actions">
             <Action href={heroAction[0]}>{heroAction[1]}</Action>
-            {section !== "pricing" && section !== "roadmap" && (
+            {!educationOnly && section !== "pricing" && section !== "roadmap" && (
               <Action secondary href="/pricing">View membership</Action>
             )}
           </div>
@@ -180,7 +182,7 @@ export default async function Page({
             key={id}
           >
             <h2>{title}</h2>
-            <p>{text}</p>
+            <p>{educationOnly && section === "desktop" && id === "access" ? "The desktop software remains private. Public account registration, memberships and downloads are not available. Follow Obtriq’s public educational research while development continues." : text}</p>
           </section>
         ))}
         </div>
@@ -226,7 +228,7 @@ export default async function Page({
                 ? "Ask about access"
                 : "Check feature availability"}
             </Action>
-            {section === "desktop" && (
+            {section === "desktop" && !educationOnly && (
               <Action href="/downloads">Software & access</Action>
             )}
           </div>

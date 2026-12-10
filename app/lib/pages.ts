@@ -140,7 +140,7 @@ export const pages: Record<
       [
         "format",
         "Designed for a shared view",
-        "The broadcast frontend brings a current research focus, SEC filing context, Titan coverage, a rolling research window and market/activity indicators into an OBS-style presentation. It is a broadcast format in development, not an active public viewing service.",
+        "Obtriq explores a shared broadcast presentation for company events, filing context and research methods. Visit the existing Obtriq YouTube channel for published educational videos and any available broadcasts.",
       ],
       [
         "freshness",
@@ -150,7 +150,7 @@ export const pages: Record<
       [
         "availability",
         "Public availability",
-        "A public stream and broadcast schedule are not yet confirmed. Public broadcasting also requires appropriate data-display permissions. Ask about the format or check the availability page for the current scope.",
+        "Check the Obtriq YouTube channel for current public videos and broadcast availability. This page does not promise a continuous stream or a fixed broadcast schedule. Display of licensed market or news data remains subject to the relevant permissions.",
       ],
     ],
   },

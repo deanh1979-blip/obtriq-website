@@ -156,7 +156,7 @@ const legacyGuides: Record<string, Guide> = {
       },
       {
         "type": "paragraph",
-        "text": "Companies entering bankruptcy protection must inform investors immediately. These filings are usually considered highly material because they directly affect shareholder value."
+        "text": "Bankruptcy or receivership events can require disclosure under Item 1.03 of Form 8-K. Most 8-K items have a four-business-day reporting deadline, with exceptions; check the applicable item and timing."
       },
       {
         "type": "subheading",
@@ -462,7 +462,7 @@ const legacyGuides: Record<string, Guide> = {
       },
       {
         "type": "paragraph",
-        "text": "When several of these factors appear together, the chance of a significant price reaction increases."
+        "text": "These factors provide a framework for evaluating news; they do not establish a reliable probability, direction or size of a future price move."
       },
       {
         "type": "heading",
@@ -819,7 +819,7 @@ const legacyGuides: Record<string, Guide> = {
       },
       {
         "type": "paragraph",
-        "text": "The better approach is to use the press release for context and the filing for verification."
+        "text": "Use the filing and its exhibits to check what the issuer disclosed. Filing with the SEC does not mean the SEC has independently verified or endorsed the statements."
       },
       {
         "type": "heading",
@@ -931,7 +931,7 @@ const legacyGuides: Record<string, Guide> = {
     "content": [
       {
         "type": "paragraph",
-        "text": "Dilution occurs when a company creates additional shares, increasing the total number of shares outstanding."
+        "text": "Dilution can occur when additional shares become outstanding and reduce an existing shareholder's proportionate ownership. A pro-rata stock split normally preserves ownership percentages."
       },
       {
         "type": "paragraph",
@@ -992,7 +992,7 @@ const legacyGuides: Record<string, Guide> = {
       },
       {
         "type": "paragraph",
-        "text": "A public offering allows a company to sell new shares to investors. If the offering is priced below the current market price, the stock may fall as traders adjust to the new supply and lower valuation."
+        "text": "A primary offering can raise capital by issuing additional shares. An offering may also include existing shares sold by selling shareholders; those resales do not by themselves increase shares outstanding. Offer terms, use of proceeds and market context affect how investors assess an offering."
       },
       {
         "type": "heading",
@@ -1299,7 +1299,7 @@ const legacyGuides: Record<string, Guide> = {
       },
       {
         "type": "paragraph",
-        "text": "Volume shows whether other market participants are paying attention. Price action shows whether demand is actually appearing."
+        "text": "Volume measures trading activity. Price and volume provide context about the market response, but do not independently establish its cause, lasting demand or business value."
       },
       {
         "type": "paragraph",
@@ -1580,7 +1580,7 @@ const legacyGuides: Record<string, Guide> = {
           "Company size considered",
           "Dilution risk reviewed",
           "Market reaction observed",
-          "Volume confirms attention",
+          "Volume and liquidity reviewed",
           "Risks identified",
           "View updated if evidence changes"
         ]

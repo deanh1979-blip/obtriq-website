@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-10",
+  "public_routes_checked": 27,
+  "educational_guides": 12,
+  "internal_links_and_anchors": "pass",
+  "unavailable_commercial_routes": "redirect to roadmap",
+  "public_api_and_mailing_list_writes": "503 disabled",
+  "production_indexing_canonicals_schema_sitemap": "pass",
+  "existing_published_legal_files": "byte-identical to ae314ad",
+  "production_build": "pass 63 generated routes",
+  "focused_config_tests": "9 passed",
+  "visual_review": "desktop 1440 and mobile 333, navigation working; no horizontal overflow",
+  "deployment": "awaiting operator approval",
+  "staging": {
+    "project": "getszhesqqozojefhikl",
+    "new_acquisition_tables": "present; RLS and service-role-only grants verified",
+    "synthetic_transaction": "rolled back; zero fixtures remain",
+    "mailing_list_and_public_measurement": "not activated"
+  }
+}

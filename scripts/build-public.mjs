@@ -1,0 +1,15 @@
+// First public release: education and product information, independently of commerce.
+import {spawnSync} from 'node:child_process';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const result=spawnSync(process.execPath,[require.resolve('next/dist/bin/next'),'build'],{
+ stdio:'inherit',env:{...process.env,
+  OBTRIQ_RELEASE_ENV:process.env.VERCEL_ENV==='preview'?'preview':'production',
+  NEXT_PUBLIC_OBTRIQ_SITE_PHASE:'education',NEXT_PUBLIC_SITE_URL:'https://www.obtriq.com',
+  NEXT_PUBLIC_PREVIEW_MODE:'',NEXT_PUBLIC_SUPABASE_URL:'',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'',
+  NEXT_PUBLIC_OBTRIQ_AUDIENCE_MEASUREMENT:'false',OBTRIQ_AUDIENCE_MEASUREMENT_ENABLED:'false',
+  OBTRIQ_PROJECT_UPDATES_ACTIVE:'false',NEXT_TELEMETRY_DISABLED:'1',
+  OBTRIQ_BUILD_DIR:process.env.VERCEL? '':'.next-public',
+ }
+});
+process.exit(result.status??1);

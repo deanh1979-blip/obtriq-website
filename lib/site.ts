@@ -7,6 +7,7 @@ export const site = {
   support: process.env.OBTRIQ_SUPPORT_EMAIL || "support@obtriq.com",
   origin: process.env.NEXT_PUBLIC_SITE_URL || "https://www.obtriq.com",
   production: process.env.OBTRIQ_RELEASE_ENV === "production",
+  educationOnly: process.env.NEXT_PUBLIC_OBTRIQ_SITE_PHASE === "education",
   seller: legalName,
   address: process.env.OBTRIQ_LEGAL_ADDRESS || "",
   registration: process.env.OBTRIQ_COMPANY_NUMBER || "",

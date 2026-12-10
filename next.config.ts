@@ -1,5 +1,13 @@
 import type { NextConfig } from "next";
 const prod = process.env.OBTRIQ_RELEASE_ENV === "production";
+const educationOnly = process.env.NEXT_PUBLIC_OBTRIQ_SITE_PHASE === "education";
+if (prod && educationOnly) {
+  const origin = new URL(process.env.NEXT_PUBLIC_SITE_URL || "");
+  if (origin.protocol !== "https:" || origin.username || origin.password || origin.pathname !== "/" || origin.search || origin.hash || !["obtriq.com", "www.obtriq.com"].includes(origin.hostname) || process.env.NEXT_PUBLIC_PREVIEW_MODE) {
+    throw Error("Public education release requires the genuine Obtriq HTTPS origin and no preview fixtures.");
+  }
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) throw Error("Education-only builds do not embed authentication credentials.");
+}
 let auth = "";
 try {
   auth = new URL(
@@ -7,7 +15,7 @@ try {
   ).origin;
 } catch {}
 if (
-  prod &&
+  prod && !educationOnly &&
   (!(process.env.OBTRIQ_LEGAL_NAME || process.env.OBTRIQ_LEGAL_SELLER) ||
     !process.env.OBTRIQ_LEGAL_ADDRESS ||
     process.env.OBTRIQ_IDENTITY_PUBLICATION_APPROVED !== "true" ||
@@ -22,7 +30,7 @@ if (
   throw Error(
     "Production release gates are not satisfied: approved versioned operator identity, publication approval, approved agreement version/hash, legal approval and commercial acceptance are required.",
   );
-if (prod) {
+if (prod && !educationOnly) {
   const externalHttps = (value: string | undefined) => {
     try {
       const u = new URL(value || "");
@@ -76,6 +84,8 @@ const csp = [
   ...(prod ? ["upgrade-insecure-requests"] : []),
 ].join("; ");
 const config: NextConfig = {
+  // Dedicated build output keeps the existing development preview running.
+  distDir: process.env.OBTRIQ_BUILD_DIR === ".next-public" ? ".next-public" : ".next",
   devIndicators: false,
   poweredByHeader: false,
   async headers() {

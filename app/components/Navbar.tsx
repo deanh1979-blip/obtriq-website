@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Brand from "./Brand";
+import { educationOnly } from "../../lib/public-release";
 import { ChevronDown } from "lucide-react";
 const links = [
   ["Platform", "/platform"],
@@ -47,11 +48,11 @@ export default function Navbar() {
               <Link href="/platform">Platform overview</Link>
               <Link href="/desktop">Obtriq Desktop</Link>
               <Link href="/mobile">Obtriq Mobile</Link>
-              <Link href="/downloads">Software & downloads</Link>
+              {!educationOnly && <Link href="/downloads">Software & downloads</Link>}
               <Link href="/roadmap">Current availability</Link>
             </div>
           </details>
-          {links.filter(([,href])=>href!=="/platform").map(([label, href]) => (
+          {links.filter(([,href])=>href!=="/platform" && (!educationOnly || href!=="/pricing")).map(([label, href]) => (
             <a
               aria-current={path === href ? "page" : undefined}
               key={href}
@@ -62,9 +63,9 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="nav-access">
-          <Link href="/login">Sign in</Link>
-          <Link href="/register" className="button button-small">
-            Get started
+          {!educationOnly && <Link href="/login">Sign in</Link>}
+          <Link href={educationOnly ? "/learn" : "/register"} className="button button-small">
+            {educationOnly ? "Explore research" : "Get started"}
           </Link>
         </div>
         <button
@@ -84,7 +85,7 @@ export default function Navbar() {
           id="mobile-nav"
           aria-label="Mobile navigation"
         >
-          {[...links, ["Downloads", "/downloads"], ["Sign in", "/login"]].map(
+          {(educationOnly ? links.filter(([,href])=>href!=="/pricing") : [...links, ["Downloads", "/downloads"], ["Sign in", "/login"]]).map(
             ([t, h]) => (
               <a key={h} href={h} onClick={() => setOpen(false)}>
                 {t}

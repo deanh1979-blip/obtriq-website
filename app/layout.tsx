@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | Obtriq",
   },
   description:
-    "SEC filings, company news and historical context. Connected research, ranked opportunities and accountable outcome review. Signal over noise.",
+    "Educational guides to SEC filings, company announcements, market catalysts and research methods. Explore Obtriq’s approach to financial research. Signal over noise.",
   robots: site.production
     ? { index: true, follow: true }
     : { index: false, follow: false },

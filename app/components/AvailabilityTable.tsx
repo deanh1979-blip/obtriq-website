@@ -4,7 +4,7 @@ export default function AvailabilityTable() {
     <div className="table-scroll">
       <table>
         <caption className="sr-only">
-          Product availability reviewed 15 November 2026
+          Private software qualification references and public availability
         </caption>
         <thead>
           <tr>

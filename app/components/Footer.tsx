@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import { educationOnly } from "../../lib/public-release";
 import Brand from "./Brand";
 export default function Footer() {
   return (
@@ -20,7 +21,7 @@ export default function Footer() {
             <Link href="/desktop">Desktop</Link>
             <Link href="/mobile">Mobile</Link>
             <Link href="/live">Obtriq LIVE</Link>
-            <Link href="/downloads">Downloads</Link>
+            <Link href={educationOnly ? "/roadmap" : "/downloads"}>{educationOnly ? "Availability" : "Downloads"}</Link>
           </div>
           <div>
             <h2>Research</h2>
@@ -32,9 +33,9 @@ export default function Footer() {
           <div>
             <h2>Company</h2>
             <Link href="/about">About Obtriq</Link>
-            <Link href="/pricing">Membership</Link>
+            {!educationOnly && <Link href="/pricing">Membership</Link>}
             <Link href="/contact">Support & FAQs</Link>
-            <Link href="/account">Your account</Link>
+            <Link href={educationOnly ? "/learn" : "/account"}>{educationOnly ? "Educational guides" : "Your account"}</Link>
           </div>
         </div>
         <div className="footer-disclosure">
@@ -53,7 +54,7 @@ export default function Footer() {
             <Link href="/privacy">Privacy</Link>
             <Link href="/cookies">Cookies</Link>
             <Link href="/cookies#preferences">Cookie preferences</Link>
-            <Link href="/cancellation">Cancellation & refunds</Link>
+            {!educationOnly && <Link href="/cancellation">Cancellation & refunds</Link>}
           </nav>
         </div>
       </div>

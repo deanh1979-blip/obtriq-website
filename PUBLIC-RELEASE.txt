@@ -1,0 +1,14 @@
+Obtriq phased public release — 10 December 2026
+
+Purpose: publish approved visual design, education and accurate product information independently of commercial launch.
+Build: node scripts/build-public.mjs. Existing Vercel project uses vercel.json buildCommand; no new project, dependency install or paid service.
+The build forces education-only phase, canonical https://www.obtriq.com, no embedded Supabase browser configuration, optional measurement off and project updates off. Local build output is .next-public; Vercel uses .next.
+Public APIs and project-update submissions return unavailable; account/billing/download/design routes redirect to current availability. No commercial activation is included.
+Existing published marketing legal and Google verification files are retained byte-for-byte from ae314ad. Privacy and terms aliases lead to those existing pages.
+Verification: public-release-evidence.json. Full optimized production build, nine focused configuration tests, public routes/internal links/anchors and desktop/mobile review passed. No prior authentication/billing acceptance repeated.
+
+Deployment only after owner approval: existing GitHub repository deanh1979-blip/obtriq-website, main branch, existing Vercel obtriq-website project. Preserve the dirty original checkout; push the approved exact release from this isolated checkout only after checking remote main is still the reviewed predecessor.
+Rollback: use Vercel Instant Rollback to deployment 3gix9CdrJv5WWS5Wh11esG7pEELb (ae314ad30c43e18626579c8c32ef58b098aa5cee; hostname obtriq-website-iqvyojcl1-deanh1979-blips-projects.vercel.app). No database migration or billing change accompanies this public release, so rollback needs no data reversal.
+After approved deployment: check homepage, one guide, preserved privacy, robots and sitemap on the real domain; then submit sitemap through authorised Search Console access. Broader website ownership setup must not delay deployment.
+
+Staging acquisition additions: only the two new 20261205/20261210 migrations applied to getszhesqqozojefhikl. Focused subscription/outbox/aggregate/RLS verification was transactionally rolled back; fixture counts zero. No emails, public collection or production SQL.
