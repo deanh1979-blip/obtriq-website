@@ -1,5 +1,6 @@
 {
   "scope": "Prepared server-only adapter; default-off. No provider calls or public activation.",
+  "normalisation": "UTF-8 LF for cross-platform source checks",
   "sources": [
     {
       "source": "packages/acquisition/project-updates.mjs",
@@ -15,9 +16,9 @@
     },
     {
       "source": "packages/acquisition/project-update-hosted.mjs",
-      "sha256": "e374877171e4da7cca629fc0cf4a3e74ebbc212aa586b5397a2639070b3c0d20",
+      "sha256": "a58240f2b48f7391c2c5112413ab73ef06198679c600981d168b07b1c58c6022",
       "file": "project-update-hosted.mjs",
-      "preparedSha256": "82bd8f98a0dac74d607144fd04f429372bb584275e24b3b2b186ec0437a00bb5"
+      "preparedSha256": "dd23dd7a4f8e60ba528453e48ac6e8ed2ac0eca8a37e0b3e8ebe05e40caf81a3"
     },
     {
       "source": "apps/api/src/services/resendTransactionalTransport.js",
