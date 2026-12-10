@@ -4,13 +4,13 @@ const tradingName = process.env.OBTRIQ_TRADING_NAME || "Obtriq";
 export const site = {
   name: "Obtriq",
   tagline: "Signal over noise.",
-  support: process.env.OBTRIQ_SUPPORT_EMAIL || "hello@obtriq.com",
+  support: process.env.OBTRIQ_SUPPORT_EMAIL || "support@obtriq.com",
   origin: process.env.NEXT_PUBLIC_SITE_URL || "https://www.obtriq.com",
   production: process.env.OBTRIQ_RELEASE_ENV === "production",
   seller: legalName,
   address: process.env.OBTRIQ_LEGAL_ADDRESS || "",
   registration: process.env.OBTRIQ_COMPANY_NUMBER || "",
-  privacyContact: process.env.OBTRIQ_PRIVACY_EMAIL || "hello@obtriq.com",
+  privacyContact: process.env.OBTRIQ_PRIVACY_EMAIL || "privacy@obtriq.com",
   operator: {
     entityType,
     legalName,

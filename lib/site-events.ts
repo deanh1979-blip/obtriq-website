@@ -1,0 +1,31 @@
+export const pageGroups = ["home", "research-library", "methodology", "platform", "pricing", "learn", "project-updates", "other"] as const;
+export const trafficSources = ["direct", "search", "bluesky", "youtube", "linkedin", "instagram", "tiktok", "x", "facebook", "threads", "reddit", "stocktwits", "discord", "partner", "other"] as const;
+export const trafficCampaigns = ["unassigned", "education", "research-methods", "profile", "project-updates", "notebook", "other"] as const;
+export function pageGroup(pathname: string) {
+  if (pathname === "/") return "home";
+  const first = pathname.split("/")[1];
+  return (pageGroups as readonly string[]).includes(first) ? first : "other";
+}
+export function classifyTraffic(source: string | null, campaign: string | null) {
+  const aliases: Record<string,string> = {ig:"instagram",yt:"youtube",twitter:"x",bsky:"bluesky",google:"search",bing:"search"};
+  const normal = aliases[source || ""] || source;
+  return {source: normal ? (trafficSources as readonly string[]).includes(normal) ? normal : "other" : "direct",campaign: campaign ? (trafficCampaigns as readonly string[]).includes(campaign) ? campaign : "other" : "unassigned"};
+}
+type EventConfig = { enabled: boolean; approved: boolean; origin: string; supabaseUrl?: string; serviceKey?: string };
+export function createSiteEventHandler(config: EventConfig, fetchImpl: typeof fetch = fetch) {
+  return async (request: Request) => {
+    const reply = (status: number) => new Response(null,{status,headers:{"Cache-Control":"no-store"}});
+    if (!config.enabled || !config.approved) return reply(204);
+    if (request.method !== "POST") return reply(405);
+    if (new URL(request.url).origin !== config.origin || request.headers.get("Origin") !== config.origin || request.headers.get("Sec-Fetch-Site") !== "same-origin") return reply(403);
+    if (request.headers.get("DNT") === "1" || request.headers.get("Sec-GPC") === "1") return reply(204);
+    if (request.headers.get("Content-Type") !== "application/json" || Number(request.headers.get("Content-Length") || 0) > 512) return reply(400);
+    let text = "";
+    const reader = request.body?.getReader();
+    if (reader) for (;;) {const {value,done}=await reader.read();if(done) break;text+=new TextDecoder().decode(value);if(new TextEncoder().encode(text).length>512){await reader.cancel();return reply(413);}}
+    let body; try {body=JSON.parse(text);} catch {return reply(400);}
+    if (!body || body.consent !== true || Object.keys(body).some(k=>!["group","source","campaign","consent"].includes(k)) || !(pageGroups as readonly unknown[]).includes(body.group) || !(trafficSources as readonly unknown[]).includes(body.source) || !(trafficCampaigns as readonly unknown[]).includes(body.campaign)) return reply(400);
+    if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(config.supabaseUrl || "") || !config.serviceKey) return reply(503);
+    try {const response=await fetchImpl(config.supabaseUrl+"/rest/v1/rpc/obtriq_site_pageview",{method:"POST",redirect:"error",signal:AbortSignal.timeout(5000),headers:{apikey:config.serviceKey,Authorization:"Bearer "+config.serviceKey,"Content-Type":"application/json"},body:JSON.stringify({p_group:body.group,p_source:body.source,p_campaign:body.campaign})});return reply(response.ok?204:503);} catch {return reply(503);}
+  };
+}

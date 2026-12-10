@@ -5,6 +5,7 @@ import { legalPages } from "../lib/legal";
 import { site } from "../../lib/site";
 export default function LegalPage({ kind }: { kind: string }) {
   const p = legalPages[kind];
+  const contact = kind === "privacy" ? site.privacyContact : site.support;
   return (
     <Shell>
       <section className="page-hero">
@@ -50,11 +51,12 @@ export default function LegalPage({ kind }: { kind: string }) {
         {p.sections.map(([h, t]) => (
           <section key={h}>
             <h2>{h}</h2>
-            <p>{t}</p>
+            <p>{t.replaceAll("hello@obtriq.com", contact)}</p>
           </section>
         ))}
+        {kind === "privacy" && <section><h2>Prepared optional audience measurement</h2><p>Optional measurement is disabled in this review. If separately activated, it runs only after you choose to allow it, respects Do Not Track and Global Privacy Control, and can be turned off using the same control. The preference is stored on your device without a unique visitor identifier. Application aggregates contain only date, broad page group, source category, campaign category and page-view count. They do not store your IP address, device fingerprint, full page URL, search query, email address or account ID. Hosting and network providers may still process technical information to deliver the website. These figures are page views, not unique visitors, and are not joined to individual subscriptions. Aggregates older than 90 days are removed by the next enabled collection cycle; final retention maintenance and processor arrangements require review before activation.</p></section>}
         <p>
-          Questions: <a href="mailto:hello@obtriq.com">hello@obtriq.com</a>.
+          Questions: <a href={`mailto:${contact}`}>{contact}</a>.
         </p>
       </div>
     </Shell>

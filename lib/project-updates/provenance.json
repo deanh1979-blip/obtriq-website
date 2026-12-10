@@ -1,0 +1,29 @@
+{
+  "scope": "Prepared server-only adapter; default-off. No provider calls or public activation.",
+  "sources": [
+    {
+      "source": "packages/acquisition/project-updates.mjs",
+      "sha256": "37717241261818f89ab57394cf2ee0beaac85a592a29bee685867181dc7fcc08",
+      "file": "project-updates.mjs",
+      "preparedSha256": "37717241261818f89ab57394cf2ee0beaac85a592a29bee685867181dc7fcc08"
+    },
+    {
+      "source": "packages/acquisition/project-update-outbox.mjs",
+      "sha256": "fac0c122c7d26356ae1ae015d26491b9e7f4e06a72cfcd6eecc366b6a2751dc4",
+      "file": "project-update-outbox.mjs",
+      "preparedSha256": "fac0c122c7d26356ae1ae015d26491b9e7f4e06a72cfcd6eecc366b6a2751dc4"
+    },
+    {
+      "source": "packages/acquisition/project-update-hosted.mjs",
+      "sha256": "e374877171e4da7cca629fc0cf4a3e74ebbc212aa586b5397a2639070b3c0d20",
+      "file": "project-update-hosted.mjs",
+      "preparedSha256": "82bd8f98a0dac74d607144fd04f429372bb584275e24b3b2b186ec0437a00bb5"
+    },
+    {
+      "source": "apps/api/src/services/resendTransactionalTransport.js",
+      "sha256": "8c469fc9c5c87c2d1f96b2e8b8bb5387155526f4c4a6431b69d85adc1a0bc7cf",
+      "file": "resendTransactionalTransport.mjs",
+      "preparedSha256": "8c469fc9c5c87c2d1f96b2e8b8bb5387155526f4c4a6431b69d85adc1a0bc7cf"
+    }
+  ]
+}

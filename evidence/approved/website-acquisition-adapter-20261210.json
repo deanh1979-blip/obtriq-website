@@ -1,0 +1,23 @@
+{
+  "scope": "Private existing website candidate",
+  "changes": [
+    "Default-off first-party consent-based aggregate measurement",
+    "DNT and GPC respected; no visitor identifiers or application IP/UA/full-URL collection",
+    "Server-only service credentials; bounded enum-labelled payloads",
+    "Project-update hosted adapter and callbacks integrated with source provenance",
+    "Existing double opt-in and unsubscribe controls reused",
+    "Canonical www origin supported",
+    "Configured support and privacy contacts reused in legal review pages"
+  ],
+  "checks": {
+    "newMeasurementLocalStatus": "204 / inactive",
+    "typecheck": "PASS",
+    "newMeasurementCases": "3 PASS",
+    "productionBuild": "HELD by5GiB storage safeguard;4.78GiB available",
+    "newSubscriptionLocalStatus": "503 / inactive"
+  },
+  "upstreamSeoCheckpoint": "7ddeb37",
+  "date": "2026-12-10",
+  "activation": "All public collection, confirmation sending, audience measurement and production deployment remain off; new staging migrations not applied",
+  "source": "Canonical adapter from existing billing candidate packages/acquisition; provenance records exact copied modules; no credentials copied"
+}
