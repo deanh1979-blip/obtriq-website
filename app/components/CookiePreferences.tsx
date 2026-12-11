@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import {saveAudienceChoice} from "../../lib/site-events";
 export default function CookiePreferences() {
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState(false);
@@ -42,6 +43,7 @@ export default function CookiePreferences() {
                 savedAt: new Date().toISOString(),
               }),
             );
+            saveAudienceChoice("no");
             setSaved(true);
             setError(false);
           } catch {

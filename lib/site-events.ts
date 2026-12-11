@@ -1,3 +1,15 @@
+export const audiencePreferenceKey = "obtriq-audience-measurement";
+export const audiencePreferenceVersion = 1;
+export function audienceChoice(raw: string | null, now = Date.now()): "yes" | "no" | null {
+  if (!raw) return null;
+  try { const p=JSON.parse(raw); return p.version===audiencePreferenceVersion && (p.choice==="yes"||p.choice==="no") && Number.isFinite(p.at) && p.at<=now && now-p.at<180*86400000 ? p.choice : null; } catch { return null; }
+}
+export function saveAudienceChoice(choice: "yes" | "no", now=Date.now()) {
+  if(typeof window!=="undefined") { localStorage.setItem(audiencePreferenceKey,JSON.stringify({version:audiencePreferenceVersion,choice,at:now})); window.dispatchEvent(new Event("obtriq-audience-choice")); }
+}
+export function isMeasurementPage(path: string) {
+ return !/^\/(api|account|auth|reset|reset-password|forgot-password|login|register|signup|dashboard|design-lab|marketing)(\/|$)/.test(path) && !/^\/project-updates\/(confirm|unsubscribe|maintenance|signup)(\/|$)/.test(path);
+}
 export const pageGroups = ["home", "research-library", "methodology", "platform", "pricing", "learn", "project-updates", "other"] as const;
 export const trafficSources = ["direct", "search", "bluesky", "youtube", "linkedin", "instagram", "tiktok", "x", "facebook", "threads", "reddit", "stocktwits", "discord", "partner", "other"] as const;
 export const trafficCampaigns = ["unassigned", "education", "research-methods", "profile", "project-updates", "notebook", "other"] as const;
@@ -42,6 +54,6 @@ export function createSiteEventHandler(config: EventConfig, fetchImpl: typeof fe
     let body; try {body=JSON.parse(text);} catch {return reply(400);}
     if (!body || body.consent !== true || Object.keys(body).some(k=>!["group","source","campaign","consent"].includes(k)) || !(pageGroups as readonly unknown[]).includes(body.group) || !(trafficSources as readonly unknown[]).includes(body.source) || !(trafficCampaigns as readonly unknown[]).includes(body.campaign)) return reply(400);
     if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(config.supabaseUrl || "") || !config.serviceKey) return reply(503);
-    try {const response=await fetchImpl(config.supabaseUrl+"/rest/v1/rpc/obtriq_site_pageview",{method:"POST",redirect:"error",signal:AbortSignal.timeout(5000),headers:{apikey:config.serviceKey,Authorization:"Bearer "+config.serviceKey,"Content-Type":"application/json"},body:JSON.stringify({p_group:body.group,p_source:body.source,p_campaign:body.campaign})});return reply(response.ok?204:503);} catch {return reply(503);}
+    try {const response=await fetchImpl(config.supabaseUrl+"/rest/v1/rpc/obtriq_site_pageview",{method:"POST",redirect:"error",signal:AbortSignal.timeout(5000),headers:{apikey:config.serviceKey,...(config.serviceKey.startsWith("sb_secret_")?{}:{Authorization:"Bearer "+config.serviceKey}),"Content-Type":"application/json"},body:JSON.stringify({p_group:body.group,p_source:body.source,p_campaign:body.campaign})});return reply(response.ok?204:503);} catch {return reply(503);}
   };
 }
