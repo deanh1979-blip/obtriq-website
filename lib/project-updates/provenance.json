@@ -4,9 +4,15 @@
   "sources": [
     {
       "source": "packages/acquisition/project-updates.mjs",
-      "sha256": "8e20c05ad2a62f4c9fc5875121275cffc197487aabd158c80e6a6a67ab4b403e",
+      "sha256": "71704b5707d801a6c4225bedffe88de8f91ff2933aab5c63838baa50fa7ffe87",
       "file": "project-updates.mjs",
-      "preparedSha256": "8e20c05ad2a62f4c9fc5875121275cffc197487aabd158c80e6a6a67ab4b403e"
+      "preparedSha256": "71704b5707d801a6c4225bedffe88de8f91ff2933aab5c63838baa50fa7ffe87"
+    },
+    {
+      "source": "packages/acquisition/research-notebook.mjs",
+      "sha256": "e1abe1ca45c334c35664ab1b846873d3a524c7153b0429f5ba2e6684a8960fea",
+      "file": "research-notebook.mjs",
+      "preparedSha256": "e1abe1ca45c334c35664ab1b846873d3a524c7153b0429f5ba2e6684a8960fea"
     },
     {
       "source": "packages/acquisition/project-update-outbox.mjs",
@@ -16,9 +22,9 @@
     },
     {
       "source": "packages/acquisition/project-update-hosted.mjs",
-      "sha256": "e17a821a680a34a9c612981d1c1fe4b0ec6bb22e648d7d994080a35c268109c5",
+      "sha256": "688437564b57632e8a04700318ee5888e7a7e1d5a34347ea5c0b2386ae8685ff",
       "file": "project-update-hosted.mjs",
-      "preparedSha256": "568d48f3d8e9cfd42af5902328d30accefb0e95361bc9f44b1216e638cb8817c"
+      "preparedSha256": "9c8df826e6a89705f512d94d30ba61233c0ccae6a8425309849dbecd62ad92da"
     },
     {
       "source": "apps/api/src/services/resendTransactionalTransport.js",
