@@ -1,4 +1,5 @@
-import {ArticleIllustration} from "../../components/ResearchVisuals";
+import ProjectUpdateInvite from "../../components/ProjectUpdateInvite";
+import {ArticleIllustration,ResearchFlow} from "../../components/ResearchVisuals";
 import {notFound} from "next/navigation";
 import Link from "next/link";
 import type {Metadata} from "next";
@@ -32,9 +33,11 @@ export default async function GuidePage({params}:PageProps){
  return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd(structured)}}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd(breadcrumbs([{name:"Obtriq",path:"/"},{name:"Research library",path:"/learn"},{name:guide.title,path:guide.slug}]))}}/>
   <section className="page-hero"><div className="wrap"><nav className="guide-breadcrumbs" aria-label="Breadcrumb"><Link href="/">Obtriq</Link><span aria-hidden="true"> / </span><Link href="/learn">Research library</Link><span aria-hidden="true"> / </span><span aria-current="page">{guide.category||"Research methods"}</span></nav><p className="eyebrow">{guide.category||"RESEARCH METHODS"}</p><h1>{guide.title}</h1><p className="intro">{guide.metaDescription}</p><p className="guide-byline">By Obtriq · {minutes} minute read · Educational research methods</p></div></section>
   <article className="article-body wrap guide-reading">{["what-is-an-8-k-filing","what-is-dilution","how-to-build-evidence-based-conviction"].includes(slug) && <ArticleIllustration title={guide.title} kind={slug==="what-is-dilution"?"capital":slug==="what-is-an-8-k-filing"?"filing":"evidence"}/>}<p className="notice">Educational guide. Check original disclosures and the applicable reporting rules. This is not an investment recommendation or evidence of Obtriq performance.</p>
+   {["acquisition-announcement-vs-completion","reading-fda-company-announcements","researching-commercial-contract-announcements"].includes(slug) && <ResearchFlow/>}
    <nav className="guide-contents" aria-label="In this guide"><h2>In this guide</h2><ol>{headings.map(h=><li key={h.id}><a href={"#"+h.id}>{h.text}</a></li>)}</ol></nav>
    <div className="guide-prose">{guide.content.map((block,index)=><RenderBlock key={index} block={block} index={index}/>)}</div>
    {!!guide.sources?.length&&<section className="guide-sources" aria-labelledby="sources"><h2 id="sources">Original sources and further reading</h2><p>The linked official materials support further investigation. Obtriq’s checklists and research prompts are educational commentary; a source link is not endorsement by the SEC.</p><ul>{guide.sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}<span className="sr-only"> (opens a new tab)</span></a></li>)}</ul></section>}
+   <ProjectUpdateInvite/>
    <section className="guide-related" aria-labelledby="related-guides"><h2 id="related-guides">Continue your research</h2><div className="learn-list">{related.map(s=><Link key={s} className="guide-entry" href={guides[s].slug}><span className="eyebrow">{guides[s].category}</span><h3>{guides[s].title}</h3><p>{guides[s].metaDescription}</p></Link>)}</div><p><Link href="/methodology">Explore Obtriq’s research methodology</Link> · <Link href="/learn">All research guides</Link></p></section>
   </article></>;
 }

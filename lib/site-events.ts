@@ -11,6 +11,22 @@ export function classifyTraffic(source: string | null, campaign: string | null) 
   const normal = aliases[source || ""] || source;
   return {source: normal ? (trafficSources as readonly string[]).includes(normal) ? normal : "other" : "direct",campaign: campaign ? (trafficCampaigns as readonly string[]).includes(campaign) ? campaign : "other" : "unassigned"};
 }
+// Reduce a referrer to an approved source label; never send or store its URL.
+export function classifyReferrer(referrer:string,siteOrigin:string) {
+ try {
+  if(!referrer)return "direct";
+  const url=new URL(referrer),own=new URL(siteOrigin);
+  if(!["http:","https:"].includes(url.protocol))return "other";
+  if(url.origin===own.origin)return "direct";
+  const h=url.hostname.toLowerCase().replace(/^www\./,"");
+  const host=(domain:string)=>h===domain||h.endsWith("."+domain);
+  if(host("google.com")||host("google.co.uk")||host("bing.com")||host("duckduckgo.com"))return "search";
+  const domains:Record<string,string>={"bsky.app":"bluesky","youtube.com":"youtube","youtu.be":"youtube","linkedin.com":"linkedin","instagram.com":"instagram","tiktok.com":"tiktok","x.com":"x","t.co":"x","facebook.com":"facebook","threads.net":"threads","threads.com":"threads","reddit.com":"reddit","stocktwits.com":"stocktwits","discord.com":"discord","discord.gg":"discord"};
+  for(const [domain,label]of Object.entries(domains))if(host(domain))return label;
+  return "other";
+ }catch{return "other";}
+}
+
 type EventConfig = { enabled: boolean; approved: boolean; origin: string; supabaseUrl?: string; serviceKey?: string };
 export function createSiteEventHandler(config: EventConfig, fetchImpl: typeof fetch = fetch) {
   return async (request: Request) => {

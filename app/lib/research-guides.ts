@@ -1,4 +1,5 @@
 import type {Guide} from "./research-types";
+import {catalystGuides} from "./research-catalysts";
 import {additionalGuides} from "./research-additions";
 const legacyGuides: Record<string, Guide> = {
   "what-is-an-8-k-filing": {
@@ -1682,7 +1683,7 @@ const legacyGuides: Record<string, Guide> = {
 };
 
 const legacyDetails: Record<string,Pick<Guide,"category"|"sources"|"related">> = {
- "what-is-an-8-k-filing":{category:"SEC disclosures",sources:[{title:"SEC Form 8-K",url:"https://www.sec.gov/files/form8-k.pdf"}],related:["finding-company-filings-on-edgar","sec-filings-vs-press-releases","10-k-vs-10-q"]},
+ "what-is-an-8-k-filing":{category:"SEC disclosures",sources:[{title:"SEC Form 8-K",url:"https://www.sec.gov/files/form8-k.pdf"}],related:["finding-company-filings-on-edgar","acquisition-announcement-vs-completion","researching-commercial-contract-announcements"]},
  "why-do-stocks-move-on-news":{category:"Company catalysts",sources:[{title:"SEC: Researching Investments",url:"https://www.investor.gov/introduction-investing/investing-basics/researching-investments"}],related:["what-makes-a-catalyst-worth-studying","sec-filings-vs-press-releases","historical-examples-vs-track-record"]},
  "sec-filings-vs-press-releases":{category:"Original sources",sources:[{title:"SEC Form 8-K, including exhibit requirements",url:"https://www.sec.gov/files/form8-k.pdf"}],related:["what-is-an-8-k-filing","finding-company-filings-on-edgar","non-gaap-earnings-reconciliation"]},
  "what-is-dilution":{category:"Capital structure",sources:[{title:"SEC: Financial Statements",url:"https://www.sec.gov/investor/pubs/begfinstmtguide.htm"}],related:["cash-flow-vs-profit","how-to-read-a-10-k","what-is-an-8-k-filing"]},
@@ -1691,7 +1692,8 @@ const legacyDetails: Record<string,Pick<Guide,"category"|"sources"|"related">> =
 };
 export const guides: Record<string,Guide> = {
  ...Object.fromEntries(Object.entries(legacyGuides).map(([slug,guide])=>[slug,{...guide,...legacyDetails[slug]}])),
- ...additionalGuides
+ ...additionalGuides,
+ ...catalystGuides
 };
 export const guideEntries = Object.entries(guides);
 export const guideWords = (guide:Guide) => guide.content.flatMap(block=>block.type==="list"?block.items:[block.text]).join(" ").trim().split(/\s+/).length;

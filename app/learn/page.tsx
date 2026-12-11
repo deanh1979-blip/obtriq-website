@@ -4,8 +4,9 @@ import {Shell} from "../components/ResearchSite";
 import {guideEntries,guideWords} from "../lib/research-guides";
 import {canonical} from "../../lib/site";
 import {jsonLd,socialMetadata,breadcrumbs} from "../../lib/seo";
-export const metadata:Metadata=socialMetadata("Stock Research Education: SEC Filings & Research Methods","Explore twelve source-linked guides to SEC filings, financial statements, catalysts and evidence-based stock research. Free educational reading from Obtriq.","/learn");
+export const metadata:Metadata=socialMetadata("Stock Research Education: SEC Filings & Research Methods","Explore source-linked guides to SEC filings, financial statements, catalysts and evidence-based stock research. Free educational reading from Obtriq.","/learn");
 const paths=[
+ {title:"Investigate company catalysts",description:"Read event stage, conditions and economic meaning before drawing a conclusion.",slugs:["acquisition-announcement-vs-completion","reading-fda-company-announcements","researching-commercial-contract-announcements"]},
  {title:"Start with original sources",description:"Find an issuer’s disclosure and understand which document you are reading.",slugs:["finding-company-filings-on-edgar","what-is-an-8-k-filing","sec-filings-vs-press-releases"]},
  {title:"Connect the financial picture",description:"Read reporting periods, business context and accounting measures together.",slugs:["how-to-read-a-10-k","10-k-vs-10-q","cash-flow-vs-profit","non-gaap-earnings-reconciliation","what-is-dilution"]},
  {title:"Investigate before concluding",description:"Question materiality, selection and the strength of the evidence.",slugs:["why-do-stocks-move-on-news","what-makes-a-catalyst-worth-studying","how-to-build-evidence-based-conviction","historical-examples-vs-track-record"]}
