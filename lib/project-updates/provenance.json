@@ -22,9 +22,9 @@
     },
     {
       "source": "packages/acquisition/project-update-hosted.mjs",
-      "sha256": "688437564b57632e8a04700318ee5888e7a7e1d5a34347ea5c0b2386ae8685ff",
+      "sha256": "ea0f91d776102359734617bd40a7242dba17f0d1edc4787990cb86c3c1988bd1",
       "file": "project-update-hosted.mjs",
-      "preparedSha256": "9c8df826e6a89705f512d94d30ba61233c0ccae6a8425309849dbecd62ad92da"
+      "preparedSha256": "730895cb33349ed460af068766df6ec634a5d1cdd6b26f91d0cd7a8c6c2d94ba"
     },
     {
       "source": "apps/api/src/services/resendTransactionalTransport.js",
