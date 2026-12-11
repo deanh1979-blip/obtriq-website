@@ -1,3 +1,4 @@
+import ProjectUpdateInvite from "./components/ProjectUpdateInvite";
 
 import Link from "next/link";
 import { FileText, ChartNoAxesColumnIncreasing, Target, TrendingUp, Radio, Monitor, Smartphone, Layers3, ArrowRight } from 'lucide-react';
@@ -24,5 +25,6 @@ export default function Home(){return <Shell>
   <LiveVisual/>
   <ResearchComparison/>
   <section className="section approved-learning" id="learn"><div className="wrap"><div className="section-row"><div><p className="eyebrow">THE OBTRIQ RESEARCH LIBRARY</p><h2>A sharper understanding.</h2></div><Link className="text-link" href="/learn">Explore all guides</Link></div><div className="approved-guide-grid">{[['SEC FILINGS','What is an 8-K filing?','what-is-an-8-k-filing'],['CAPITAL STRUCTURE','What is dilution?','what-is-dilution'],['RESEARCH DISCIPLINE','Build evidence-based conviction','how-to-build-evidence-based-conviction']].map(([category,title,slug])=><a href={`/research-library/${slug}`} key={slug}><ArticleIllustration title={title} kind={category==='SEC FILINGS'?'filing':category==='CAPITAL STRUCTURE'?'capital':'evidence'}/><p className="eyebrow">{category}</p><h3>{title}</h3><span>Read guide</span></a>)}</div></div></section>
+  <section className="section"><div className="wrap"><ProjectUpdateInvite/></div></section>
   <section className="approved-membership" id="pricing"><div className="wrap" id="waitlist"><div><p className="eyebrow">{educationOnly ? "EXPLORE OBTRIQ" : "OBTRIQ MEMBERSHIP"}</p><h2>Designed around research, not hype.</h2><p>Build your understanding. Follow the evidence.</p></div><div className="actions"><Action href={educationOnly ? "/learn" : "/pricing"}>{educationOnly ? "Explore the research library" : "View pricing & membership"}</Action><Action secondary href="/contact">Contact Obtriq</Action></div></div></section>
 </Shell>}
