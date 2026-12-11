@@ -12,7 +12,7 @@ export function isMeasurementPage(path: string) {
 }
 export const pageGroups = ["home", "research-library", "methodology", "platform", "pricing", "learn", "project-updates", "other"] as const;
 export const trafficSources = ["direct", "search", "bluesky", "youtube", "linkedin", "instagram", "tiktok", "x", "facebook", "threads", "reddit", "stocktwits", "discord", "partner", "other"] as const;
-export const trafficCampaigns = ["unassigned", "education", "research-methods", "profile", "project-updates", "notebook", "other"] as const;
+export const trafficCampaigns = ["unassigned", "education", "research-methods", "profile", "project-updates", "notebook", "verification", "other"] as const;
 export function pageGroup(pathname: string) {
   if (pathname === "/") return "home";
   const first = pathname.split("/")[1];

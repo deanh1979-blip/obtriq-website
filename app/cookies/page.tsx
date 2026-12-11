@@ -38,10 +38,7 @@ export default function Page() {
         </p>
         <h2>Optional tracking</h2>
         <p>
-          No optional analytics, advertising pixel or marketing-tracking
-          integration is active in this implementation. No consent is requested
-          for trackers that are not present. Additional tracking must be
-          inventoried and reviewed before activation.
+          Optional aggregate audience measurement is off until you explicitly allow it. You can decline or withdraw through the same controls. Your measurement choice lasts up to 180 days on this browser. Advertising pixels are not used.
         </p>
         <CookiePreferences />
         <h2>Preference storage</h2><p>The “Save necessary-only preference” control stores <code>obtriq:privacy</code> in this browser’s local storage, including the preference version and save time. It has no automatic expiry and remains until you clear site storage or overwrite it by saving again. It is not transmitted to an analytics or advertising service.</p><h2>Hosted checkout and billing</h2>

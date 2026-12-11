@@ -21,11 +21,11 @@ export default function CookiePreferences() {
         <div>
           <strong>Optional analytics & advertising</strong>
           <p>
-            No optional analytics or advertising integration is active in this
-            implementation.
+            Optional audience measurement runs only after your consent. Use the
+            measurement controls below to allow it or withdraw. Advertising tracking is not used.
           </p>
         </div>
-        <span>Not in use</span>
+        <span>Off unless you choose to allow measurement</span>
       </div>
       <p className="form-note">
         Saving records your necessary-only preference on this browser. It does
