@@ -4,15 +4,15 @@
   "sources": [
     {
       "source": "packages/acquisition/project-updates.mjs",
-      "sha256": "710628232ee7e683d4cc59a99cfa82bbb4727b91ee884913f25eb50c2d5e16b3",
+      "sha256": "0d8fe816fdc33cb81e3e858a5cb61d04cdd84e08ad25541f91b901e2e0944f00",
       "file": "project-updates.mjs",
-      "preparedSha256": "710628232ee7e683d4cc59a99cfa82bbb4727b91ee884913f25eb50c2d5e16b3"
+      "preparedSha256": "0d8fe816fdc33cb81e3e858a5cb61d04cdd84e08ad25541f91b901e2e0944f00"
     },
     {
       "source": "packages/acquisition/project-update-outbox.mjs",
-      "sha256": "fac0c122c7d26356ae1ae015d26491b9e7f4e06a72cfcd6eecc366b6a2751dc4",
+      "sha256": "0f422124553fd0e323196c49eb875bda851f153b52f461842c01c408c18520fc",
       "file": "project-update-outbox.mjs",
-      "preparedSha256": "fac0c122c7d26356ae1ae015d26491b9e7f4e06a72cfcd6eecc366b6a2751dc4"
+      "preparedSha256": "0f422124553fd0e323196c49eb875bda851f153b52f461842c01c408c18520fc"
     },
     {
       "source": "packages/acquisition/project-update-hosted.mjs",
