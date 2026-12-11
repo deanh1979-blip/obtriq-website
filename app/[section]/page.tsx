@@ -1,4 +1,3 @@
-import ProjectUpdateInvite from "../components/ProjectUpdateInvite";
 
 import { educationOnly } from "../../lib/public-release";
 import Link from "next/link";
@@ -177,7 +176,6 @@ export default async function Page({
             </ul>
           </div>
         )}
-        {section==="learn" && <ProjectUpdateInvite/>}
         {["platform","methodology","performance"].includes(section) && <section className="guide-related" aria-labelledby="research-reading"><h2 id="research-reading">Put the research method into practice</h2><div className="learn-list">{(section==="performance"?["historical-examples-vs-track-record","how-to-build-evidence-based-conviction"]:section==="methodology"?["finding-company-filings-on-edgar","non-gaap-earnings-reconciliation"]:["what-is-an-8-k-filing","how-to-read-a-10-k"]).map(slug=><Link className="guide-entry" href={guides[slug].slug} key={slug}><h3>{guides[slug].title}</h3><p>{guides[slug].metaDescription}</p></Link>)}</div><Link href="/learn">Explore all research guides</Link></section>}
         {section === "roadmap" && <AvailabilityTable />}
         {section === "platform" && (

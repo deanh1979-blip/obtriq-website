@@ -4,9 +4,9 @@
   "sources": [
     {
       "source": "packages/acquisition/project-updates.mjs",
-      "sha256": "0d8fe816fdc33cb81e3e858a5cb61d04cdd84e08ad25541f91b901e2e0944f00",
+      "sha256": "8e20c05ad2a62f4c9fc5875121275cffc197487aabd158c80e6a6a67ab4b403e",
       "file": "project-updates.mjs",
-      "preparedSha256": "0d8fe816fdc33cb81e3e858a5cb61d04cdd84e08ad25541f91b901e2e0944f00"
+      "preparedSha256": "8e20c05ad2a62f4c9fc5875121275cffc197487aabd158c80e6a6a67ab4b403e"
     },
     {
       "source": "packages/acquisition/project-update-outbox.mjs",
