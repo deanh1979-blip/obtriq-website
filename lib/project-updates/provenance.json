@@ -4,9 +4,9 @@
   "sources": [
     {
       "source": "packages/acquisition/project-updates.mjs",
-      "sha256": "54982a85f3e0f1cc696178d69facea3b737a2ea5b2771e52474e2487db992dde",
+      "sha256": "710628232ee7e683d4cc59a99cfa82bbb4727b91ee884913f25eb50c2d5e16b3",
       "file": "project-updates.mjs",
-      "preparedSha256": "54982a85f3e0f1cc696178d69facea3b737a2ea5b2771e52474e2487db992dde"
+      "preparedSha256": "710628232ee7e683d4cc59a99cfa82bbb4727b91ee884913f25eb50c2d5e16b3"
     },
     {
       "source": "packages/acquisition/project-update-outbox.mjs",
@@ -16,9 +16,9 @@
     },
     {
       "source": "packages/acquisition/project-update-hosted.mjs",
-      "sha256": "f455428114bba4fab3f0bcf2c03d28f09a19c3b057a46554f50421eb4f0f5d98",
+      "sha256": "e17a821a680a34a9c612981d1c1fe4b0ec6bb22e648d7d994080a35c268109c5",
       "file": "project-update-hosted.mjs",
-      "preparedSha256": "81265cf9f0a820523f376e216def44e628cc989695032c755a182a337ff1b52b"
+      "preparedSha256": "568d48f3d8e9cfd42af5902328d30accefb0e95361bc9f44b1216e638cb8817c"
     },
     {
       "source": "apps/api/src/services/resendTransactionalTransport.js",
